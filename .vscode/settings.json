@@ -1,0 +1,6 @@
+{
+    "CodeGPT.apiKey": "Anthropic",
+    "files.associations": {
+        "iostream": "cpp"
+    }
+}
