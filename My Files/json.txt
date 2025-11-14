@@ -10,7 +10,6 @@
         "*.xlsx": "default"
     },
     "python.defaultInterpreterPath": "c:\\Python314\\python.exe",
-    "workbench.iconTheme": "material-icon-theme",
     "editor.guides.bracketPairs": "active",
     "emmet.includeLanguages": {
         "python": "python"
@@ -31,14 +30,14 @@
     "python.createEnvironment.trigger": "off",
     "coderabbit.autoReviewMode": "auto",
     "git.openRepositoryInParentFolders": "always",
+    "git.path": "C:\\Program Files\\Git\\cmd\\git.exe",
     "terminal.integrated.enableMultiLinePasteWarning": "never",
-    "workbench.colorTheme": "GitHub Dark High Contrast",
     "amazonQ.suppressPrompts": {
         "amazonQChatDisclaimer": true,
         "amazonQChatPairProgramming": true
     },
     "editor.allowVariableFontsInAccessibilityMode": true,
-    "editor.fontFamily": "JetBrains Mono, Consolas, 'Courier New', monospace",
+    "editor.fontFamily": "JetBrains Nerd Font, JetBrains Mono, Consolas, 'Courier New', monospace",
     "workbench.colorCustomizations": {
         "editorUnnecessaryCode.border": "#00000000",
         "editorUnnecessaryCode.opacity": "#00000000",
@@ -176,5 +175,20 @@
     },
     "diffEditor.ignoreTrimWhitespace": false,
     "git.confirmSync": false,
-    "git.autofetch": true
+    "git.autofetch": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.colorTheme": "One Dark Pro Night Flat",
+    "mcpServers": {},
+    "gitlens.ai.model": "vscode",
+    "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+    "extensions.allowed": {
+        "*": true
+    },
+    "extensions.ignoreRecommendations": true,
+    "workbench.editor.empty.hint": "hidden",
+    "tabnine.experimentalAutoImports": true,
+    "amazonQ.ignoredSecurityIssues": [
+        "Inadequate error handling detected."
+    ],
+    "chat.mcp.autostart": "never"
 }
