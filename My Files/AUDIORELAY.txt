@@ -1,0 +1,2 @@
+cd "c:\Program Files (x86)\AudioRelay"
+.\runtime\bin\java.exe -cp "app/audiorelay.jar;app/log4j-core-2.17.1.jar;app/log4j-api-2.17.1.jar;app/disruptor-3.4.4.jar" com.azefsw.audioconnect.desktop.app.MainKt > %USERPROFILE%/desktop/output.log 2>&1

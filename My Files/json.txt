@@ -188,7 +188,10 @@
     "workbench.editor.empty.hint": "hidden",
     "tabnine.experimentalAutoImports": true,
     "amazonQ.ignoredSecurityIssues": [
-        "Inadequate error handling detected."
+        "Inadequate error handling detected.",
+        "Reverse Tabnabbing"
     ],
-    "chat.mcp.autostart": "never"
+    "chat.mcp.autostart": "never",
+    "diffEditor.codeLens": true,
+    "workbench.secondarySideBar.defaultVisibility": "hidden"
 }
