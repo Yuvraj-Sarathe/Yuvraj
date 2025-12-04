@@ -1,0 +1,30 @@
+/* Content area of the box model */
+.canvas{
+    background-color: #4d0f00;
+    width: 500px;
+    height: 600px;
+}
+
+/* Demonstrates border, padding, and margin in box model */
+.frame{
+    border: black solid 50px; /* Border wraps around padding */
+    width: 500px;
+    padding: 50px; /* Space between content and border */
+    margin: 20px auto; /* Space outside border; auto centers element */
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 14px;
+    padding-bottom: 20px;
+}
+
+footer a {
+    color: #000;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

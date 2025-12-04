@@ -1,0 +1,92 @@
+<!DOCTYPE html> <!-- Declares document type -->
+<html lang="en"> <!-- Root element; lang specifies language -->
+    <head> <!-- Contains metadata -->
+        <meta charset="UTF-8"> <!-- Character encoding -->
+        <title>HTML First Steps</title> <!-- Browser tab title -->
+    </head>
+    
+    <body> <!-- Main content container -->
+        <main> <!-- Primary content wrapper -->
+            <header> <!-- Page header section -->
+                <h1>Learning HTML: First Steps</h1> <!-- h1-h6: headings by importance -->
+            </header>
+
+            <section> <!-- Groups related content -->
+                <h2>Introduction to HTML</h2> <!-- h2: subsection heading -->
+                <p> <!-- Paragraph element -->
+                    Welcome to my HTML learning journey! This page demonstrates fundamental HTML concepts.
+                    <br> <!-- Line break -->
+                    <br>
+                    HTML is the foundation of web development and the first step to building websites.
+                    <br>
+                    <br>
+                    Here's an example image:
+                </p>
+                
+                <img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/relaxing-cat.jpg" alt="A cute orange cat lying on its back"> <!-- img: displays image; src=source, alt=description -->
+                <br><br>
+                
+                <p>
+                    Created by Yuvraj Sarathe.
+                    <br><br>
+                    Connect with me on <a href="https://www.linkedin.com/in/yuvraj-sarathe" target="_blank">LinkedIn</a> <!-- Opens in new tab -->
+                </p>
+            </section>
+
+            <section>
+                <h2>Why Learn HTML?</h2>
+                <ul> <!-- Unordered (bulleted) list -->
+                    <li>Foundation of all websites</li> <!-- li: list item -->
+                    <li>Easy to learn and understand</li>
+                    <li>Essential for web development</li>
+                </ul>
+                
+                <figure> <!-- Self-contained content with caption -->
+                    <img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg" alt="A slice of lasagna on a plate">
+                    <figcaption>Delicious <em>LASAGNA</em> 🍝</figcaption> <!-- figcaption: caption; em: italic emphasis -->
+                </figure>
+                
+                <h3>My Top 3 Interests (Personal Favorites)</h3> <!-- h3: sub-subsection; strong: bold emphasis -->
+                <ol> <!-- Ordered (numbered) list -->
+                    <li>Chess</li>
+                    <li>F1</li>
+                    <li>Movies</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Interactive Form Example</h2>
+                <form action="/submit-form"> <!-- form: user input container; action=submission URL -->
+                    <fieldset> <!-- Groups related form inputs -->
+                        <legend>Do you enjoy coding?</legend> <!-- legend: fieldset caption -->
+                        <label><input id="yes" name="coding" type="radio" value="yes" checked>Yes</label> <!-- input: form field; type="radio"=single choice; label: associates text with input -->
+                        <br>
+                        <label><input id="no" name="coding" type="radio" value="no">No</label> <!-- name groups radios; checked=default selection -->
+                    </fieldset>
+                    <br>
+                    
+                    <fieldset>
+                        <legend>Select your skills:</legend>
+                        <label><input type="checkbox" name="html" value="html" checked>HTML</label> <!-- type="checkbox"=multiple choice allowed -->
+                        <br>
+                        <label><input type="checkbox" name="css" value="css">CSS</label>
+                        <br>
+                        <label><input type="checkbox" name="js" value="js">JavaScript</label>
+                    </fieldset>
+                    <br>
+                    
+                    <input type="text" name="feedback" placeholder="Share your thoughts" required> <!-- type="text"=text field; placeholder=hint; required=mandatory -->
+                    <button type="submit">Submit</button> <!-- button: clickable element; type="submit"=submits form -->
+                </form>
+            </section>
+        </main>
+        
+        <footer> <!-- Page footer section -->
+            <p>
+                © 2024 Yuvraj Sarathe | 
+                <a href="https://github.com/mikky-mlh" target="_blank" rel="noopener noreferrer">GitHub</a> | 
+                <a href="https://www.linkedin.com/in/yuvraj-sarathe" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+        </footer>
+    </body>
+</html> 
