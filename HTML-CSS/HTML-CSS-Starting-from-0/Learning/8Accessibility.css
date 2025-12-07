@@ -1,0 +1,194 @@
+/* Respects user's motion preferences for accessibility */
+@media (prefers-reduced-motion: no-preference){
+    /* Smooth scrolling only if user hasn't disabled animations */
+    *{
+        scroll-behavior: smooth;
+    }
+}
+
+/* Logo styling with responsive sizing */
+#logo{
+    width: max(15rem, 25vw);
+    height: 80px;
+    background-color: transparent;
+    padding: 0.5rem;
+    /* Keeps image contained without stretching */
+    object-fit: contain;
+}
+
+header{
+    height: 100px;
+    width: 100%;
+    background-color: #1b1b32;
+    /* Flexbox for horizontal layout */
+    display: flex;
+    /* Pushes logo left, nav right */
+    justify-content: space-between;
+    /* Vertically centers content */
+    align-items: center;
+    padding: 0 20px;
+    top: 0;
+}
+
+h1{
+    color: #f1be32;
+    /* min() caps font at 1.2em, scales down to 5% viewport on small screens */
+    font-size: min(5vw, 1.2em);
+    text-align: center;
+}
+
+main{
+    padding-top: 120px;
+}
+
+section{
+    width: 80%;
+    margin: 0 auto 10px;
+    max-width: 600px;
+}
+
+nav > ul{
+    display: flex;
+    /* Distributes nav items evenly */
+    justify-content: space-evenly;
+    align-items: center;
+    /* Removes default list padding (logical property) */
+    padding-inline-start: 0;
+    /* Removes top/bottom margin (logical property) */
+    margin-block: 0;
+    height: 100%;
+    /* Wraps items on small screens */
+    flex-wrap: wrap;
+}
+
+h1, h2{
+    font-family: Verdana, Tahoma, sans-serif;
+}
+
+h2{
+    border-bottom: 4px solid #dfdfe2;
+    padding-top: 60px;
+    margin-top: 0;
+}
+
+/* Screen reader only - hides visually but accessible to assistive tech */
+.sr-only{
+    position: absolute;
+    /* 1px instead of 0 to avoid some screen readers ignoring it */
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    /*Clipping=Cropping*/
+    /* Legacy clipping for older browsers */
+    clip: rect(0, 0, 0, 0);
+    /* Modern clipping method */
+    clip-path: inset(50%);
+    /* Prevents text wrapping */
+    white-space: nowrap;
+}
+
+/* Automatically adds "Question #" before h3 numbers */
+h3::before{
+    content: "Question #";
+}
+
+nav > ul > li{
+    color: #dfdfe2;
+    /* Small spacing between nav items */
+    margin: 0 0.2rem;
+    padding: 0.2rem;
+    display: block;
+}
+
+li > a{
+    color: #dfdfe2;
+    text-decoration: none;
+}
+
+nav > ul > li:hover{
+    background-color: #dfdfe2;
+    color: #1b1b32;
+    cursor: pointer;
+}
+
+.info{
+    padding: 10px 0 0 5px;
+}
+
+/* Allows label and input to sit on same line */
+.info input, .info label{
+    display: inline-block;
+}
+
+.info input{
+    width: 50%;
+    text-align: left;
+}
+
+.info label{
+    width: 10%;
+    min-width: 55px;
+    text-align: right;
+}
+
+.formrow{
+    margin-top: 30px;
+    padding: 0 15px;
+}
+
+input{
+    font-size: 16px;
+}
+
+.question-block{
+    text-align: left;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 5px;
+}
+
+h3{
+    margin-top: 5px;
+    padding-left: 15px;
+    /* 1.375rem = 22px if base is 16px */
+    font-size: 1.375rem;
+}
+
+/* Removes default fieldset border */
+.question{
+    border: none;
+    padding-bottom: 0;
+}
+
+/* Removes bullet points from answer options */
+.answers-list{
+    list-style: none;
+    padding: 0;
+}
+
+button{
+    display: block;
+    /* Centers button horizontally */
+    margin: 40px auto;
+    width: 40%;
+    padding: 15px;
+    font-size: 1.438rem;
+    background: #d0d0d5;
+    border: 3px solid #3b3b4f;
+}
+
+footer{
+    background-color: #2a2a40;
+    display: flex;
+    justify-content: center;
+}
+
+footer, footer a{
+    color: #dfdfe2;
+}
+
+address{
+    text-align: center;
+    padding: 20px;
+}

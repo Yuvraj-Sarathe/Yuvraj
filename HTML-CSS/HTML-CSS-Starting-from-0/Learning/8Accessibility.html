@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport">
+        <!-- Helps search engines understand page content (SEO) -->
+        <meta content="Accessibility & SEO" name="description">
+        <link rel="stylesheet" href="8Accessibility.css" />
+        <title>Accessibility Quiz</title>
+    </head>
+    <body>
+        <header>
+            <a href="https://github.com/mikky-mlh" target="_blank">
+                <img id="logo" src="../../../My Files/Circle LOGO.png" alt="logo">
+            </a>
+            <h1>HTML/CSS Quiz</h1>
+            <!-- Navigation with anchor links for quick section jumps -->
+            <nav>
+                <ul>
+                    <!-- href="#id" creates smooth scroll to sections -->
+                    <li><a href="#student-info">INFO</a></li>
+                    <li><a href="#html-questions">HTML</a></li>
+                    <li><a href="#css-questions">CSS</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <form method="post" action="/submit-quiz">
+                <!-- role="region" + aria-labelledby links section to heading for screen readers -->
+                <section role="region" aria-labelledby="student-info">
+                    <h2 id="student-info">Student Info</h2>
+                    <div class="info">
+                        <!-- for="id" connects label to input for accessibility -->
+                        <label for="student-name">Name:</label>
+                        <input type="text" id="student-name" name="name">
+                    </div>
+                    <div class="info">
+                        <label for="student-email">Email:</label>
+                        <input type="email" id="student-email" name="email">
+                    </div>
+                    <div class="info">
+                        <label for="student-dob">Date of Birth:</label>
+                        <input type="date" id="student-dob" name="dob">
+                    </div>
+                </section>
+                <section role="region" aria-labelledby="html-questions">
+                    <h2 id="html-questions">HTML Questions</h2>
+                    <div class="question-block">
+                        <!-- sr-only class hides "Question" visually but screen readers announce it -->
+                        <h3>1<span class="sr-only">Question</span></h3>
+                        <fieldset class="question" name="html-question-one">
+                            <legend>Is HTML a programming language?</legend>
+                            <ul class="answers-list">
+                                <li>
+                                    <!-- Wrapping input in label makes entire text clickable -->
+                                    <label for="q1-a1">
+                                        <!-- type="radio" allows only one selection per name group -->
+                                        <input type="radio" id="q1-a1" value="true" name="html-question-one"> True
+                                    </label>
+                                </li>
+                                <li>
+                                    <label for="q1-a2">
+                                        <input type="radio" id="q1-a2" value="false" name="html-question-one"> False
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+                    </div>
+                    <div class="question-block">
+                        <h3>2<span class="sr-only">Question</span></h3>
+                        <fieldset class="question" name="html-question-two">
+                            <legend>Does HTML use tags?</legend>
+                            <ul class="answers-list">
+                                <li>
+                                    <label for="q2-a1">
+                                        <input type="radio" id="q2-a1" value="true" name="html-question-two"> True
+                                    </label>
+                                </li>
+                                <li>
+                                    <label for="q2-a2">
+                                        <input type="radio" id="q2-a2" value="false" name="html-question-two"> False
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+                    </div>
+                </section>
+                <section role="region" aria-labelledby="css-questions">
+                    <h2 id="css-questions">CSS Questions</h2>
+                    <div class="formrow">
+                        <div class="question-block">
+                            <label for="frontend">Are you a frontend developer?</label>
+                        </div>
+                        <div class="answer">
+                            <select required id="frontend" name="frontend">
+                                <option value="">Select an option</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="question-block">
+                            <label for="css-js">Do you prefer CSS or JavaScript?</label>
+                        </div>
+                        <div class="answer">
+                            <!-- rows/cols set visible size of text area -->
+                            <textarea rows="5" cols="24" id="css-js" name="css-js"></textarea>
+                        </div>
+                    </div>
+                </section>
+                <button type="submit">Send</button>
+            </form>
+        </main>
+        <footer>
+            <address>
+                © 2025 Yuvraj Sarathe | 
+                <a href="https://github.com/mikky-mlh" target="_blank">GitHub</a> | 
+                <a href="https://www.linkedin.com/in/yuvraj-sarathe" target="_blank">LinkedIn</a>
+            </address>
+        </footer>
+    </body>
+</html>
