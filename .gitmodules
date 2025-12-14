@@ -1,0 +1,9 @@
+[submodule "JAVA/JAVA/DSA-LeetCode-Java"]
+	path = JAVA/JAVA/DSA-LeetCode-Java
+	url = https://github.com/Mikky-mlh/DSA-LeetCode-Java.git
+[submodule "JAVA/JAVA/Hangman-in-Java"]
+	path = JAVA/JAVA/Hangman-in-Java
+	url = https://github.com/Mikky-mlh/Hangman-in-Java.git
+[submodule "JAVA/JAVA/JAVA-Starting-from-0"]
+	path = JAVA/JAVA/JAVA-Starting-from-0
+	url = https://github.com/Mikky-mlh/JAVA-Starting-from-0.git
