@@ -8,13 +8,14 @@
     </head>
     <body>
       <main>
-        <section>
+        <section>>
           <h1>
             <span class="flex">
               <span>AcmeWidgetCorp</span>
               <span>Balance Sheet</span>
             </span>
           </h1>
+          <!-- Sticky year header - aria-hidden hides decorative content from screen readers -->
           <div id="years" aria-hidden="true">
             <span class="year">2019</span>
             <span class="year">2020</span>
@@ -26,12 +27,15 @@
               <thead>
                 <tr>
                   <td></td>
+                  <!-- sr-only class hides years visually but keeps them accessible -->
                   <th><span class="sr-only year">2019</span></th>
                   <th><span class="sr-only year">2020</span></th>
                   <th class="current"><span class="sr-only year">2021</span></th>
                 </tr>
               </thead>
+              <!-- Table body - contains data rows -->
               <tbody>
+                <!-- Data row - class="data" for styling, th for row header -->
                 <tr class="data">
                   <th>Cash <span class="description">This is the cash we currently have on hand.</span></th>
                   <td>$25</td>
@@ -50,6 +54,7 @@
                   <td>$650</td>
                   <td class="current">$728</td>
                 </tr>
+                <!-- Total row - class="total" for distinct styling -->
                 <tr class="total">
                   <th>Total <span class="sr-only">Assets</span></th>
                   <td>$579</td>
@@ -58,6 +63,7 @@
                 </tr>
               </tbody>
             </table>
+            <!-- Liabilities table - separate table for different data category -->
             <table>
               <caption>Liabilities</caption>
               <thead>
@@ -95,6 +101,7 @@
                 </tr>
               </tbody>
             </table>
+            <!-- Net Worth table - final summary table -->
             <table>
               <caption>Net Worth</caption>
               <thead>
