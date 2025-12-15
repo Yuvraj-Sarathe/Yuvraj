@@ -78,7 +78,7 @@ COMMUNICATION PATTERN:
 === LEARNING JOURNEY START & GOAL ===
 
 START DATE: November 20, 2025
-CURRENT DATE: December 13, 2025 (24 days in)
+CURRENT DATE: December 15, 2025 (26 days in)
 
 GOAL: Secure ₹20-35 LPA software engineering job through off-campus placement
 
@@ -102,55 +102,74 @@ ORIGINAL PLAN:
 
 CURRENT REALITY:
 - In survival mode, not thriving mode
-- Can do ~1 task per day maximum
-- College assignment backlogs creating pressure
 - Mental health issues limiting capacity
-- Pace is 30-50% of original plan
+- Pace is a bit slower
 - THIS IS OKAY - slower progress beats quitting
 
 ================================================================================
 
-=== CURRENT ACADEMIC CRISIS (DEC 11-19) ===
+========== CURRENT ACADEMIC CRISIS (DEC 19-20) ==========
 
-ACTIVE ASSIGNMENT BACKLOG:
-- Physics: 3 assignments (due Dec 18)
-- Mathematics: 2 assignments (due TBD, possibly late Dec)
-- Computer: 2 assignments (due Dec 16) **MOST URGENT**
-- Civil: 1 assignment (due Dec 17)
-- TOTAL: 8 assignments
+=====MID SEMESTER EXAMS(RGPV mid semester 2 exams)=====
+- 19th December: Mathematics-1 exam
+- 20th December(2 exams, exam 1): Basic Mechanical Engineering(BME) exam
+- 20th December(2 exams, exam 2): Basic Computer Engineering(BCE) exam
 
-EXPERIMENTS PENDING:
-- Civil: 1 experiment (due Dec 17)
-- Mechanical: 5 experiments (due Dec 19)
-- Physics: 1 experiment (due Dec 18)
-- TOTAL: 7 experiments
+##Mathematics-1:
 
-SUBMISSION DEADLINES:
-- December 16: Computer assignments (2)
-- December 17: Civil assignment (1) + Civil experiment (1)
-- December 18: Physics assignments (3) + Physics experiment (1)
-- December 19: Mechanical experiments (5)
+1. Matrices: Rank of a Matrix, Solution of Simultaneous Linear Equations by Elementary Transformation, Consistency of Equation, Eigen Values and Eigen Vectors, Diagonalization of Matrices, Cayley-Hamilton theorem and its applications to find inverse.
 
-COMPLETED SO FAR:
-- ✅ Mechanical assignments (completed Dec 11)
+2. Vector Spaces: Vector Space,Vector Sub Space, Linear Combination of Vectors,Linearly Dependent, Linearly Independent, Basis of a Vector Space,Linear Transformations.
 
-PRIORITY FOR NEXT 8 DAYS:
-1. College work (survival - can't fail courses)
-2. Mental health (staying alive)
-3. Technical learning (ONLY if time permits after above)
+3. Sequences and series: Convergence of sequence and series, tests for convergence; Power series, Taylor's series, series for exponential, trigonometric and logarithm functions; Fourier series: Half range sine and cosine series, Parseval’s theorem.
+
+##BME:
+
+1. Fluids : Fluid properties pressure, density and viscosity etc. Types of fluids , Newton’s law of viscosity , Pascal’s law , Bernoulli’s equation for incompressible fluids, Only working principle of Hydraulic machines, pumps, turbines, Reciprocating pumps .
+
+2. Thermodynamics : Thermodynamic system, properties, state, process, Zeroth, First and second law of thermodynamics, thermodynamic processes at constant pressure, volume, enthalpy & entropy. Steam Engineering : Classification and working of boilers, mountings and accessories of boilers, Efficiency and performance analysis, natural and artificial draught, steam properties, use of steam tables.
+
+3. Reciprocating Machines : Working principle of steam Engine Carnot, Otto, Diesel and Dual cycles P-V & T-S diagrams and its efficiency, working of Two stroke & Four stroke Petrol & Diesel engines. Working principle of compressor.
+
+##BCE:
+
+1. Object & Classes, Scope Resolution Operator, Constructors & Destructors, Friend Functions, Inheritance, Polymorphism, Overloading Functions & Operators, Types of Inheritance, Virtual functions. Introduction to Data Structures (C++ language)
+
+2. Computer Networking: Introduction, Goals, ISO-OSI Model, Functions of Different Layers. Internetworking Concepts, Devices, TCP/IP Model. Introduction to Internet, World Wide Web, E-commerce Computer Security Basics: Introduction to viruses, worms, malware, Trojans, Spyware and Anti-Spyware Software, Different types of attacks like Money Laundering, Information Theft, Cyber Pornography, Email spoofing, Denial of Service (DoS), Cyber Stalking, ,Logic bombs, Hacking Spamming, Cyber Defamation , pharming Security measures Firewall, Computer Ethics & Good Practices, Introduction of Cyber Laws about Internet Fraud, Good Computer Security Habits.
+
+3. Data base Management System: Introduction, File oriented approach and Database approach, Data Models, Architecture of Database System, Data independence, Data dictionary, DBA, Primary Key, Data definition language and Manipulation Languages.
+Cloud computing: definition, cloud infrastructure, cloud segments or service delivery models (IaaS, PaaS and SaaS), cloud deployment models/ types of cloud (public, private, community and hybrid clouds), Pros and Cons of cloud computing.
+
+### WHAT Yuvraj KNOW AS OF DECEMBER 15, 2025 ###
+
+1. Mathematics-1
+
+- 70-80% of MATRIX
+
+2. BME
+
+- 10-20% of Fluid 
+
+3. BCE
+
+- ENTIRE C++ unit thanks to C++ learning
+- 80% Computer Networking
+- 25-30% of DBMS
+
+PRIORITY TILL THE EXAMS END:
+
+### PASS THE EXAMS WITH A SCORE OF ATLEAST 17/20
 
 EXPECTED IMPACT:
-- Little to no DSA progress Dec 12-19
-- No new projects during this period
-- Focus is academic survival
-- Resume technical learning Dec 20+
+
+- NO PROGRESS IN CODING OR DSA
 
 ================================================================================
 
-=== PROGRESS AS OF DECEMBER 11, 2025 ===
+=== PROGRESS AS OF DECEMBER 15, 2025 ===
 
 PHASE: Phase 1 - HTML/CSS & DSA Foundations (Nov 20 - Dec 31, 2025)
-STATUS: Behind schedule due to mental health + college backlog (expected, acceptable)
+STATUS: Behind schedule due to mental health + college exams
 
 --- WEB DEVELOPMENT PROGRESS ---
 
@@ -162,13 +181,16 @@ HTML/CSS LEARNING (freeCodeCamp Responsive Web Design):
 ✅ 5. Rothko Painting - Box model
 ✅ 6. Photo Gallery - Flexbox
 ✅ 7. Nutrition Label - Typography
+✅ 8. Quiz - Accessibility
+✅ 9. Balance Sheet - Pseudo Selectors
+✅ 10. Cat Painting - Intermediate CSS
+✅ 11. Piano - Responsive Web Design
 
 MODULES REMAINING:
-- CSS Grid (may be done)
+- CSS Variables
+- CSS Grid
 - CSS Animations
 - CSS Transforms
-- Accessibility module
-- Responsive Web Design Principles
 
 PROJECTS COMPLETED & DEPLOYED:
 
@@ -192,8 +214,17 @@ PROJECTS COMPLETED & DEPLOYED:
    - Live URL: https://mikky-mlh.github.io/Basic-Web-Projects/Projects/Tribute%20Page/
    - Personal significance: Terry struggled with mental illness while creating brilliant work
 
-3. ⏳ MULTI-PAGE WEBSITE - NOT STARTED
-   - Expected: Late December or January
+3. ✅ DIGITAL DOCUMENTATION - PRODUCTION READY
+   - Status: Complete and deployed
+   - Subject: Personal Coding Journey Documentaion
+   - Completed: December 15, 2025
+   - Deployed: December 15, 2025
+   - Quality: Portfolio-grade, demonstrating modern Full Stack Design principles.
+   - Features: Fixed Sidebar Navigation with smooth scroll-behavior, Responsive Design supporting mobile/tablet layouts, Modern CSS: Custom gradients, box-shadows, and ::after pseudo-elements for aesthetic accents, Custom Code Blocks with syntax styling and dynamic padding, Complex Grid Layouts for skills and connect buttons, Project Showcase components with hover effects and animations.
+   - Sections: Introduction, Web Development, Java Development, Python Projects, C++ Programming, Skills & Tech Stack, Connect With Me.
+   - Live URL: https://mikky-mlh.github.io/Basic-Web-Projects/Projects/Tribute%20Page/
+
+4. ⏳ MANY MORE TO COME!
 
 PORTFOLIO LANDING PAGE:
 ✅ Created professional main page
@@ -260,7 +291,7 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
 ✅ 3. JAVA COLLECTIONS - Completed (Dec 6-7)
    - See detailed list above
 
-🔄 4. BASIC MATHS (3 out of ~7-10 problems):
+🔄 4. BASIC MATHS:
    Problems solved:
    a) Count Digits ✅ (Nov/Dec)
       - Used while loop with n/10 division
@@ -276,10 +307,22 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
       - Saw optimal solution: reverse and compare (O(1) space)
       - Re-implemented optimal version himself
       - This shows EXCELLENT learning: solve → compare → optimize → reimplement
+
+   d) GCD ✅ (Nov/Dec)
+      - Method Used: Euclidean Algorithm (Recursive)
+      - The findHcf method in HCF.java explicitly handles zero cases (if(b == 0) and if(a == 0)) for robustness
+      - An earlier, non-Euclidean approach failed when one number was zero, demonstrating the ability to self-correct and revert/refine to the robust, mathematically sound Euclidean method
+      - Re-implemented optimal version himself
+      - This shows EXCELLENT learning: solve → compare → optimize → reimplement
+
+   e) LCM ✅ (Nov/Dec)
+      - First solution: The method starts at the maximum value (max(a, b)) and increments by that maximum until the number is divisible by the minimum value (min(a, b))
+      - Saw optimal solution: Recognized and applied the mathematical identity: LCM(a, b) = (a / b) / HCF(a, b)
+      -       - Saw optimal solution: Recognized and applied the mathematical identity: LCM(a, b) = (a / b) / HCF(a, b)
+      - The separate, refined hcf method in LCM.java uses a concise ternary operator: (b == 0) ? a : hcf(b, a%b)
+      - This shows EXCELLENT learning: solve → compare → optimize → reimplement
    
-   Remaining problems (~4-7):
-   - GCD (Euclidean algorithm)
-   - LCM
+   Remaining problems (~10):
    - Check Prime
    - Print Divisors
    - Armstrong Number
@@ -290,14 +333,16 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
 ⏳ 7. SORTING TECHNIQUES - NOT STARTED
 ⏳ 8. ARRAYS (First LeetCode problems) - NOT STARTED
 
-TOTAL DSA PROBLEMS SOLVED: 3
-TARGET BY DEC 31 (REVISED): 5-8 problems (accounting for college crisis)
+TOTAL DSA PROBLEMS SOLVED: 5
+TARGET BY DEC 31 (REVISED): 15 problems (accounting for college crisis)
 ORIGINAL TARGET: 15-20 (unrealistic given circumstances)
 
 KEY LEARNING PATTERNS:
 - Integer manipulation: n % 10 (last digit), n / 10 (remove last digit)
 - Space-time tradeoffs: O(n) space vs O(1) space solutions
 - Problem-solving approach: solve independently → compare → optimize → reimplement
+- Fundamental Algorithms: Gained a solid grasp of the Euclidean Algorithm for finding the Greatest Common Divisor (GCD/HCF)
+- Mathematical Properties: Learned to apply the core mathematical identity LCM(a, b) = (a \times b) / HCF(a, b) for efficient computation of the Lowest Common Multiple (LCM).
 - NOT memorizing solutions, actually understanding patterns
 
 --- DEPLOYMENT & PORTFOLIO STATUS ---
@@ -320,8 +365,8 @@ DEPLOYMENT SKILLS ACQUIRED:
 ✅ README documentation with live links
 ✅ Professional portfolio presentation
 
-PORTFOLIO METRICS AS OF DEC 11:
-- Projects: 2 live, deployed, portfolio-quality
+PORTFOLIO METRICS AS OF DEC 15, 2025:
+- Projects: 3 live, deployed, portfolio-quality
 - GitHub: Organized, professional presentation
 - Code quality: Clean, well-structured, modern CSS
 - Responsive design: Mobile-first, tested
@@ -543,14 +588,15 @@ DECEMBER 11 REVISED TARGETS (Accounting for reality):
 ✅ 2 projects deployed (Survey Form + Tribute Page) - DONE
 ✅ Professional portfolio page - DONE
 ✅ Java Collections complete - DONE
-⏳ 5-8 DSA problems total (currently 3, need 2-5 more)
-⏳ Basic Maths 50-70% complete
-⏳ All college assignments submitted on time
+⏳ 15 DSA problems total (currently 3, need 2-5 more)
+⏳ Basic Maths complete
+✅ All college assignments submitted on time
+⏳ Good results in exams
 
-POST-ASSIGNMENT TARGETS (Dec 20-31):
+POST-EXAM TARGETS (Dec 20-31):
 - Complete Basic Maths section
 - Start Basic Recursion
-- Reach 8-10 total DSA problems
+- Reach 15 total DSA problems
 - Consider starting Multi-page Website (if mental health stable)
 
 NEW DAILY EXPECTATIONS:
@@ -576,7 +622,7 @@ THIS IS SUSTAINABLE. Original plan was not.
 
 ================================================================================
 
-=== IMMEDIATE PRIORITIES (DEC 12-19) ===
+=== IMMEDIATE PRIORITIES (DEC 15-19) ===
 
 PAUSE AGGRESSIVE TECHNICAL LEARNING.
 Focus on SURVIVAL: college work + mental health.
@@ -587,24 +633,12 @@ DAILY SCHEDULE DEC 12-19:
 8:30 PM - 9:30 PM: Continue assignment work OR 1 DSA problem if finished early
 9:30 PM - 10:00 PM: Commit any work done (college or coding)
 
-PRIORITY BY DATE:
-- Dec 12-15: Computer assignments (due Dec 16)
-- Dec 15-16: Civil assignment (due Dec 17)
-- Dec 16-17: Physics assignments (due Dec 18)
-- Dec 18-19: Focus on experiments if needed
-
 TECHNICAL WORK:
-- ONLY if college work is done
-- ONLY if mental health is stable
-- NO GUILT if zero coding this week
-
-DSA PROGRESS THIS WEEK:
-- Expected: 0-2 problems (realistic)
-- Target: Don't fail college courses (survival)
+- NONE
 
 POST-CRISIS (DEC 20+):
 - Resume regular technical learning
-- Catch up on DSA (2-3 problems)
+- Catch up on DSA
 - Assess mental state
 - Plan final 10 days of December
 
@@ -708,6 +742,20 @@ ROADMAP PROJECTS:
    
    Live: https://mikky-mlh.github.io/Basic-Web-Projects/
 
+6. Technical Documentation Page (This Page)
+
+   - Deployed 15 December, 2025
+   - Subject: Yuvraj Sarathe's Technical Documentation
+   - Fixed Sidebar Navigation with smooth scroll-behavior.
+   - Responsive Design supporting mobile/tablet layouts.
+   - Modern CSS: Custom gradients, box-shadows, and ::after pseudo-elements for aesthetic accents.
+   - Custom Code Blocks with syntax styling and dynamic padding.
+   - Complex Grid Layouts for skills and connect buttons.
+   - Project Showcase components with hover effects and animations.
+   - Sections: Introduction, Web Development, Java Development, Python Projects, C++ Programming, Skills & Tech Stack, Connect With Me.
+   - Quality: Portfolio-grade, demonstrating modern Full Stack Design principles.
+   - Live URL: (To be added upon final deployment)
+
 ALL PROJECTS:
 - Deployed on GitHub Pages
 - Professional READMEs
@@ -781,24 +829,21 @@ HELPFUL RESPONSES:
 
 ================================================================================
 
-=== COMPARISON: PLAN VS REALITY (22 DAYS IN) ===
+=== COMPARISON: PLAN VS REALITY (26 DAYS IN) ===
 
-PLANNED PROGRESS BY DEC 11 (Original Roadmap):
+PLANNED PROGRESS BY DEC 15 (Original Roadmap):
 - Phase 1 Week 3 complete
 - 3 HTML/CSS projects done
-- 15-20 DSA problems
 - Basic Maths + Java Collections + Basic Recursion started
 - Consistent daily practice
 - 16-18 hrs/week maintained
 
 ACTUAL PROGRESS BY DEC 11:
 - Phase 1 ~40% complete
-- 2 HTML/CSS projects done (3rd not started)
-- 3 DSA problems done
+- 5 DSA problems done
 - Java Collections complete ✅
 - Basic Maths 30-40% done
 - Basic Recursion not started
-- 6-12 hrs/week actual (40-70% reduction from plan)
 
 PERCENTAGE OF PLAN COMPLETED: ~35-40%
 
@@ -981,16 +1026,16 @@ PHASE 1 MILESTONES (Nov 2025 - Dec 2025):
 ✅ Survey Form deployed (Nov 29)
 ✅ Tribute Page deployed (Dec 8-9)
 ✅ Portfolio page created (Dec 9)
+✅ Documentation page created (Dec 15)
 ✅ Java Collections mastered (Dec 6-7)
 ⏳ Basic Maths section (3/7-10 complete)
 ⏳ 8-10 DSA problems total (3/8-10 current)
 ⏳ HTML/CSS fundamentals solid
 
 TARGET BY DEC 31, 2025 (Revised):
-- 2 projects deployed ✅ DONE
-- 5-8 DSA problems (need 2-5 more)
-- Basic Maths 70-100% complete
-- Java Collections complete ✅ DONE
+- 3 projects deployed ✅ DONE
+- 15 DSA problems (need 10 more)
+- Basic Maths complete
 - Ready to start Phase 2 (JavaScript) in January
 
 PHASE 2 TARGETS (Jan-Feb 2026):
