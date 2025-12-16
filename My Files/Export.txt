@@ -222,7 +222,7 @@ PROJECTS COMPLETED & DEPLOYED:
    - Quality: Portfolio-grade, demonstrating modern Full Stack Design principles.
    - Features: Fixed Sidebar Navigation with smooth scroll-behavior, Responsive Design supporting mobile/tablet layouts, Modern CSS: Custom gradients, box-shadows, and ::after pseudo-elements for aesthetic accents, Custom Code Blocks with syntax styling and dynamic padding, Complex Grid Layouts for skills and connect buttons, Project Showcase components with hover effects and animations.
    - Sections: Introduction, Web Development, Java Development, Python Projects, C++ Programming, Skills & Tech Stack, Connect With Me.
-   - Live URL: https://mikky-mlh.github.io/Basic-Web-Projects/Projects/Tribute%20Page/
+   - Live URL: https://mikky-mlh.github.io/Basic-Web-Projects/Projects/Documentation%20Project/
 
 4. ⏳ MANY MORE TO COME!
 
@@ -754,7 +754,7 @@ ROADMAP PROJECTS:
    - Project Showcase components with hover effects and animations.
    - Sections: Introduction, Web Development, Java Development, Python Projects, C++ Programming, Skills & Tech Stack, Connect With Me.
    - Quality: Portfolio-grade, demonstrating modern Full Stack Design principles.
-   - Live URL: (To be added upon final deployment)
+   - Live URL: https://mikky-mlh.github.io/Basic-Web-Projects/Projects/Documentation%20Project/
 
 ALL PROJECTS:
 - Deployed on GitHub Pages
