@@ -318,11 +318,19 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
    e) LCM ✅ (Nov/Dec)
       - First solution: The method starts at the maximum value (max(a, b)) and increments by that maximum until the number is divisible by the minimum value (min(a, b))
       - Saw optimal solution: Recognized and applied the mathematical identity: LCM(a, b) = (a / b) / HCF(a, b)
-      -       - Saw optimal solution: Recognized and applied the mathematical identity: LCM(a, b) = (a / b) / HCF(a, b)
       - The separate, refined hcf method in LCM.java uses a concise ternary operator: (b == 0) ? a : hcf(b, a%b)
       - This shows EXCELLENT learning: solve → compare → optimize → reimplement
+
+   f) Arithmetic Progression (AP) ✅ (Dec 2025)
+      - Problem: Check if array can form arithmetic progression
+      - Approach: Sort array, then verify constant difference between consecutive elements
+      - Edge case handling: Arrays with length ≤ 2 automatically return true
+      - Algorithm: Arrays.sort() + single-pass verification with diff comparison
+      - Time Complexity: O(n log n) due to sorting
+      - Space Complexity: O(1) excluding sort space
+      - Shows: Understanding of sorting applications, edge case handling, and efficient verification logic
    
-   Remaining problems (~10):
+   Remaining problems (~9):
    - Check Prime
    - Print Divisors
    - Armstrong Number
@@ -333,7 +341,7 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
 ⏳ 7. SORTING TECHNIQUES - NOT STARTED
 ⏳ 8. ARRAYS (First LeetCode problems) - NOT STARTED
 
-TOTAL DSA PROBLEMS SOLVED: 5
+TOTAL DSA PROBLEMS SOLVED: 6
 TARGET BY DEC 31 (REVISED): 15 problems (accounting for college crisis)
 ORIGINAL TARGET: 15-20 (unrealistic given circumstances)
 
@@ -588,7 +596,7 @@ DECEMBER 11 REVISED TARGETS (Accounting for reality):
 ✅ 2 projects deployed (Survey Form + Tribute Page) - DONE
 ✅ Professional portfolio page - DONE
 ✅ Java Collections complete - DONE
-⏳ 15 DSA problems total (currently 3, need 2-5 more)
+⏳ 15 DSA problems total (currently 6, need 9 more)
 ⏳ Basic Maths complete
 ✅ All college assignments submitted on time
 ⏳ Good results in exams
