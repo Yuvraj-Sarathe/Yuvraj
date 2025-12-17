@@ -1,20 +1,15 @@
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "compile and run",
+            "label": "Run Java with I/O",
             "type": "shell",
-            "command": "javac \"${file}\" && (if exist \"${fileDirname}\\input.txt\" (java -cp \"${fileDirname}\" \"${fileBasenameNoExtension}\" < \"${fileDirname}\\input.txt\" > \"${fileDirname}\\output.txt\") else (java -cp \"${fileDirname}\" \"${fileBasenameNoExtension}\" > \"${fileDirname}\\output.txt\"))",
+            "command": "cd ${fileDirname} && javac ${fileBasename} Runner.java && java Runner ${fileBasenameNoExtension} < input.txt > output.txt",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "presentation": {
-                "reveal": "silent",
-                "panel": "shared"
-            }
+            "problemMatcher": []
         }
     ]
 }
