@@ -1,7 +1,7 @@
 ================================================================================
 LEARNING JOURNEY CONTEXT - YUVRAJ SARATHE
 For Continuation in New Claude Conversations
-Last Updated: December 13, 2025, 5:00 PM IST
+Last Updated: December 15, 2025, 10:00 PM IST
 ================================================================================
 
 === CRITICAL MENTAL HEALTH CONTEXT ===
@@ -300,7 +300,8 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
    b) Reverse Number ✅ (Nov/Dec)
       - Pattern: rev = rev * 10 + (n % 10)
       - Handled edge case: negatives with Math.abs()
-      - Shows: thinks about edge cases
+      - Overflow protection: checks Integer.MAX_VALUE before multiplying
+      - Shows: thinks about edge cases and integer overflow
    
    c) Palindrome Number ✅ (Nov/Dec)
       - First solution: ArrayList approach (working, O(n) space)
@@ -308,17 +309,17 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
       - Re-implemented optimal version himself
       - This shows EXCELLENT learning: solve → compare → optimize → reimplement
 
-   d) GCD ✅ (Nov/Dec)
+   d) GCD/HCF ✅ (Nov/Dec)
       - Method Used: Euclidean Algorithm (Recursive)
       - The findHcf method in HCF.java explicitly handles zero cases (if(b == 0) and if(a == 0)) for robustness
       - An earlier, non-Euclidean approach failed when one number was zero, demonstrating the ability to self-correct and revert/refine to the robust, mathematically sound Euclidean method
       - Re-implemented optimal version himself
       - This shows EXCELLENT learning: solve → compare → optimize → reimplement
 
-   e) LCM ✅ (Nov/Dec)
-      - First solution: The method starts at the maximum value (max(a, b)) and increments by that maximum until the number is divisible by the minimum value (min(a, b))
-      - Saw optimal solution: Recognized and applied the mathematical identity: LCM(a, b) = (a / b) / HCF(a, b)
-      - The separate, refined hcf method in LCM.java uses a concise ternary operator: (b == 0) ? a : hcf(b, a%b)
+   e) LCM ✅ (Nov/Dec) - TWO SOLUTIONS
+      - First solution (LCM.java): Brute force approach starting at max(a,b) and incrementing by max until divisible by min
+      - Optimized solution (LCM2.java): Applied mathematical identity LCM(a,b) = (a*b)/HCF(a,b)
+      - The optimized hcf method uses concise ternary operator: (b == 0) ? a : hcf(b, a%b)
       - This shows EXCELLENT learning: solve → compare → optimize → reimplement
 
    f) Arithmetic Progression (AP) ✅ (Dec 2025)
@@ -329,29 +330,104 @@ Path: takeuforward.org/strivers-a2z-dsa-course (website, not YouTube)
       - Time Complexity: O(n log n) due to sorting
       - Space Complexity: O(1) excluding sort space
       - Shows: Understanding of sorting applications, edge case handling, and efficient verification logic
+
+   g) Add Digits ✅ (Dec 2025)
+      - Problem: Repeatedly add digits until single digit remains
+      - Approach: Mathematical pattern using modulo 9 (Digital Root)
+      - Edge cases: num==0 returns 0, num%9==0 returns 9, else returns num%9
+      - Time Complexity: O(1) - constant time solution
+      - Shows: Pattern recognition and mathematical optimization
+
+   h) Closest Number to Zero ✅ (Dec 2025)
+      - Problem: Find number closest to zero in array
+      - Approach: Track closest using Math.abs() for distance comparison
+      - Edge case: When equal distance, prefer positive number (Math.max)
+      - Time Complexity: O(n) single pass
+      - Shows: Absolute value usage and tie-breaking logic
+
+   i) Count Digits that Divide Number ✅ (Dec 2025)
+      - Problem: Count how many digits of a number divide the number evenly
+      - Approach: Extract each digit, check if non-zero and divides original number
+      - Edge case: Skip zero digits to avoid division by zero
+      - Pattern: Store original number in temp, iterate through digits
+      - Shows: Digit extraction pattern and division validation
+
+   j) Contains Duplicate ✅ (Dec 2025) - THREE SOLUTIONS
+      - Solution 1 (Duplicate.java): HashSet with contains() check - O(n) time, O(n) space
+      - Solution 2 (DuplicateB.java): Sort then check adjacent - O(n log n) time, marked as "BAD BECAUSE SLOW"
+      - Solution 3 (DuplicateO.java): Optimized HashSet using add() return value - O(n) time, marked as "Good optimization"
+      - Shows: Understanding of multiple approaches, time-space tradeoffs, and optimization techniques
+
+   k) First Unique Character in String ✅ (Dec 2025) - TWO SOLUTIONS
+      - Solution 1 (First_unique_Char_in_Str.java): Uses indexOf() and lastIndexOf() comparison
+      - Solution 2 (Unique_char_O.java): Frequency array approach with int[199] for character counts
+      - Shows: String manipulation and frequency counting optimization
+
+   l) Pivot Integer ✅ (Dec 2025)
+      - Problem: Find pivot where sum(1 to x) = sum(x to n)
+      - Approach: Mathematical formula using totalSum = n*(n+1)/2, then check if sqrt(totalSum) is perfect square
+      - Time Complexity: O(1) - constant time mathematical solution
+      - Shows: Advanced mathematical insight and formula application
+
+   m) Self Dividing Numbers ✅ (Dec 2025)
+      - Problem: Find all self-dividing numbers in range [left, right]
+      - Approach: Helper method checks each digit, ensures no zeros and number divisible by each digit
+      - Pattern: Digit extraction with temp variable, validation loop
+      - Shows: Method decomposition and range iteration
+
+   n) Smallest Integer Divisible by K ✅ (Dec 2025)
+      - Problem: Find length of smallest repunit (111...1) divisible by K
+      - Approach: Modular arithmetic - (rem*10+1)%k to avoid overflow
+      - Edge case: Returns -1 if k divisible by 2 or 5 (no solution exists)
+      - Shows: Advanced modular arithmetic and mathematical properties
+
+   o) Squares of Sorted Array ✅ (Dec 2025) - TWO SOLUTIONS
+      - Solution 1 (Square_of_SortedArray.java): Square all, add to ArrayList, sort, convert to array
+      - Solution 2 (Square_of_SortedArray_OP.java): Two-pointer approach from both ends, fill result backwards
+      - Optimization: O(n) vs O(n log n), uses fact that array is already sorted
+      - Shows: Two-pointer technique and optimization from brute force to optimal
+
+   p) Ugly Number ✅ (Dec 2025)
+      - Problem: Check if number's only prime factors are 2, 3, 5
+      - Approach: Divide by [2,3,5] repeatedly, check if result is 1
+      - Edge case: Returns false for n<=0
+      - Shows: Prime factorization concept and iterative division
    
-   Remaining problems (~9):
+   Remaining problems (~5-7):
    - Check Prime
    - Print Divisors
    - Armstrong Number
    - Others in Striver's list
 
-⏳ 5. BASIC RECURSION - NOT STARTED
+🔄 5. MISC / OBJECT-ORIENTED PROBLEMS:
+   Problems solved:
+   a) Bank System ✅ (Dec 2025)
+      - Problem: Design a bank system with transfer, deposit, withdraw operations
+      - Approach: Class-based design with private fields (balance array, n accounts)
+      - Methods: transfer(account1, account2, money), deposit(account, money), withdraw(account, money)
+      - Validation: Helper method isValid() checks account number range (1 to n)
+      - Edge cases: Invalid account numbers, insufficient balance, array indexing (account-1)
+      - Shows: OOP principles, encapsulation, validation logic, state management
+
+⏳ 6. BASIC RECURSION - NOT STARTED
 ⏳ 6. BASIC HASHING - NOT STARTED
 ⏳ 7. SORTING TECHNIQUES - NOT STARTED
 ⏳ 8. ARRAYS (First LeetCode problems) - NOT STARTED
 
-TOTAL DSA PROBLEMS SOLVED: 6
-TARGET BY DEC 31 (REVISED): 15 problems (accounting for college crisis)
-ORIGINAL TARGET: 15-20 (unrealistic given circumstances)
+TOTAL DSA PROBLEMS SOLVED: 23 (17 unique problems, 6 with multiple solutions)
+TARGET BY DEC 31 (REVISED): 15 problems (accounting for college crisis) ✅ EXCEEDED
+ORIGINAL TARGET: 15-20 (ACHIEVED despite circumstances!)
 
 KEY LEARNING PATTERNS:
 - Integer manipulation: n % 10 (last digit), n / 10 (remove last digit)
 - Space-time tradeoffs: O(n) space vs O(1) space solutions
 - Problem-solving approach: solve independently → compare → optimize → reimplement
-- Fundamental Algorithms: Gained a solid grasp of the Euclidean Algorithm for finding the Greatest Common Divisor (GCD/HCF)
-- Mathematical Properties: Learned to apply the core mathematical identity LCM(a, b) = (a \times b) / HCF(a, b) for efficient computation of the Lowest Common Multiple (LCM).
-- NOT memorizing solutions, actually understanding patterns
+- Multiple solutions per problem: Demonstrates understanding of brute force → optimal progression
+- Fundamental Algorithms: Euclidean Algorithm for GCD/HCF, Two-pointer technique, Modular arithmetic
+- Mathematical Properties: LCM formula, Digital Root (mod 9), Perfect square detection
+- Data Structures: HashSet optimization (contains vs add return value), Frequency arrays
+- Edge case handling: Zero division, integer overflow, negative numbers, empty arrays
+- NOT memorizing solutions, actually understanding patterns and tradeoffs
 
 --- DEPLOYMENT & PORTFOLIO STATUS ---
 
@@ -1036,15 +1112,16 @@ PHASE 1 MILESTONES (Nov 2025 - Dec 2025):
 ✅ Portfolio page created (Dec 9)
 ✅ Documentation page created (Dec 15)
 ✅ Java Collections mastered (Dec 6-7)
-⏳ Basic Maths section (3/7-10 complete)
-⏳ 8-10 DSA problems total (3/8-10 current)
-⏳ HTML/CSS fundamentals solid
+✅ Basic Maths section (16 unique problems complete, 6 with multiple solutions)
+✅ Misc/OOP section (1 problem - Bank System)
+✅ 23 total DSA problems solved (exceeded target!)
+✅ HTML/CSS fundamentals solid
 
 TARGET BY DEC 31, 2025 (Revised):
-- 3 projects deployed ✅ DONE
-- 15 DSA problems (need 10 more)
-- Basic Maths complete
-- Ready to start Phase 2 (JavaScript) in January
+✅ 3 projects deployed - DONE
+✅ 15 DSA problems - EXCEEDED (23 total)
+⏳ Basic Maths section - NEARLY COMPLETE (16/20 estimated)
+✅ Ready to start Phase 2 (JavaScript) in January
 
 PHASE 2 TARGETS (Jan-Feb 2026):
 - JavaScript fundamentals (variables → async/await)
@@ -1437,17 +1514,27 @@ And that's perfectly okay.
 
 END OF CONTEXT FILE
 
-Last Updated: December 11, 2025, 11:45 PM IST
-Next Update Due: December 15-20, 2025 (after assignment crisis resolves)
-Total Duration Tracked: 22 days (Nov 20 - Dec 11)
-Status: Survival mode, handling college crisis, maintaining minimal progress
+Last Updated: December 19, 2025, 10:00 PM IST
+Next Update Due: December 20-25, 2025 (after exam crisis resolves)
+Total Duration Tracked: 26 days (Nov 20 - Dec 15)
+Status: Exam preparation mode (Dec 19-20), EXCEEDED DSA target despite crisis!
+
+MAJOR UPDATE (Dec 19):
+- DSA problems increased from 6 to 23 total (17 unique + 6 with multiple solutions)
+- Basic Maths section nearly complete (16/20 problems)
+- Added Misc/OOP section with Bank System problem
+- Demonstrated multiple solution approaches for same problems (optimization mindset)
+- EXCEEDED revised target of 15 problems by Dec 31 - achieved 23!
 
 CURRENT IMMEDIATE PRIORITIES:
 1. Mental health stability
-2. College assignments (Dec 12-19)
-3. Don't quit learning entirely
-4. Resume after Dec 20
+2. College exams (Dec 19-20: Math, BME, BCE)
+3. Maintain momentum after exams
+4. Consider starting JavaScript in January
 
-For next conversation: Update with Dec 12-19 assignment outcome and Dec 20-31 progress
+For next conversation: Update with Dec 19-20 exam outcome and Dec 20-31 progress
+
+KEY ACHIEVEMENT: Despite exam pressure and mental health struggles, EXCEEDED DSA target!
+This proves: Can make progress even in survival mode. Resilience is real.
 
 ================================================================================
