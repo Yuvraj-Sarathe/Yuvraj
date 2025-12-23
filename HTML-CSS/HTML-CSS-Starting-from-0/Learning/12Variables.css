@@ -12,6 +12,9 @@
     --building-color3: #cc6699;
     --building-color4: #538cc6;
     --window-color1: black;
+    --window-color2: #8cd9b3;
+    --window-color3: #d98cb3;
+    --window-color4: #8cb3d9;
 }
 body{
     height: 100vh;
@@ -27,12 +30,20 @@ body{
     align-items: flex-end;
     justify-content: space-evenly;
 }
-.bb1{
-    width: 10%;
-    height: 70%;
+.building-wrap{
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+.window-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.bb1{
+    width: 10%;
+    height: 70%;
 }
 .bb1-window{
     height: 10%;
@@ -50,22 +61,63 @@ body{
 .bb1d{
     width: 100%;
     height: 70%;
-    background: linear-gradient(orange, var(--building-color1), var(--window-color1));
+    background: linear-gradient(
+        var(--building-color1) 50%, 
+        var(--window-color1)
+    );
 }
 .bb2{
     width: 10%;
     height: 50%;
-    background-color: var(--building-color2, green);
+}
+.bb2a{
+    border-bottom: 5vh solid var(--building-color2);
+    border-left: 5vw solid transparent;
+    border-right: 5vw solid transparent;
+}
+.bb2b{
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        var(--building-color2) 0%,
+        var(--building-color2) 6%,
+        var(--window-color2) 6%,
+        var(--window-color2) 9%
+    );
 }
 .bb3{
     width: 10%;
     height: 55%;
-    background-color: var(--building-color3, pink);
+    background: repeating-linear-gradient(
+        90deg,
+        var(--building-color3),
+        var(--building-color3),
+        var(--window-color3) 15%
+    );
 }
 .bb4{
     width: 11%;
     height: 58%;
-    background-color: var(--building-color4, blue);
+}
+.bb4a{
+    width: 3%;
+    height: 10%;
+    background-color: var(--building-color4);
+}
+.bb4b{
+    width: 80%;
+    height: 5%;
+    background-color: var(--building-color4);
+}
+.bb4c{
+    width: 100%;
+    height: 85%;
+    background-color: var(--building-color4);
+}
+.bb4-window{
+    height: 90%;
+    width: 18%;
+    background: var(--window-color4);
 }
 .fb1{
     width: 10%;
