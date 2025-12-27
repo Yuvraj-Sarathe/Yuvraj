@@ -355,13 +355,25 @@ DETAILS OF DEPLOYED PROJECTS:
    - Live URL: https://mikky-mlh.github.io/Web-Projects/Projects/Product%20Landing%20Page/
    - Shows: Ready for JavaScript phase - already using JS effectively!
 
-5. ✅ PERSONAL PORTFOLIO - PRODUCTION READY
+5. ✅ PERSONAL PORTFOLIO - PRODUCTION READY (UPDATED DEC 25, 2025)
    - Status: Complete (index.html in Web-Projects repository)
-   - Purpose: Main landing page linking to all projects
-   - Quality: Professional presentation
-   - Features: Links to all 4 deployed projects, clean design
+   - Purpose: Main landing page showcasing all projects across all languages
+   - Quality: Professional presentation with language-based categorization
+   - Features: 
+     * Language-specific sections with icons (Java, Python, C++, Web)
+     * Clickable navigation to each language section
+     * All 6 game projects displayed:
+       - Java: Hangman Game
+       - Python: Connect Four, Guess The Number
+       - C++: Tic-Tac-Toe
+       - Web: 5 freeCodeCamp projects collection
+       - DSA: Algorithm practice showcase
+     * Complete skills section
+     * Contact information and social links
+     * Responsive design with modern UI
    - Live URL: https://mikky-mlh.github.io/Web-Projects/
    - Note: This is the 5th required project for freeCodeCamp certification
+   - Update: Added language segregation with Font Awesome icons for better organization
 
 ALL 5 FREECODECAMP CERTIFICATION PROJECTS COMPLETE! ✅
 CERTIFICATION EXAM PASSED! ✅ 🎉
