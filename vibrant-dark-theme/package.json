@@ -1,0 +1,19 @@
+{
+  "name": "vibrant-dark-theme",
+  "displayName": "Vibrant Dark Theme",
+  "description": "A highly colorful dark theme with JetBrains Mono Nerd Font",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Vibrant Dark Theme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/vibrant-dark-theme-color-theme.json"
+      }
+    ]
+  }
+}
