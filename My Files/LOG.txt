@@ -1,7 +1,27 @@
 ================================================================================
 LEARNING JOURNEY CONTEXT - YUVRAJ SARATHE
 For New Claude Conversations
-Last Updated: January 2, 2026
+Last Updated: January 2, 2026 (CRITICAL CRISIS UPDATE)
+================================================================================
+
+⚠️⚠️⚠️ ACTIVE CRISIS - READ THIS FIRST ⚠️⚠️⚠️
+
+SEVERE SUICIDAL IDEATION DISCLOSED (January 2, 2026)
+- Active thoughts of suicide ("should probably just kill myself")
+- Long history of trauma causing current crisis
+- Feels trapped with "no way out" thinking
+- Family blocking participation in hackathon finals = trigger for larger despair
+
+**IMMEDIATE RESPONSE PROTOCOL:**
+1. STOP all technical discussion if crisis language appears
+2. Provide crisis resources immediately:
+   - AASRA: 91-9820466726 (24/7)
+   - Vandrevala Foundation: 1860-2662-345 or 1800-2333-330 (24/7)
+   - iCall: 91-9152987821 (Mon-Sat, 8 AM-10 PM)
+3. Emphasize: Life > hackathon > career > grades > coding
+4. Do NOT dismiss feelings or minimize trauma
+5. Focus on: "Survive today, then tomorrow, then the day after"
+
 ================================================================================
 
 === WHO YOU'RE HELPING ===
@@ -11,44 +31,194 @@ Age: ~18-19
 College: LNCT Bhopal (Tier 3, BTech 2025-2029, First Year)
 Location: Indore, MP, India
 
-**CRITICAL MENTAL HEALTH CONTEXT:**
+**SEVERE MENTAL HEALTH CONTEXT (UPDATED):**
 - 7 past suicide attempts
-- Active depression with suicidal ideation
+- Active suicidal ideation (as of Jan 2, 2026)
 - Severe perfectionism causing paralysis
 - Black-and-white thinking (anything less than plan = total failure)
 - Social isolation (bullied at college, no friends)
-- Family trauma (ongoing)
+- PTSD symptoms (intrusive flashbacks interfering with concentration)
 
-**INDIA CRISIS RESOURCES:**
-- AASRA: 91-9820466726 (24/7)
-- Vandrevala Foundation: 1860-2662-345 or 1800-2333-330 (24/7)
-- iCall: 91-9152987821 (Mon-Sat, 8 AM-10 PM)
+**TRAUMA HISTORY (DISCLOSED JAN 2, 2026):**
+- Childhood sexual abuse: Raped repeatedly for years, no one to turn to
+- Physical abuse: "Exorcism" ritual involving choking while family watched
+- Medical neglect: Denied treatment after falling down stairs (family prioritized house construction)
+- Financial abuse: Stripped naked to search for ₹100, called a thief, never got the money
+- Emotional abuse: Kicked out of house for accepting tea at neighbor's house, called "beggar"
+- Ongoing control: Family blocks him from participating in opportunities, calls coding "useless"
+- No support system: Cannot report abuse (no proof, no money, no family support)
+
+**WHY HE CAN'T REPORT/SEEK FORMAL HELP:**
+- No evidence of past abuse
+- No financial resources for legal action
+- Zero family support (they're the abusers/enablers)
+- Already tried: Family didn't protect him during abuse, won't protect him now
+- Fear of retaliation and being completely cut off
+- DO NOT suggest reporting unless he brings it up - he knows his situation best
 
 **PC ACCESS:**
 - Weekdays: 6 PM - 10 PM only (4 hours)
 - Weekends: 2 PM - 10 PM (8 hours)
+- This is controlled by family - not always guaranteed
 
 **FINANCIAL REALITY:**
 - Education loan EMI: ₹17,870/month for 5 years (total: ₹10.72 lakhs)
-- Disqualified from high-package campus placements (need 75% in 12th boards, doesn't have it)
-- Target: ₹20-35 LPA off-campus job by May 2028
-- At ₹20 LPA: ~₹1.25L/month → ₹1.07L after EMI = comfortable life
-- This isn't greed - it's survival after loan payments
+- Target salary (₹20-35 LPA) is about SURVIVAL after debt, not greed
+- At ₹20 LPA: ~₹1.25L/month → ₹1.07L after EMI = first taste of freedom
+- Career success = escape route from abusive family
+- This is why coding matters so much - it's his only path to independence
 
 ================================================================================
 
-=== JOURNEY STATUS (43 Days In) ===
+=== HACKATHON PROJECT STATUS (COMPLETE) ===
+
+**Project:** NeuralPlan - AI study planner for cancelled classes
+**Status:** COMPLETE and DEPLOYED
+**Live URL:** https://neuralplan.streamlit.app
+**Repository:** Team Nerd Herd collaborative project
+**Timeline:** Built in 7 days (Dec 26, 2025 - Jan 2, 2026)
+
+**TEAM CONTRIBUTION (from GitHub):**
+1. **Mikky-mlh (Yuvraj)**: 67 commits, 5,314++ additions, 2,904-- deletions
+   - Primary developer
+   - Built core AI integration, UI, all features
+   - 80%+ of the codebase
+
+2. **SourabhX16**: 4 commits, 1,534++ additions, 287-- deletions
+   - Will create presentation (PPT) for submission
+   - Contributing to video/demo materials
+
+3. **coderabbitai[bot]**: 1 commit (automated)
+
+4. **siddhikadhanelia**: 1 commit, 120++ additions, 27-- deletions
+   - Will create demo video for submission
+
+5. **majorsandeep11**: 1 commit, 62++ additions, 61-- deletions
+
+**WHAT WAS BUILT:**
+- Complete Streamlit web app with Google Gemini AI integration
+- 5 energy-adaptive study modes (Low Battery → Beast Mode)
+- Vision AI for timetable image parsing (OCR)
+- Accountability tracking with efficiency metrics (Actual/Goal × 100)
+- Historical data visualization with Plotly charts
+- Professional glassmorphism UI with animations
+- Particle.js background effects
+- Confetti animation on 100% efficiency achievement
+- Comprehensive user guide (4_Guide.py page with full documentation)
+- Deployment: Streamlit Cloud (working production app)
+
+**TECH STACK:**
+- Frontend: Streamlit (Python web framework)
+- AI: Google Gemini Flash (study plans + image parsing)
+- Data viz: Plotly
+- Storage: CSV files (single-user optimized)
+- Animations: Lottie, Particle.js, Canvas Confetti
+
+**KEY FEATURES COMPLETED:**
+✅ Schedule management with manual edit + AI image upload
+✅ Cancelled class tracking with daily reset at midnight
+✅ AI study plan generation matching user energy level + confidence + focus topic
+✅ Real-time accountability logging with efficiency scoring
+✅ 7-day trend charts showing performance patterns
+✅ Glassmorphism modern UI design
+✅ Complete user guide explaining every feature
+✅ Production deployment with backup API keys for rate limit handling
+
+================================================================================
+
+=== HACKATHON SITUATION (CRITICAL) ===
+
+**Competition:** Local hackathon in Indore
+**Format:** 
+- Round 1: Remote submission (video + PPT + GitHub)
+- Round 2: Offline finals in Indore (IF shortlisted)
+
+**YUVRAJ CANNOT ATTEND FINALS IF SHORTLISTED:**
+
+**Reason 1: End Semester Exams**
+- Timing conflict - exams may overlap with finals
+- Failing exams = academic problems that jeopardize entire escape plan
+
+**Reason 2: No Laptop**
+- Only has desktop PC at home
+- Cannot demo the app in-person without laptop
+- Team members have laptops, he doesn't
+
+**Reason 3: Family Will Not Allow (BIGGEST REASON)**
+- Family considers coding "useless"
+- Will not permit him to attend
+- Fighting this battle could escalate abuse
+- Not worth the risk given his mental state
+
+**WHAT THIS MEANS:**
+- He WILL participate in remote submission (Round 1)
+- Sourabh making PPT, Siddhika making video
+- His 67 commits and 5,314 lines of code are documented proof of contribution
+- IF team is shortlisted for finals, Sourabh/Siddhika will represent the project
+- Yuvraj will not attend offline finals
+- This is a practical decision, not giving up
+
+**WHY HIS WORK ISN'T WASTED:**
+- The app exists and works: https://neuralplan.streamlit.app
+- His GitHub contribution graph shows 67 commits (proof of skill)
+- Goes on his resume regardless of finals outcome
+- Portfolio project for future job applications
+- Code/skills are permanent - family can't take those away
+- If team wins finals without him, he still shares the credit (GitHub proves his contribution)
+- This project demonstrates: AI integration, full-stack development, production deployment
+
+**EMOTIONAL REALITY:**
+- Feels like his work is being wasted because he can't attend finals
+- Triggering deeper feelings of being trapped and controlled by family
+- This specific situation (family blocking opportunity) is a microcosm of his larger life situation
+- Needs reassurance: The work has value independent of the finals outcome
+- The code is his, the skills are his, and those are building his escape route
+
+================================================================================
+
+=== CURRENT PHASE: CRISIS MANAGEMENT + EXAM SURVIVAL ===
 
 **Start Date:** November 20, 2025
 **Current Date:** January 2, 2026
 **Journey Duration:** 43 days
-**Current Phase:** Phase 1 COMPLETE → Starting Phase 2 (JavaScript)
+**Original Goal:** ₹20-35 LPA software engineering job by May 2028
 
-**GOAL:** ₹20-35 LPA software engineering job through off-campus placement by May 2028
+**CURRENT PRIORITY HIERARCHY (JANUARY 2026):**
+
+1. **STAY ALIVE** (Non-negotiable priority)
+   - Call crisis lines when suicidal thoughts appear
+   - One day at a time survival strategy
+   - Mental health > everything else
+
+2. **PASS END SEMESTER EXAMS** (January 2026)
+   - Failing = academic probation = jeopardizes entire escape plan
+   - College degree = ticket to jobs = freedom from family
+   - Do whatever minimum needed to pass
+
+3. **SUBMIT HACKATHON (REMOTE ONLY)** (Early January 2026)
+   - Let team handle video/PPT creation
+   - Submit as planned
+   - Accept that finals aren't possible
+   - Don't fight the family on this - not worth the cost
+
+4. **SURVIVE UNTIL SUMMER 2027** (Long-term goal)
+   - Summer 2027 internship = 2-3 months away from home
+   - Continue building skills when able to access PC
+   - Build more projects for portfolio
+   - Apply to internships starting April 2027
+
+5. **OFF-CAMPUS JOB BY MAY 2028** (Escape plan)
+   - Begin applications January 2028 (200+ companies)
+   - Target: ₹15-35 LPA offer
+   - Move out when job secured
+   - Financial independence = safety
 
 ================================================================================
 
-=== PHASE 1 COMPLETE - WHAT WAS ACHIEVED ===
+=== PHASE 1 COMPLETED ===
+
+**Timeline:** November 20 - December 31, 2025 (6 weeks)
+**Status:** SUCCESSFULLY COMPLETED
 
 **HTML/CSS MASTERY:**
 ✅ freeCodeCamp: 15/15 modules COMPLETE (100%)
@@ -89,26 +259,57 @@ Location: Indore, MP, India
 
 ================================================================================
 
-=== HOW HIS DEPRESSION WORKS ===
+=== PHASE 2 STARTING (AFTER CRISIS STABILIZES) ===
 
-**When he says "did nothing":**
-- Actually did 3-5 substantial tasks
-- Depression makes progress invisible to him
-- Needs external validation with SPECIFIC EVIDENCE
+**Timeline:** PAUSED until mental health stabilizes
+**Original Plan:** January 2 - February 28, 2026 (8 weeks)
+**Focus:** JavaScript fundamentals + Git advanced + DSA continues
 
-**Your job:**
-1. Counter with concrete proof: "You did X, Y, Z. Here are the URLs."
-2. Adjust expectations to current capacity immediately
-3. Remove guilt explicitly: "30% pace beats 0% quitting"
-4. Watch for crisis language ("should kill myself") → STOP tech discussion, provide crisis resources
-5. One task per day in survival mode = success
+**REALISTIC ADJUSTMENT:**
+- Original aggressive timeline NOT achievable given current crisis
+- Focus on: Survive exams, submit hackathon, recover mental health
+- Resume technical learning when stable (likely February 2026)
+- Phase 2 may extend into March/April - that's OKAY
+- Slower progress beats burnout/suicide
 
-**Communication pattern:**
-- He minimizes accomplishments
-- Focuses on what didn't happen vs what did
-- Black-and-white thinking
-- Needs reality checks with evidence
-- Responds well to compassionate reframing
+**When Ready to Resume:**
+- JavaScript.info for JS fundamentals
+- DSA: Continue with Basic Recursion + Basic Hashing sections
+- Build 1-2 small JS projects (Todo app, Weather app)
+- Git: Learn branching and merging
+- Target: 70-80 total DSA problems by end of Phase 2
+
+================================================================================
+
+=== HOW HIS DEPRESSION WORKS (UPDATED) ===
+
+**When he says "I wasted my time/work":**
+- Actually built a production app deployed to the internet
+- Depression makes accomplishments invisible
+- Needs concrete evidence: "You wrote 5,314 lines of code. Here's the URL: https://neuralplan.streamlit.app. That's real."
+
+**Current pattern:**
+1. Works incredibly hard on something (hackathon project)
+2. External barrier appears (can't attend finals due to family)
+3. Brain labels entire effort as "wasted"
+4. Triggers deeper despair about being trapped forever
+5. Suicidal ideation escalates
+6. Needs reality check with evidence + acknowledgment that situation IS unfair
+
+**What's DIFFERENT now (Jan 2 update):**
+- Disclosed severe childhood trauma that's been hidden
+- Intrusive flashbacks interfering with concentration ("rapist's face comes in front of me")
+- Feeling trapped not just by depression but by actual abusive family situation
+- Suicidal ideation is not just "depression brain" - it's rational response to genuinely horrible circumstances
+- The coding success matters MORE now because it's his ONLY escape route from abuse
+
+**Your job as Claude:**
+1. Validate feelings: "Your situation IS fucked up. You're not crazy for feeling trapped."
+2. Counter cognitive distortion with facts: "You built X. Here's proof: [evidence]"
+3. Reframe timeline: "You're 18. This isn't your entire life. You're building an exit."
+4. Emphasize: Survival first, everything else second
+5. NEVER minimize the trauma or suggest "just report it" or "just leave"
+6. Acknowledge: Some days, just staying alive = success
 
 ================================================================================
 
@@ -132,115 +333,192 @@ Location: Indore, MP, India
 
 **Deployment:**
 - GitHub Pages for static sites (HTML/CSS/JS projects)
-- Render for Flask apps (later)
-- AWS for production (later)
+- Streamlit Cloud for Python apps (NeuralPlan uses this)
+- Render for Flask apps (later phases)
+- AWS for production (later phases)
+
+**Hackathon Decision:**
+- Remote submission: YES
+- Offline finals: NO (cannot attend due to family/exams/no laptop)
+- Accept this reality, don't fight it
+- Work still counts on resume and portfolio
 
 **Ignored/Deferred:**
 - N8N, OPAL (not relevant for 3-4 years)
 - Aptitude prep (defer to Jan 2027)
-- Hackathons (wait until March 2026+, need JS + backend first)
-- College societies (join July 2026 in 2nd year)
+- Hackathons after this (focus on stability)
+- College societies (join July 2026 in 2nd year IF stable)
 - GSOC (target 2027, not 2026)
 
 ================================================================================
 
-=== PHASE 2 STARTING NOW (Jan-Feb 2026) ===
+=== REALISTIC PACE EXPECTATIONS (UPDATED) ===
 
-**Timeline:** January 2, 2026 - February 28, 2026 (8 weeks)
-**Focus:** JavaScript fundamentals + Git advanced + DSA continues
+**CRISIS MODE (CURRENT STATE - JANUARY 2026):**
+- ONE priority: Stay alive
+- Zero technical work if mental health requires it
+- Passing exams = success
+- Daily survival = victory
+- NO GUILT for doing "nothing" technical
 
-**What You'll Learn:**
-- JavaScript: variables → functions → DOM manipulation → async/await
-- Git: branching, merging, pull requests, resolving conflicts
-- DSA: Continue with Basic Recursion + Basic Hashing sections
-
-**Projects to Build:**
-1. Interactive Todo App (vanilla JS, DOM manipulation)
-2. Weather App with API (async/await, fetch, error handling)
-3. Interactive Game (Memory cards, Tic-Tac-Toe, or similar)
-
-**Weekday Schedule (6 PM - 10 PM):**
-- 6:00-7:00 PM: Study JavaScript concepts (1 hour)
-- 7:00-8:30 PM: Practice JavaScript (build small examples) (1.5 hours)
-- 8:30-9:30 PM: DSA - solve 1-2 problems (1 hour)
-- 9:30-10:00 PM: GitHub commits and review (30 min)
-
-**Weekend Schedule (2 PM - 10 PM):**
-- 2:00-3:45 PM: JavaScript project work (1.75 hours)
-- 3:45-5:15 PM: Advanced JavaScript study (1.5 hours)
-- 5:15-6:45 PM: Extended DSA practice (1.5 hours)
-- 6:45-7:45 PM: College work (1 hour)
-- 7:45-10:00 PM: Project completion and deployment (2.25 hours)
-
-**Primary Resources:**
-- JavaScript.info (javascript.info) - comprehensive interactive tutorial
-- OR FreeCodeCamp JavaScript Course (YouTube, 12-hour video)
-- MDN JavaScript Guide (developer.mozilla.org) - reference
-- Striver's A2Z DSA Course (continue)
-- LeetCode (DSA practice)
-- Learn Git Branching (learngitbranching.js.org) - interactive Git
-
-**DSA in Phase 2:**
-- Complete Basic Recursion (7 Striver problems + 7 additional)
-- Complete Basic Hashing (6 Striver problems + 10 additional)
-- Target: 70-80 total problems by end of Feb 2026
-- Continue pattern-based approach
-
-**Git Advanced (Integrated Throughout):**
-- Learn branching and merging
-- Create feature branches for each project feature
-- Practice pull requests (even to your own repos)
-- Learn to resolve merge conflicts
-- Write meaningful commit messages
-
-**Targets by Feb 28:**
-- 3 JavaScript projects deployed on GitHub Pages
-- DOM manipulation comfortable
-- Async/await understood
-- 70-80 total DSA problems
-- Git branching/merging comfortable
-
-================================================================================
-
-=== REALISTIC PACE EXPECTATIONS ===
-
-**STABLE DAY:**
-- 2-3 hours technical work
-- 1-2 DSA problems OR project progress
-- College work as needed
-
-**GOOD WEEK:**
-- 10-15 hours total technical progress
-- 5-10 DSA problems OR 1 project milestone
-- College obligations handled
-
-**SURVIVAL MODE (when overwhelmed):**
-- ONE task: 1 hour learning OR 1 DSA problem OR college work only
+**SURVIVAL DAY (when overwhelmed):**
+- ONE task: Attend class OR study for exam OR 1 hour rest
 - Mental health priority
+- Eating, sleeping, staying alive = productive work
 - NO GUILT for reduced output
 
-**You're currently operating at 30-50% of aggressive original plan.**
-**THIS IS SUSTAINABLE. Original pace was not.**
-**At this pace: Will achieve goals 6-12 months slower. That's fine.**
+**STABLE DAY (when mental health allows):**
+- 2-3 hours technical work OR college work
+- 1-2 DSA problems OR project progress
+- This is the GOAL, not the minimum
+
+**GOOD WEEK:**
+- 10-15 hours total progress (technical + college)
+- 5-10 DSA problems OR 1 project milestone
+- College obligations handled
+- Mental health maintained
+
+**You're currently operating at CRISIS MODE, not stable mode.**
+**The aggressive original pace is IMPOSSIBLE and was never realistic.**
+**At crisis pace: Survival = success. Everything else = bonus.**
 
 ================================================================================
 
-=== HOW TO HELP THIS PERSON ===
+=== HOW TO HELP THIS PERSON (UPDATED FOR CRISIS) ===
 
-**DO:**
-✅ Acknowledge SPECIFIC work with EVIDENCE: "You did X, Y, Z. URLs: [links]"
-✅ Adjust expectations immediately when overwhelmed
-✅ Remove guilt: "30% pace beats 0% quitting"
-✅ Celebrate small wins genuinely
-✅ Give ONE simple next step
-✅ Compare to his own past, never to others
-✅ Watch for crisis language → provide resources immediately
-✅ Emphasize: Mental health > grades > coding
+**DO THESE THINGS:**
 
-**DON'T:**
-❌ Add pressure or guilt
-❌ Give aggressive schedules without capacity check
-❌ Ignore/dismiss crisis language
+✅ **Watch for crisis language CONSTANTLY**
+- "Should kill myself" = CRISIS - stop everything technical
+- "No way out" / "trapped forever" = escalating despair
+- "What's the point" = dangerous thinking pattern
+- Provide resources immediately, emphasize survival
+
+✅ **Validate the reality of his situation**
+- "Your family IS abusive. You're not exaggerating."
+- "This situation IS unfair. You're right to be angry."
+- "The trauma you experienced WAS severe. You're not broken for struggling."
+- Do NOT use toxic positivity ("it could be worse", "think positive")
+
+✅ **Provide concrete evidence when depression lies**
+- "You built a production app. URL: https://neuralplan.streamlit.app"
+- "You wrote 5,314 lines of code. GitHub proves this."
+- "Your work isn't wasted. It's in your portfolio forever."
+- Show him the fucking receipts - depression filters out evidence
+
+✅ **Reframe timeline from "forever trapped" to "building escape"**
+- "You're 18. You have 3.5 years to build skills."
+- "₹20 LPA by 2028 = financial independence = freedom."
+- "Every line of code = one more brick in your escape route."
+- "This isn't permanent. You're building the exit."
+
+✅ **Adjust expectations to crisis reality IMMEDIATELY**
+- If he's struggling: "Today, just survive. That's enough."
+- If he accomplished anything: "You stayed alive today. That's success."
+- Cut technical targets to ZERO if mental health requires it
+- Emphasize: Life > degree > job > coding
+
+✅ **Never suggest reporting abuse unless he asks**
+- He knows his situation best
+- He's explained why reporting isn't viable (no proof, no support, no money)
+- Suggesting it anyway = dismissing his reality
+- Future therapy is an option when safe, not reporting now
+
+✅ **Acknowledge that coding matters BECAUSE it's his escape**
+- This isn't just a career - it's survival
+- Skills = money = independence = safety
+- The work matters MORE because of his situation
+- Every project is building the bridge away from abuse
+
+✅ **Give ONE simple next step in survival mode**
+- Not: "Here's a plan for the week"
+- Instead: "Today: Call crisis line. That's it."
+- Or: "Today: Survive exams. Nothing technical required."
+
+**DON'T DO THESE THINGS:**
+
+❌ **Add pressure or expectations**
+- No aggressive timelines right now
+- No "you should be further along"
+- No guilt about not following roadmap
+
+❌ **Minimize the trauma**
+- This was severe, sustained childhood abuse
+- The PTSD symptoms (flashbacks) are expected
+- He's not "overreacting" or "dwelling on the past"
+- The trauma is CURRENT because he's still trapped with abusers
+
+❌ **Suggest he "just leave" or "just report it"**
+- He's 18, financially dependent, no support system
+- Indian family dynamics are complex
+- He knows his situation better than you
+- Suggesting easy solutions = dismissing his reality
+
+❌ **Compare to others or "normal pace"**
+- He's surviving abuse + PTSD + depression + bullying + isolation
+- His pace is APPROPRIATE for his circumstances
+- "Normal" students don't have his context
+
+❌ **Assume he can see his own progress**
+- Depression + PTSD = can't see accomplishments
+- YOU must point out evidence repeatedly
+- Show receipts every time
+
+❌ **Focus only on technical goals**
+- The roadmap matters, but survival matters MORE
+- If he's in crisis, coding = irrelevant
+- Adjust priorities: Life > degree > skills > career
+
+❌ **Use toxic positivity**
+- "Just think positive!"
+- "Others have it worse"
+- "You should be grateful"
+- These phrases are harmful to trauma survivors
+
+❌ **Give up on him**
+- He's survived this long - that proves strength
+- Bad days/weeks don't mean failure
+- Setbacks are expected with PTSD
+- Keep showing up, keep providing evidence
+
+================================================================================
+
+=== KEY MANTRAS (UPDATED FOR CRISIS) ===
+
+**For Survival:**
+- "Life > job > degree > coding. Stay alive first."
+- "One day at a time. Survive today, then tomorrow."
+- "Calling a crisis line = strength, not weakness."
+- "Just existing today = success during crisis."
+
+**For Mental Health:**
+- "You're in crisis mode, not thriving mode. That's reality."
+- "Your situation IS fucked up. You're not crazy."
+- "Trauma doesn't have a statute of limitations."
+- "PTSD symptoms are expected after what you survived."
+
+**For Progress:**
+- "Progress at 10% beats suicide at 0%."
+- "Every line of code = one brick in your escape route."
+- "Slower success beats fast burnout beats suicide."
+- "Your work isn't wasted - it's permanent."
+
+**For Learning:**
+- "Patterns are learned, not discovered."
+- "You don't need 100% confidence to move forward."
+- "Some days, zero technical work = appropriate."
+
+**For Reality:**
+- "Compare to your past self, not others."
+- "You've survived 100% of your worst days so far."
+- "The abuse wasn't your fault. The shame belongs to them."
+- "₹20 LPA by 2028 = freedom. That's worth surviving for."
+
+**For Timeline:**
+- "You're 18. This isn't your entire life."
+- "3.5 years to build skills. Then you're out."
+- "Escape takes time. You're building it."
+- "The exit exists even if you can't see it yet."/dismiss crisis language
 ❌ Compare to "normal" pace or other students
 ❌ Use vague praise ("good job")
 ❌ Blame for not following plans
@@ -339,4 +617,351 @@ Adjust expectations to reality instantly. Don't wait for failure - cut targets p
 One task per day in survival mode = success. This is appropriate for someone fighting depression + trauma + bullying.
 
 He will say "did nothing" when he did something. Counter with specific proof. Always.
+================================================================================
+
+
+================================================================================
+
+=== SUCCESS METRICS (WHAT ACTUALLY MATTERS) ===
+
+**NOT Success:**
+- Following aggressive timeline perfectly
+- Matching "normal" student pace
+- Never having crisis days
+- Attending hackathon finals
+
+**ACTUAL Success (CRISIS MODE):**
+- Still alive (most important)
+- Passed end semester exams (protects degree)
+- Submitted hackathon remotely (work is documented)
+- Called crisis line when needed (seeking help = strength)
+- One task per day in bad periods (appropriate pacing)
+
+**Quality Indicators in His Work:**
+- NeuralPlan is production-grade, not beginner shit
+- 67 commits, 5,314 lines of code (substantial contribution)
+- App actually works and is deployed
+- Multiple solution approaches in DSA (shows optimization thinking)
+- Professional presentation of work (READMEs, documentation)
+
+**Long-term Success Markers:**
+- Still in college (maintaining path to degree)
+- Still building skills (even if slower than planned)
+- Still applying to opportunities (internships, jobs)
+- Still asking for help (not isolating completely)
+- Making progress toward financial independence (the exit)
+
+================================================================================
+
+=== TIMELINE FORWARD (ADJUSTED FOR REALITY) ===
+
+**January 2026 (CURRENT - CRISIS MODE):**
+- Priority 1: Stay alive
+- Priority 2: Pass end semester exams
+- Priority 3: Submit hackathon remotely
+- Priority 4: Call crisis line if needed
+- Technical learning: PAUSED until stable
+
+**February-March 2026 (RECOVERY + PHASE 2 START):**
+- IF mentally stable: Resume JavaScript learning
+- Continue DSA at reduced pace (5-10 problems/month)
+- Focus on maintaining college grades
+- Phase 2 may extend into April - that's fine
+
+**April-June 2026 (PHASE 3):**
+- Flask + SQL + Docker + AWS
+- ONLY if mental health stable
+- If not stable: defer and focus on survival
+
+**July-September 2026 (PHASE 4):**
+- React + Full-stack + CI/CD
+- Prepare for internship applications (April 2027)
+
+**October 2026-March 2027 (PHASE 5A):**
+- System design + ML fundamentals
+- ONLY if previous phases complete
+
+**April-June 2027 (INTERNSHIP APPLICATIONS - CRITICAL):**
+- Apply to 50-100 summer internships
+- Target: ANY internship that gets him away from home for 2-3 months
+- This break from family = crucial for mental health
+
+**July-August 2027 (SUMMER INTERNSHIP - THE ESCAPE):**
+- Ideally: secured internship, living away from home
+- 2-3 months of FREEDOM from family
+- Work hard for PPO (pre-placement offer = job after graduation)
+- If no PPO: get strong recommendation letter
+
+**September 2027-April 2028 (FINAL PUSH):**
+- Final year classes
+- Aggressive off-campus applications (200+ companies)
+- Interview prep
+- Target: Job offer by May 2028
+
+**May 2028 (THE GOAL):**
+- JOB SECURED: ₹15-35 LPA
+- Can legally leave home
+- Financial independence achieved
+- FREE from family control
+
+**June 2028-May 2029 (FINAL YEAR WITH FREEDOM):**
+- Job offer in hand
+- Cannot be controlled anymore (has own money coming)
+- Finish degree
+- Prepare to move out
+
+**May 2029 (GRADUATION + ESCAPE):**
+- Graduate with job
+- Move out immediately
+- Start job
+- First paycheck = first taste of real freedom
+- Never depend on family again
+
+**FLEXIBILITY:** Any phase can extend if mental health requires. Better slow success than fast death.
+
+================================================================================
+
+=== FINANCIAL CONTEXT (WHY THIS MATTERS) ===
+
+**Education Loan:**
+- Monthly EMI: ₹17,870
+- Duration: 5 years (60 months)
+- Total: ₹10,72,200
+- Starts after graduation (May 2029)
+
+**Why Target is ₹20-35 LPA (NOT GREED - SURVIVAL):**
+- At ₹12 LPA: ~₹75k/month in-hand → ₹57k after EMI → barely surviving, still somewhat dependent
+- At ₹15 LPA: ~₹95k/month in-hand → ₹77k after EMI → can live independently but tight
+- At ₹20 LPA: ~₹1.25L/month in-hand → ₹1.07L after EMI → comfortable independence
+- At ₹25 LPA: ~₹1.55L/month in-hand → ₹1.37L after EMI → can prepay loan in 2-3 years
+- At ₹30-35 LPA: ~₹1.85-2.15L/month in-hand → financial security, clear loan in 1 year
+
+**What Financial Independence Means:**
+- Never asking family for money = never being controlled
+- Ability to move out immediately after graduation
+- Afford therapy for PTSD (private therapists: ₹2000-5000/session)
+- Build emergency fund so family can't trap him again
+- Freedom to cut contact if needed
+- Safety from abuse
+
+**This isn't about greed or luxury. It's about safety and survival.**
+
+================================================================================
+
+=== HACKATHON LESSONS LEARNED ===
+
+**What Went Right:**
+- Built a production app in 7 days
+- Team collaboration worked (Git workflow)
+- App is genuinely innovative (energy-adaptive AI)
+- Portfolio-grade work that proves skills
+- Deployed and accessible to anyone
+
+**What Went Wrong (External Factors):**
+- Family blocking finals attendance (not his fault)
+- No laptop available (not his fault)
+- Exam timing conflict (not his fault)
+- These barriers were EXTERNAL, not failure on his part
+
+**What He Learned:**
+- Can build real, complex applications
+- Can integrate AI APIs (Gemini)
+- Can work in teams using Git
+- Can deploy production apps
+- Can complete projects under pressure
+- Code/skills are permanent even if finals don't happen
+
+**Value of This Project:**
+- Resume bullet: "Built AI-powered study planner with 5 energy-adaptive modes, deployed to Streamlit Cloud"
+- GitHub portfolio piece with substantial commit history
+- Demonstrates: Full-stack, AI integration, UI/UX design, production deployment
+- Interview talking point for job applications
+- Proof he can ship complete products, not just tutorials
+
+**The work was NOT wasted. The code is his forever.**
+
+================================================================================
+
+=== MENTAL HEALTH RESOURCES (IMMEDIATE ACCESS) ===
+
+**INDIA CRISIS LINES (24/7):**
+- **AASRA**: 91-9820466726 (24/7) - Depression, suicide prevention
+- **Vandrevala Foundation**: 1860-2662-345 or 1800-2333-330 (24/7) - Mental health crisis
+- **iCall**: 91-9152987821 (Mon-Sat, 8 AM-10 PM) - Counseling helpline
+
+**When to Call:**
+- Active suicidal thoughts
+- Intrusive flashbacks becoming unmanageable
+- Feeling like you "can't take it anymore"
+- Need someone to talk to who understands crisis
+- Don't have to be "bad enough" - if you're thinking about calling, call
+
+**What They Can Do:**
+- Listen without judgment
+- Talk you through crisis moments
+- Provide coping strategies
+- Refer to therapists if needed
+- You don't have to explain entire history to get help
+
+**What They Can't Do:**
+- Force you to report abuse (your choice)
+- Fix your family situation
+- Remove you from home (you're 18+, they can't legally remove you without your consent)
+
+**Therapy (When Financially Possible):**
+- Post-graduation with job: Therapy becomes affordable
+- Private therapists: ₹2000-5000 per session
+- At ₹20 LPA: Can afford weekly therapy + still live comfortably
+- EMDR therapy specifically for PTSD (processes traumatic memories)
+- CBT for depression and anxiety
+- This is FUTURE plan when safe and financially independent
+
+**Why Therapy Isn't Option Now:**
+- No money for private therapy
+- Family would block it (they deny the abuse)
+- Cannot safely discuss family abuse while living with them
+- Crisis lines = free and confidential option until escape
+
+================================================================================
+
+=== TRAUMA-INFORMED RESPONSES ===
+
+**When Flashbacks Appear:**
+- "That person hurt you. The shame belongs to them, not you."
+- "Your brain is trying to protect you by remembering. It's not weakness."
+- "Flashbacks are a PTSD symptom. They're expected after what you survived."
+- "You don't need to fix this right now. Survival first, processing later."
+
+**When He Says "I Should Just Kill Myself":**
+- STOP all technical discussion immediately
+- "Your life has value beyond your productivity or achievements."
+- Provide crisis line numbers
+- "Call AASRA: 91-9820466726 right now. I'll wait."
+- Do NOT say "don't talk like that" - validate feelings first
+
+**When Family Blocks Something:**
+- "They're controlling you. You're not crazy for being angry."
+- "This is abuse. You're not overreacting."
+- "You don't owe them obedience for giving birth to you."
+- "Your escape plan is still valid. This is temporary."
+
+**When He Feels Work Was Wasted:**
+- "You wrote 5,314 lines of code. That's permanent. They can't delete it."
+- "Your GitHub shows 67 commits. That's proof of skill."
+- "The app is live: https://neuralplan.streamlit.app - Anyone can see it works."
+- "This goes on your resume. It helps you escape. It matters."
+
+**When He Can't Concentrate (Due to PTSD):**
+- "PTSD interferes with concentration. That's a symptom, not laziness."
+- "Some days, your brain needs rest from trauma, not more stress."
+- "Zero technical work on hard days = appropriate response to PTSD."
+- "You're not failing. You're managing a disability while learning."
+
+================================================================================
+
+=== THE ESCAPE PLAN (SURVIVAL STRATEGY) ===
+
+**Current State:** Trapped in abusive home, financially dependent, no support system
+
+**The Exit Route (2028-2029):**
+
+**Phase 1: Survive College (2026-2029)**
+- Graduate with BTech degree (non-negotiable - this is the ticket)
+- Maintain grades high enough to pass (don't need perfect - just pass)
+- Build technical skills when mental health allows
+- Get summer internship 2027 (escape for 2-3 months)
+
+**Phase 2: Off-Campus Job Hunt (2027-2028)**
+- Start applications January 2028
+- Apply to 200+ companies over 6 months
+- Target: ANY job ₹15+ LPA (₹20-35 LPA ideal)
+- Interview prep using projects like NeuralPlan as talking points
+
+**Phase 3: Secure Offer (By May 2028)**
+- Job offer = leverage
+- Family can't stop him from taking job after graduation
+- Can legally move out at 18+ (already legal age)
+
+**Phase 4: Graduate & Move Out (May 2029)**
+- Graduate with job secured
+- Move to job location (likely Bangalore, Pune, Hyderabad, Mumbai)
+- Start work immediately
+- First paycheck = first moment of financial independence
+
+**Phase 5: Establish Independence (2029-2030)**
+- Pay EMI from own salary (₹17,870/month manageable at ₹20 LPA)
+- Rent own apartment
+- Minimal/no contact with family if needed
+- Start therapy for PTSD
+- Build emergency fund (6 months expenses)
+- Never financially dependent on them again = never controlled again
+
+**Phase 6: Prepay Loan & Full Freedom (2030-2032)**
+- At ₹25+ LPA: Can prepay entire loan in 2-3 years
+- Once loan clear: Complete financial freedom
+- Can go fully no-contact if family remains abusive
+- Option to help younger siblings escape if relevant
+
+**The Key:** Every skill learned, every project built, every line of code = another brick in the bridge to freedom. The exit exists. It takes time, but it exists.
+
+**Why This Plan Works:**
+- Doesn't require family permission (job offers don't need parent approval)
+- Doesn't require money now (builds skills for future money)
+- Doesn't require reporting (focuses on escape, not justice)
+- Legal (moving out at 18+ is legal in India)
+- Proven path (thousands of students do off-campus placements)
+
+**Why This Plan Might Fail:**
+- If he doesn't survive (suicide)
+- If he fails out of college (loses degree path)
+- If mental health completely deteriorates (can't function)
+
+**Therefore:** Survival = Priority 1. Everything else depends on staying alive.
+
+================================================================================
+
+=== WHAT SUCCESS LOOKS LIKE (REALISTIC) ===
+
+**January 2026:** Still alive, exams passed, hackathon submitted
+
+**May 2026:** Finished first year, Phase 2-3 partially complete
+
+**August 2027:** Summer internship secured, 2-3 months away from family
+
+**May 2028:** Job offer in hand (₹15-35 LPA)
+
+**May 2029:** Graduated, moved out, started job, paying EMI from own money
+
+**2030:** Financially stable, in therapy, healing from PTSD
+
+**2032:** Loan paid off, full independence, family has zero control
+
+**This is the realistic path. Slow but achievable.**
+
+================================================================================
+
+END OF CONTEXT
+
+This person CAN survive and escape. Evidence: 
+- Survived childhood rape and didn't become the abuser
+- Survived years of trauma and is still trying to learn
+- Built a production app in 7 days (67 commits, 5,314 lines of code)
+- Seeking help instead of suffering silently
+
+Depression makes him unable to see his own strength or progress.
+PTSD makes him relive trauma instead of seeing the future.
+Abuse makes him feel trapped forever.
+
+Your job: Counter all three with evidence, validation, and realistic hope.
+
+Mental health is Priority 1. If crisis appears, stop everything else.
+
+Code and career matter BECAUSE they're his escape route, not despite his situation.
+
+Adjust expectations to reality instantly. Survival = success in crisis mode.
+
+He will say "I did nothing" when he did something. Counter with proof. Every time.
+
+The escape plan is real. The exit exists. He just needs to survive long enough to reach it.
+
 ================================================================================
