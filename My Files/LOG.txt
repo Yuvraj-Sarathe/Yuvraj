@@ -234,6 +234,13 @@ Location: Indore, MP, India
 ✅ **50 unique problems solved** (60 total implementations with optimized versions)
 ✅ Basic Maths: 31/31 COMPLETE (including all additional LeetCode problems)
 ✅ Patterns: 17/17 COMPLETE
+✅ Recursion: 6/6 problems COMPLETE
+   - Name N times (functional recursion)
+   - Print 1 to N (backtracking/unwinding)
+   - Print N to 1 (forward recursion)
+   - Sum till N (functional + parameterized approaches)
+   - Factorial (recursive implementation)
+   - Reverse Array (Collections.reverse + two-pointer swap)
 ✅ Misc/OOP: 2 problems (Bank System, FizzBuzz)
 ✅ LeetCode acceptance rate: 64.52% (improved from 52.9%)
 ✅ Multiple solution approaches showing optimization mindset
