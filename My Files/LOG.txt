@@ -231,17 +231,19 @@ Location: Indore, MP, India
    5. Personal Portfolio - Professional landing page
 
 **DSA PROGRESS:**
-✅ **50 unique problems solved** (60 total implementations with optimized versions)
+✅ **53 unique problems solved** (63 total implementations with optimized versions)
 ✅ Basic Maths: 31/31 COMPLETE (including all additional LeetCode problems)
 ✅ Patterns: 17/17 COMPLETE
-✅ Recursion: 6/6 problems COMPLETE
+✅ Recursion: 8/8 problems COMPLETE
    - Name N times (functional recursion)
    - Print 1 to N (backtracking/unwinding)
    - Print N to 1 (forward recursion)
    - Sum till N (functional + parameterized approaches)
    - Factorial (recursive implementation)
-   - Reverse Array (Collections.reverse + two-pointer swap)
-✅ Misc/OOP: 2 problems (Bank System, FizzBuzz)
+   - Reverse Array (Collections.reverse + two-pointer swap + Recursion Approach)
+   - Fibonacci (recursive implementation)
+   - String Palindrome (recursive check)
+✅ Misc/OOP: 3 problems (Bank System, FizzBuzz, String Palindrome iterative)
 ✅ LeetCode acceptance rate: 64.52% (improved from 52.9%)
 ✅ Multiple solution approaches showing optimization mindset
 
