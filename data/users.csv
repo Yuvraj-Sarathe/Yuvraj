@@ -1,3 +1,21 @@
 id,name,email,year,major,skills,interests,x_factor,can_teach,wants_to_learn,accommodation_need
-1,Alex Chen,alex@campus.edu,Junior,Computer Science,"Python, Machine Learning, Guitar","AI Research, Music, Hiking",🔥 Can teach Python in 30 mins,"Python basics, Guitar chords","Data Visualization, Spanish",Looking for room near campus
-2,Sam Patel,sam@campus.edu,Sophomore,Business + Design,"UI/UX Design, Public Speaking, Cooking","Startups, Photography, Basketball",🎤 Won campus debate championship,"Figma design, Presentation skills","Data Analysis, Python",Has extra furniture to give
+1,Andrew Carter,andrew.carter@campus.edu,Senior,Physics,"Machine Learning, Calculus","Reading, Cooking",🎨 Published artist,Calculus,Guitar,None
+2,Samantha Floyd,samantha.floyd@campus.edu,Junior,Mechanical Engineering,"Chemistry, Java, Graphic Design, Piano","Cooking, Photography",🎨 Published artist,Piano,"JavaScript, Guitar",None
+3,Jennifer Vang DVM,jennifer.vang.dvm@campus.edu,Freshman,Physics,"Calculus, Writing, Machine Learning","Reading, Startups",🎨 Published artist,Machine Learning,Guitar,Looking for roommate
+4,Matthew Wagner,matthew.wagner@campus.edu,Freshman,Economics,"Java, React, Photography","Startups, Hiking, Music",🏆 Won campus hackathon 2023,Java,"Piano, Drawing",Looking for roommate
+5,Ryan Cook,ryan.cook@campus.edu,Freshman,Mechanical Engineering,"Video Editing, Chemistry, Graphic Design, Physics","Gaming, AI Research",🏃 Marathon runner,"Chemistry, Video Editing",Machine Learning,None
+6,Shaun Thompson,shaun.thompson@campus.edu,Freshman,Computer Science,"Guitar, Chemistry, Graphic Design","Photography, Hiking",🌍 Studied abroad in Europe,Chemistry,"Writing, JavaScript",None
+7,Mr. Brian Whitehead Jr.,mr..brian.whitehead.jr.@campus.edu,Freshman,Mathematics,"Physics, Video Editing, JavaScript","Cooking, AI Research",🎯 Can teach complex topics simply,Video Editing,"Data Analysis, React",Looking for roommate
+8,Daniel Howe MD,daniel.howe.md@campus.edu,Freshman,English Literature,"Chemistry, Graphic Design, Public Speaking, Physics","Startups, Photography, Hiking",🏆 Won campus hackathon 2023,Public Speaking,"Data Analysis, Web Development",Looking for roommate
+9,Kelsey Cummings,kelsey.cummings@campus.edu,Senior,Electrical Engineering,"Writing, Statistics","Sports, Photography, Startups",🌍 Studied abroad in Europe,"Statistics, Writing",Java,Has extra furniture
+10,Alex Harris,alex.harris@campus.edu,Senior,Electrical Engineering,"Writing, Python, Web Development, Piano","Startups, Hiking, Gaming",🎸 Played at college fest,Web Development,Data Analysis,Has extra furniture
+11,James Moore,james.moore@campus.edu,Freshman,Chemistry,"Chemistry, Guitar, Python","Reading, Sports",🎯 Can teach complex topics simply,Chemistry,"Graphic Design, JavaScript",Looking for roommate
+12,Robert Johnston,robert.johnston@campus.edu,Junior,English Literature,"Data Analysis, React, Photography, Java","Startups, Music, Sports",🏃 Marathon runner,"React, Photography",Chemistry,Looking for room near campus
+13,Jonathan Campbell,jonathan.campbell@campus.edu,Freshman,Computer Science,"Statistics, Machine Learning, Physics","Startups, Volunteering, Photography",🏆 Won campus hackathon 2023,Machine Learning,"Data Analysis, JavaScript",None
+14,Ronald Jackson,ronald.jackson@campus.edu,Senior,Electrical Engineering,"React, Calculus","Hiking, AI Research",🏆 Won campus hackathon 2023,Calculus,"Piano, Python",Looking for room near campus
+15,Kelly Boyle,kelly.boyle@campus.edu,Junior,Psychology,"Public Speaking, Piano, Writing, Video Editing","Music, AI Research, Cooking",🏆 Won campus hackathon 2023,"Piano, Writing",Data Analysis,Looking for room near campus
+16,Christopher Ruiz,christopher.ruiz@campus.edu,Sophomore,English Literature,"Machine Learning, Web Development","AI Research, Sports, Volunteering",💼 Interned at Fortune 500,Machine Learning,"Public Speaking, Calculus",Looking for roommate
+17,Brianna Hardin,brianna.hardin@campus.edu,Junior,Computer Science,"Machine Learning, Drawing, Data Analysis","Sports, Photography",📚 Top 5% in department,"Drawing, Machine Learning","JavaScript, Public Speaking",Has extra furniture
+18,Christina Martin,christina.martin@campus.edu,Junior,English Literature,"Chemistry, Python, JavaScript","Sports, Reading, Photography",🎸 Played at college fest,"Python, JavaScript","Public Speaking, React",None
+19,James Atkinson,james.atkinson@campus.edu,Senior,Physics,"Writing, Piano, Machine Learning","Startups, Sports",🌍 Studied abroad in Europe,"Piano, Writing","Statistics, Drawing",Looking for roommate
+20,Evan Grant,evan.grant@campus.edu,Senior,Chemistry,"JavaScript, Calculus, React","Gaming, Music, Hiking",🏃 Marathon runner,Calculus,Chemistry,Looking for room near campus
