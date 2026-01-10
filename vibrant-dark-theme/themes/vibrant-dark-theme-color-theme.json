@@ -8,15 +8,25 @@
     "editorLineNumber.foreground": "#5d6975",
     "editorLineNumber.activeForeground": "#c9d1d9",
     "editorCursor.foreground": "#3498db",
-    "editor.selectionBackground": "#3498db40",
+
+    // SELECTION: Making this a solid, bright blue so you can actually see what you grabbed.
+    "editor.selectionBackground": "#3498dbcc", // 80% opacity - thick and visible
+    "editor.selectionHighlightBackground": "#3498db66", // 40% opacity for other instances of selected word
+
+    // SEARCH (Ctrl+F): Using a bright, solid orange. 
+    // "findMatch" is the ONE you are currently on. "findMatchHighlight" are the others.
+    "editor.findMatchBackground": "#f39c12", // 100% solid orange. You won't miss this.
+    "editor.findMatchHighlightBackground": "#f39c1280", // 50% opacity for other matches
+    "editor.findRangeHighlightBackground": "#f39c124d", // 30% opacity for the search area limit
+
+    // WORD HIGHLIGHT: When you click a variable, this highlights all other uses.
+    "editor.wordHighlightBackground": "#27ae6080", 
+    "editor.wordHighlightStrongBackground": "#27ae60cc", 
+
     "editor.lineHighlightBackground": "#1a1f29",
     "editorBracketMatch.border": "#f1c40f",
-    "editorBracketHighlight.foreground1": "#ff0000",
-    "editorBracketHighlight.foreground2": "#00ff00",
-    "editorBracketHighlight.foreground3": "#0000ff",
-    "editorBracketHighlight.foreground4": "#ffff00",
-    "editorBracketHighlight.foreground5": "#ff00ff",
-    "editorBracketHighlight.foreground6": "#00ffff",
+    
+    // UI Elements
     "activityBar.background": "#161b22",
     "activityBar.foreground": "#c9d1d9",
     "sideBar.background": "#161b22",
@@ -29,7 +39,7 @@
     "tab.activeBorder": "#3498db",
     "panel.background": "#161b22",
     "terminal.foreground": "#c9d1d9"
-  },
+},
   "tokenColors": [
     {
       "name": "Comments",
