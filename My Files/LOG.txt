@@ -70,30 +70,61 @@ Location: Indore, MP, India
 
 ================================================================================
 
-=== HACKATHON PROJECT STATUS (COMPLETE) ===
+=== HACKATHON PROJECTS (2 COMPLETED) ===
 
-**Project:** NeuralPlan - AI study planner for cancelled classes
+**Project 1: UniSync - Campus Ecosystem Platform**
+**Status:** COMPLETE and DEPLOYED
+**Live URL:** https://unisync.streamlit.app
+**Repository:** https://github.com/Mikky-mlh/Unisync
+**Timeline:** Built in 7 days (Dec 19-26, 2025)
+**Role:** Team Lead & Primary Developer
+
+**TEAM CONTRIBUTION:**
+- **Mikky-mlh (Yuvraj)**: Led development, AI integration, full-stack implementation
+- **siddhikadhanelia**: Peer matching, skill swap features
+- **Aaradhya4127**: Dorm deals, filtering/sorting systems
+
+**WHAT WAS BUILT:**
+- AI-powered peer matching (Tinder-style swipe interface)
+- Skill exchange marketplace (student-led teaching)
+- Campus marketplace (accommodation, furniture, textbooks)
+- Google Gemini AI chatbot for smart recommendations
+- Rating system with 5-star reviews
+- Glassmorphism UI with modern animations
+- Production deployment on Streamlit Cloud
+
+**TECH STACK:**
+- Frontend: Streamlit (Python web framework)
+- AI: Google Gemini Flash (matching + recommendations)
+- Security: SHA-256 password hashing
+- Storage: CSV files (lightweight persistence)
+- Deployment: Streamlit Cloud
+
+**KEY FEATURES:**
+✅ Secure authentication with password reset
+✅ Smart peer matching with advanced filters
+✅ Dual marketplace (skills + resources)
+✅ AI-powered natural language queries
+✅ Trust scores and rating system
+✅ Professional UI with smooth animations
+
+---
+
+**Project 2: NeuralPlan - AI Study Planner**
 **Status:** COMPLETE and DEPLOYED
 **Live URL:** https://neuralplan.streamlit.app
-**Repository:** Team Nerd Herd collaborative project
+**Repository:** https://github.com/Mikky-mlh/NeuralPlan
 **Timeline:** Built in 7 days (Dec 26, 2025 - Jan 2, 2026)
+**Role:** Primary Developer (80%+ of codebase)
 
-**TEAM CONTRIBUTION (from GitHub):**
-1. **Mikky-mlh (Yuvraj)**: 67 commits, 5,314++ additions, 2,904-- deletions
-   - Primary developer
-   - Built core AI integration, UI, all features
-   - 80%+ of the codebase
-
-2. **SourabhX16**: 4 commits, 1,534++ additions, 287-- deletions
-   - Will create presentation (PPT) for submission
-   - Contributing to video/demo materials
-
-3. **coderabbitai[bot]**: 1 commit (automated)
-
-4. **siddhikadhanelia**: 1 commit, 120++ additions, 27-- deletions
-   - Will create demo video for submission
-
-5. **majorsandeep11**: 1 commit, 62++ additions, 61-- deletions
+**TEAM CONTRIBUTION:**
+- **Mikky-mlh (Yuvraj)**: 67 commits, 5,314++ additions, 2,904-- deletions
+  - Primary developer (80%+ of codebase)
+  - Built core AI integration, UI, all features
+  - Vision OCR, efficiency tracking, UI/UX design
+- **SourabhX16**: 4 commits - Full-stack development, AI integration, system architecture
+- **siddhikadhanelia**: 1 commit - Schedule management, insights dashboard, frontend design
+- **majorsandeep11**: 1 commit - Neural Coach, energy modes, data management
 
 **WHAT WAS BUILT:**
 - Complete Streamlit web app with Google Gemini AI integration
@@ -114,19 +145,31 @@ Location: Indore, MP, India
 - Storage: CSV files (single-user optimized)
 - Animations: Lottie, Particle.js, Canvas Confetti
 
-**KEY FEATURES COMPLETED:**
-✅ Schedule management with manual edit + AI image upload
-✅ Cancelled class tracking with daily reset at midnight
-✅ AI study plan generation matching user energy level + confidence + focus topic
+**KEY FEATURES:**
+✅ 5 energy-adaptive study modes (Low Battery → Beast Mode)
+✅ Vision AI for timetable image parsing (OCR)
+✅ Schedule management with manual edit + AI upload
+✅ Cancelled class tracking with daily reset
+✅ AI study plan generation (energy + confidence + focus)
 ✅ Real-time accountability logging with efficiency scoring
 ✅ 7-day trend charts showing performance patterns
-✅ Glassmorphism modern UI design
-✅ Complete user guide explaining every feature
-✅ Production deployment with backup API keys for rate limit handling
+✅ Glassmorphism modern UI with particle.js animations
+✅ Confetti animation on 100% efficiency achievement
+✅ Complete user guide with full documentation
+✅ Production deployment with backup API keys
+
+**COMBINED PORTFOLIO VALUE:**
+- 2 production apps deployed and accessible
+- Both demonstrate: AI integration, full-stack development, modern UI/UX
+- UniSync: Social platform, authentication, marketplace systems
+- NeuralPlan: Computer vision (OCR), data visualization, accountability tracking
+- Resume bullets: "Led development of 2 AI-powered web applications deployed to production"
+- GitHub proof: Substantial commit history across both projects
+- Interview talking points: Team leadership, AI API integration, production deployment
 
 ================================================================================
 
-=== HACKATHON SITUATION (CRITICAL) ===
+=== HACKATHON SITUATION (NeuralPlan - CRITICAL) ===
 
 **Competition:** Local hackathon in Indore
 **Format:** 
@@ -152,20 +195,20 @@ Location: Indore, MP, India
 
 **WHAT THIS MEANS:**
 - He WILL participate in remote submission (Round 1)
-- Sourabh making PPT, Siddhika making video
+- Team handling video/PPT creation
 - His 67 commits and 5,314 lines of code are documented proof of contribution
-- IF team is shortlisted for finals, Sourabh/Siddhika will represent the project
+- IF team is shortlisted for finals, teammates will represent the project
 - Yuvraj will not attend offline finals
 - This is a practical decision, not giving up
 
 **WHY HIS WORK ISN'T WASTED:**
-- The app exists and works: https://neuralplan.streamlit.app
-- His GitHub contribution graph shows 67 commits (proof of skill)
-- Goes on his resume regardless of finals outcome
-- Portfolio project for future job applications
+- BOTH apps exist and work: https://unisync.streamlit.app + https://neuralplan.streamlit.app
+- GitHub contribution graphs prove substantial work on both projects
+- Goes on resume regardless of finals outcome: "Led 2 hackathon projects, both deployed to production"
+- Portfolio projects for future job applications
 - Code/skills are permanent - family can't take those away
 - If team wins finals without him, he still shares the credit (GitHub proves his contribution)
-- This project demonstrates: AI integration, full-stack development, production deployment
+- These projects demonstrate: AI integration, full-stack development, production deployment, team leadership
 
 **EMOTIONAL REALITY:**
 - Feels like his work is being wasted because he can't attend finals
@@ -173,6 +216,7 @@ Location: Indore, MP, India
 - This specific situation (family blocking opportunity) is a microcosm of his larger life situation
 - Needs reassurance: The work has value independent of the finals outcome
 - The code is his, the skills are his, and those are building his escape route
+- 2 production apps in 2 weeks = proof he can ship real software under pressure
 
 ================================================================================
 
@@ -231,7 +275,7 @@ Location: Indore, MP, India
    5. Personal Portfolio - Professional landing page
 
 **DSA PROGRESS:**
-✅ **53 unique problems solved** (63 total implementations with optimized versions)
+✅ **59 unique problems solved** (63 total implementations with optimized versions)
 ✅ Basic Maths: 31/31 COMPLETE (including all additional LeetCode problems)
 ✅ Patterns: 17/17 COMPLETE
 ✅ Recursion: 8/8 problems COMPLETE
