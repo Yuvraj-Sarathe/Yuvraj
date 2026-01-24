@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a0a2e">
+  <meta name="description" content="Happy Birthday Dhanya! 🎂 A special celebration just for you!">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <title>🎂 Happy Birthday Dhanya!</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  
+  <!-- Preconnect to fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="no-select">
+  <!-- Tap to Start Overlay -->
+  <div class="start-overlay" id="startOverlay">
+    <div class="start-emoji">🎂</div>
+    <h1 class="start-title">Happy Birthday!</h1>
+    <p class="start-tap">Tap anywhere to start ✨</p>
+  </div>
+
+  <!-- Main Page -->
+  <main class="home-page" id="mainPage">
+    <!-- Animated Background -->
+    <div class="home-bg">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- Photo Gallery -->
+    <div class="gallery-container" id="photoGallery">
+      <!-- Photos will be dynamically inserted here -->
+    </div>
+
+    <!-- Center Hub -->
+    <div class="hub-container">
+      <div class="hub-card">
+        <div class="hub-cake">🎂</div>
+        <h1 class="hub-title">
+          Happy Birthday
+          <span class="name">Dhanya!</span>
+        </h1>
+        <p class="hub-subtitle">Choose an adventure ✨</p>
+        
+        <div class="hub-games">
+          <a href="pages/whack-a-mole.html" class="game-btn" data-game="1">
+            <span class="game-number">1</span>
+            <span class="game-icon">🔨</span>
+            <span class="game-label">Whack-a-Mole</span>
+          </a>
+          
+          <a href="pages/odm-catch.html" class="game-btn" data-game="2">
+            <span class="game-number">2</span>
+            <span class="game-icon">🎁</span>
+            <span class="game-label">Gift Catch</span>
+          </a>
+          
+          <a href="pages/final-message.html" class="game-btn" data-game="3">
+            <span class="game-number">3</span>
+            <span class="game-icon">💝</span>
+            <span class="game-label">Message</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Card Modal -->
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal" id="photoModal">
+      <div class="photo-card">
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <i class="ti ti-x"></i>
+        </button>
+        <div class="card-image">
+          <img src="" alt="Memory photo" id="modalImage">
+        </div>
+        <div class="card-content">
+          <p class="card-message" id="modalMessage"></p>
+          <div class="card-hearts">
+            <span>💕</span>
+            <span>💖</span>
+            <span>💕</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Audio Toggle -->
+  <button class="audio-toggle" id="audioToggle" aria-label="Toggle music">
+    <i class="ti ti-volume"></i>
+  </button>
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+  
+  <!-- App Scripts -->
+  <script src="js/data/photos.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/audio-manager.js"></script>
+  <script src="js/components/gallery.js"></script>
+  <script src="js/components/card-viewer.js"></script>
+  <script src="js/core/app.js"></script>
+</body>
+</html>

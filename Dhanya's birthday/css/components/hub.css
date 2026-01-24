@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Center Hub - Navigation & Title
+   ========================================================================== */
+
+.hub-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  text-align: center;
+}
+
+/* Glass card background */
+.hub-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8) var(--space-10);
+  box-shadow: var(--shadow-xl);
+}
+
+/* Birthday title */
+.hub-title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  color: var(--color-primary);
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  margin-bottom: var(--space-2);
+  line-height: 1.2;
+}
+
+.hub-title .name {
+  display: block;
+  font-size: var(--text-5xl);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hub-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+/* Game buttons container */
+.hub-games {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Individual game button */
+.game-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  min-width: 90px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-glass-border);
+  border-radius: var(--radius-xl);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  transition: all var(--transition-spring);
+  cursor: pointer;
+}
+
+.game-btn:hover {
+  transform: translateY(-8px) scale(1.05);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+  background: var(--color-surface-hover);
+}
+
+.game-btn:active {
+  transform: scale(0.95);
+}
+
+.game-btn .game-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.game-btn .game-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-primary);
+  color: var(--color-text-dark);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-1);
+}
+
+.game-btn .game-label {
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+}
+
+/* Decorative elements */
+.hub-decoration {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.8;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.hub-decoration.left {
+  left: -40px;
+  top: 20%;
+}
+
+.hub-decoration.right {
+  right: -40px;
+  bottom: 20%;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+/* Cake emoji animation */
+.hub-cake {
+  font-size: 4rem;
+  margin-bottom: var(--space-2);
+  animation: cake-bounce 1s ease-in-out infinite;
+}
+
+@keyframes cake-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .hub-container {
+    padding: var(--space-4);
+    width: 90%;
+  }
+  
+  .hub-card {
+    padding: var(--space-6);
+  }
+  
+  .hub-title {
+    font-size: var(--text-3xl);
+  }
+  
+  .hub-title .name {
+    font-size: var(--text-4xl);
+  }
+  
+  .hub-games {
+    gap: var(--space-3);
+  }
+  
+  .game-btn {
+    min-width: 75px;
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .game-btn .game-icon {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,298 @@
+/* ==========================================================================
+   Final Message Page - Birthday Celebration
+   ========================================================================== */
+
+.final-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg-gradient);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+/* Confetti container */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  animation: confetti-fall linear forwards;
+}
+
+.confetti.square {
+  border-radius: 2px;
+}
+
+.confetti.circle {
+  border-radius: 50%;
+}
+
+.confetti.ribbon {
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-100%) rotate(0deg);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+
+/* Main content card */
+.final-content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Birthday cake emoji */
+.final-cake {
+  font-size: 6rem;
+  margin-bottom: var(--space-4);
+  animation: cake-celebrate 1s ease-in-out infinite;
+}
+
+@keyframes cake-celebrate {
+  0%, 100% {
+    transform: scale(1) rotate(-5deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  50% {
+    transform: scale(1) rotate(-5deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+/* Title */
+.final-title {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-2);
+}
+
+.final-title .line1 {
+  display: block;
+  color: var(--color-text-primary);
+}
+
+.final-title .name {
+  display: block;
+  font-size: var(--text-5xl);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: name-glow 2s ease-in-out infinite;
+}
+
+@keyframes name-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.6));
+  }
+}
+
+/* Message card */
+.final-message-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  margin: var(--space-6) 0;
+  position: relative;
+}
+
+.final-message-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(135deg, 
+    var(--color-primary) 0%, 
+    var(--color-secondary) 50%,
+    var(--color-primary) 100%
+  );
+  border-radius: var(--radius-2xl);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.final-message {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.final-message p {
+  margin-bottom: var(--space-4);
+}
+
+.final-message p:last-child {
+  margin-bottom: 0;
+}
+
+.final-message .highlight {
+  color: var(--color-primary);
+  font-weight: var(--font-semibold);
+}
+
+/* Hearts decoration */
+.hearts-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+}
+
+.hearts-row span {
+  font-size: 2rem;
+  animation: heart-float 1s ease-in-out infinite;
+}
+
+.hearts-row span:nth-child(1) { animation-delay: 0s; }
+.hearts-row span:nth-child(2) { animation-delay: 0.2s; }
+.hearts-row span:nth-child(3) { animation-delay: 0.4s; }
+.hearts-row span:nth-child(4) { animation-delay: 0.6s; }
+.hearts-row span:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes heart-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.2);
+  }
+}
+
+/* Signature */
+.final-signature {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-secondary);
+  margin-top: var(--space-4);
+}
+
+/* Navigation buttons */
+.final-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Character images (Levi & Eren celebrating) */
+.celebration-characters {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.celebration-character {
+  width: 100px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  animation: character-celebrate 0.8s ease-in-out infinite alternate;
+}
+
+.celebration-character:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+@keyframes character-celebrate {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+/* Sparkles decoration */
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: sparkle-twinkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .final-cake {
+    font-size: 4rem;
+  }
+  
+  .final-title {
+    font-size: var(--text-3xl);
+  }
+  
+  .final-title .name {
+    font-size: var(--text-4xl);
+  }
+  
+  .final-message-card {
+    padding: var(--space-6);
+  }
+  
+  .final-message {
+    font-size: var(--text-base);
+  }
+  
+  .celebration-character {
+    width: 80px;
+    height: 100px;
+  }
+}

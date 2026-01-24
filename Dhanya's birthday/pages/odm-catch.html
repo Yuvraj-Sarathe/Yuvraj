@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a0a2e">
+  <title>🎁 Gift Catch - Birthday Game</title>
+  
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="no-select touch-none">
+  <!-- Calibration/Start Overlay -->
+  <div class="calibration-overlay" id="calibrationOverlay">
+    <div class="calibration-icon">📱</div>
+    <h1 class="calibration-title">Gift Catch! 🎁</h1>
+    <p class="calibration-text">
+      <strong>Tilt your phone</strong> left and right to catch the falling gifts!
+      <br><br>
+      Levi and Eren will throw presents your way. Catch them all!
+    </p>
+    
+    <div class="permission-request" id="permissionRequest">
+      <p>This game uses your phone's motion sensors.</p>
+      <button class="btn btn-secondary" id="enableMotionBtn">
+        Enable Motion
+      </button>
+    </div>
+    
+    <div class="sensitivity-control">
+      <label>Sensitivity:</label>
+      <input type="range" class="sensitivity-slider" id="sensitivitySlider" min="1" max="10" value="5">
+    </div>
+    
+    <button class="btn btn-primary btn-lg btn-pulse" id="startGameBtn" style="margin-top: 24px;">
+      <i class="ti ti-player-play-filled"></i>
+      Start Game
+    </button>
+    
+    <a href="../index.html" class="btn btn-glass" style="margin-top: 16px;">
+      <i class="ti ti-home"></i>
+      Back to Home
+    </a>
+  </div>
+
+  <!-- Game Page -->
+  <div class="odm-game-page" id="gamePage">
+    <!-- Game Header -->
+    <div class="game-header">
+      <a href="../index.html" class="back-btn" aria-label="Back to home">
+        <i class="ti ti-home"></i>
+      </a>
+      
+      <div class="game-header-center">
+        <div class="score-card">
+          <span class="label">Gifts</span>
+          <span class="value" id="giftsDisplay">0/20</span>
+        </div>
+        
+        <div class="timer-card" id="timerCard">
+          <i class="timer-icon ti ti-clock"></i>
+          <span class="timer-value" id="timerDisplay">60</span>
+        </div>
+      </div>
+      
+      <div style="width: 44px;"></div>
+    </div>
+
+    <!-- Game Canvas Container -->
+    <div class="odm-game-container" id="gameContainer">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- Character Throwers -->
+    <div class="thrower left" id="leviThrower">
+      <div class="thrower-label">Levi</div>
+      <div style="font-size: 60px; text-align: center;">🧑‍✈️</div>
+    </div>
+    
+    <div class="thrower right" id="erenThrower">
+      <div class="thrower-label">Eren</div>
+      <div style="font-size: 60px; text-align: center;">🧑</div>
+    </div>
+
+    <!-- Voice Popup -->
+    <div class="voice-popup" id="voicePopup"></div>
+
+    <!-- Touch Controls Fallback -->
+    <div class="touch-controls hidden" id="touchControls">
+      <button class="touch-btn" id="leftBtn">◀</button>
+      <button class="touch-btn" id="rightBtn">▶</button>
+    </div>
+
+    <!-- Instruction -->
+    <div class="instruction-card" id="instructionCard">
+      📱 Tilt your phone to move!
+    </div>
+  </div>
+
+  <!-- Game End Modal -->
+  <div class="modal-backdrop" id="gameEndBackdrop"></div>
+  <div class="modal" id="gameEndModal">
+    <div class="game-end-modal">
+      <h2 class="game-end-title" id="endTitle">Amazing! 🎉</h2>
+      
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-value" id="finalGifts">0</div>
+          <div class="stat-label">Gifts</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="finalScore">0</div>
+          <div class="stat-label">Score</div>
+        </div>
+      </div>
+      
+      <p class="game-end-message" id="endMessage">
+        Levi & Eren: "Happy Birthday! 🎂"
+      </p>
+      
+      <div class="game-end-buttons">
+        <button class="btn btn-primary" id="playAgainBtn">
+          <i class="ti ti-refresh"></i>
+          Play Again
+        </button>
+        <a href="whack-a-mole.html" class="btn btn-secondary">
+          <i class="ti ti-arrow-left"></i>
+          Whack-a-Mole
+        </a>
+        <a href="final-message.html" class="btn btn-glass">
+          <i class="ti ti-heart"></i>
+          Final Message
+        </a>
+        <a href="../index.html" class="btn btn-outline">
+          <i class="ti ti-home"></i>
+          Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+  <script src="../js/core/utils.js"></script>
+  <script src="../js/core/audio-manager.js"></script>
+  <script src="../js/games/odm-catch/config.js"></script>
+  <script src="../js/games/odm-catch/game.js"></script>
+</body>
+</html>

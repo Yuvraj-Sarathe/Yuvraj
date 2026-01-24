@@ -1,0 +1,371 @@
+/* ==========================================================================
+   ODM Gift Catch Game Styles (Attack on Titan Theme)
+   ========================================================================== */
+
+.odm-game-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, 
+    #1a0a2e 0%, 
+    #2d1b4e 30%,
+    #3d2868 60%,
+    #4a3075 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+/* Game canvas container */
+.odm-game-container {
+  position: fixed;
+  inset: 0;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Calibration overlay */
+.calibration-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 10, 46, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: var(--z-modal);
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.calibration-overlay.hidden {
+  display: none;
+}
+
+.calibration-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+
+.calibration-icon {
+  font-size: 5rem;
+  margin-bottom: var(--space-6);
+  animation: tilt-demo 2s ease-in-out infinite;
+}
+
+@keyframes tilt-demo {
+  0%, 100% {
+    transform: rotate(-15deg);
+  }
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+.calibration-text {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+  max-width: 300px;
+  line-height: 1.6;
+}
+
+.calibration-text strong {
+  color: var(--color-primary);
+}
+
+/* Permission request */
+.permission-request {
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-6);
+}
+
+.permission-request p {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+}
+
+/* Character sprites (Levi & Eren) */
+.thrower {
+  position: absolute;
+  width: 80px;
+  height: 100px;
+  z-index: 5;
+  transition: opacity 0.3s ease;
+}
+
+.thrower img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thrower.left {
+  left: 10px;
+  top: 20%;
+}
+
+.thrower.right {
+  right: 10px;
+  top: 25%;
+  transform: scaleX(-1);
+}
+
+.thrower.throwing {
+  animation: throw-motion 0.5s ease-out;
+}
+
+@keyframes throw-motion {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.thrower.right.throwing {
+  animation: throw-motion-right 0.5s ease-out;
+}
+
+@keyframes throw-motion-right {
+  0%, 100% {
+    transform: scaleX(-1) translateY(0);
+  }
+  50% {
+    transform: scaleX(-1) translateY(-10px);
+  }
+}
+
+/* Character name labels */
+.thrower-label {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  background: var(--color-surface);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+/* Voice line popup */
+.voice-popup {
+  position: fixed;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-surface);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-primary);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  z-index: var(--z-toast);
+  transition: all var(--transition-base);
+}
+
+.voice-popup.show {
+  opacity: 1;
+  visibility: visible;
+  animation: voice-pop 2s ease-out forwards;
+}
+
+@keyframes voice-pop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Gift catch effect */
+.catch-effect {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.catch-effect::before {
+  content: '✨';
+  font-size: 2rem;
+  animation: catch-sparkle 0.5s ease-out forwards;
+}
+
+@keyframes catch-sparkle {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* ODM wire effect (CSS visual) */
+.odm-wire {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    var(--color-primary) 20%,
+    var(--color-text-primary) 50%,
+    var(--color-primary) 80%,
+    transparent 100%
+  );
+  transform-origin: left center;
+  z-index: 4;
+  opacity: 0.6;
+}
+
+/* Sensitivity slider */
+.sensitivity-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.sensitivity-control label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.sensitivity-slider {
+  width: 150px;
+  height: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  outline: none;
+}
+
+.sensitivity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sensitivity-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* Touch controls fallback */
+.touch-controls {
+  position: fixed;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-4);
+  z-index: var(--z-sticky);
+}
+
+.touch-controls.hidden {
+  display: none;
+}
+
+.touch-btn {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border: 2px solid var(--color-glass-border);
+  border-radius: var(--radius-full);
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.touch-btn:active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-dark);
+}
+
+/* Win screen special */
+.win-celebration {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 10, 46, 0.9);
+  z-index: var(--z-modal);
+  text-align: center;
+}
+
+.win-celebration .characters {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.win-celebration .character-img {
+  width: 100px;
+  height: 120px;
+  object-fit: contain;
+  animation: celebrate-bounce 0.5s ease-in-out infinite alternate;
+}
+
+.win-celebration .character-img:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+@keyframes celebrate-bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
