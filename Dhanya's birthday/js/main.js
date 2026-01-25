@@ -19,7 +19,6 @@ var app = {
     },
     
     showScreen: (screenId) => {
-        // Clean up any active games before switching screens
         if (typeof destroyWhackGame === 'function') {
             destroyWhackGame();
         }
@@ -27,7 +26,6 @@ var app = {
             destroyODMGame();
         }
 
-        // Add smooth transition effect
         document.querySelectorAll('.screen').forEach(el => {
             el.classList.remove('active');
             setTimeout(() => {
@@ -41,7 +39,6 @@ var app = {
         requestAnimationFrame(() => {
             target.classList.add('active');
 
-            // Initialize game when screen is shown
             if (screenId === 'screen-whack') {
                 target.style.opacity = '0';
                 setTimeout(() => {
@@ -96,7 +93,6 @@ function showFinalMessage() {
     
     typeWriter();
     
-    // Play final BGM if available
     const finalBGM = document.getElementById('bgm-final');
     if (finalBGM) {
         finalBGM.play().catch(e => console.log('Audio play failed:', e));

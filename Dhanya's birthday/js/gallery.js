@@ -16,7 +16,7 @@ const gallery = {
         const container = document.getElementById('gallery-container');
         if (!container) return;
 
-        container.innerHTML = ''; // Clear any existing frames
+        container.innerHTML = '';
 
         const angleStep = (2 * Math.PI) / gallery.photos.length;
         const centerX = window.innerWidth / 2;
@@ -87,7 +87,6 @@ const gallery = {
     }
 };
 
-// Reinitialize gallery on window resize for responsiveness
 window.addEventListener('resize', () => {
     const galleryScreen = document.getElementById('screen-gallery');
     if (galleryScreen && !galleryScreen.classList.contains('hidden')) {

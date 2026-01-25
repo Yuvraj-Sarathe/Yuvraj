@@ -83,19 +83,21 @@ body {
     transition: opacity 0.5s ease;
     z-index: 0;
     overflow: hidden;
+    display: none;
 }
 
 .screen.active {
     opacity: 1;
     pointer-events: all;
     z-index: 10;
+    display: block;
 }
 
 .screen.hidden {
-    display: none !important;
+    display: none;
 }
 
-#screen-gallery {
+#screen-gallery.active {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -269,12 +271,12 @@ body {
     z-index: 1;
 }
 
-#screen-whack {
+#screen-whack.active {
     background: linear-gradient(135deg, #2a0a0a 0%, #1a0505 50%, #0a0000 100%) !important;
     overflow: hidden;
+    display: block;
 }
 
-/* Responsive adjustments for whack game */
 @media (max-width: 768px) {
     #whack-game-container {
         width: 95%;
@@ -319,8 +321,9 @@ body {
     background: linear-gradient(to bottom, #001f3f, #000814);
 }
 
-#screen-odm {
+#screen-odm.active {
     background-color: #0a0510 !important;
+    display: block;
 }
 
 .photo-frame {
@@ -415,11 +418,13 @@ body {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease;
+    display: none;
 }
 
 .modal.active {
     opacity: 1;
     pointer-events: all;
+    display: flex;
 }
 
 .modal-content {
@@ -510,12 +515,10 @@ body {
     }
 }
 
-/* Blur effect for game start */
 .blur-background {
     filter: blur(5px);
 }
 
-/* Enhanced modal for game instructions */
 .game-instruction-modal {
     position: fixed;
     top: 0;
@@ -540,7 +543,6 @@ body {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* Improve responsive design for game screens */
 @media (max-width: 768px) {
     #whack-game-container {
         height: 500px;
