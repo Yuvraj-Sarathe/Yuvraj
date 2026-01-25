@@ -3,77 +3,109 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-        <title>Happy Birthday Dhanya!</title>
+        <title>Happy Birthday Dhanya! 🎂</title>
         
-        <!-- Preconnect to CDNs for faster loading -->
         <link rel="preconnect" href="https://cdnjs.cloudflare.com">
         <link rel="preconnect" href="https://cdn.jsdelivr.net">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
         
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <!-- Loading Screen -->
         <div id="loading-screen" class="loading-screen">
-            <div class="loading-spinner"></div>
-            <p>Loading birthday magic...</p>
+            <div class="loading-content">
+                <div class="loading-heart">🎂</div>
+                <div class="loading-spinner"></div>
+                <p>Loading birthday magic...</p>
+            </div>
         </div>
 
         <section id="screen-gallery" class="screen hidden">
-            <div class="gallery-container" id="gallery-container"></div>
-            
+            <div id="gallery-container"></div>
             <div class="hub-controls">
-                <h1>Happy Birthday Dhanya</h1>
-                <button class="btn" onclick="app.showScreen('screen-whack')">😤 Vent Anger (Game)</button>
-                <button class="btn" onclick="app.showScreen('screen-odm')">⚔️ Catch Gifts (Game)</button>
-                <button class="btn" onclick="app.showScreen('screen-final')">💌 Special Message</button>
+                <h1 class="main-title">
+                    <span class="title-small">Happy Birthday</span>
+                    <span class="title-name">Dhanya!</span>
+                </h1>
+                <p class="birthday-subtitle">Your special day awaits ✨</p>
+                <div class="menu-grid">
+                    <button class="btn btn-game" onclick="app.showScreen('screen-whack')">
+                        <span class="btn-icon">🥊</span>
+                        <span class="btn-text">Vent Anger</span>
+                    </button>
+                    <button class="btn btn-game" onclick="app.showScreen('screen-odm')">
+                        <span class="btn-icon">⚔️</span>
+                        <span class="btn-text">Gift Catch</span>
+                    </button>
+                    <button class="btn btn-special" onclick="app.showScreen('screen-final')">
+                        <span class="btn-icon">💌</span>
+                        <span class="btn-text">Special Message</span>
+                    </button>
+                </div>
             </div>
         </section>
 
         <section id="screen-whack" class="screen hidden">
             <div class="game-ui">
-                <button class="btn-back" onclick="app.showScreen('screen-gallery')">Back</button>
-                <div class="score-board">Score: <span id="whack-score">0</span></div>
-                <div class="timer-board">Time: <span id="whack-timer">30</span>s</div>
+                <button class="btn-back" onclick="app.showScreen('screen-gallery')">
+                    ← Back
+                </button>
+                <div class="score-board">
+                    Score: <span id="whack-score">0</span>
+                </div>
+                <div class="timer-board">
+                    Time: <span id="whack-timer">45</span>s
+                </div>
             </div>
             <div id="whack-game-container"></div>
         </section>
 
         <section id="screen-odm" class="screen hidden">
             <div class="game-ui">
-                <button class="btn-back" onclick="app.showScreen('screen-gallery')">Back</button>
-                <div class="score-board">Score: <span id="odm-score">0</span></div>
-                <div class="gift-counter">Gifts: <span id="gift-count">0</span>/20</div>
-                <button id="request-permission-btn" class="btn-tilt">🎮 Enable Tilt Controls</button>
-                <div class="controls-hint">Tilt your phone or use arrow keys</div>
+                <button class="btn-back" onclick="app.showScreen('screen-gallery')">
+                    ← Back
+                </button>
+                <div class="score-board">
+                    Score: <span id="odm-score">0</span>
+                </div>
+                <div class="gift-counter">
+                    Gifts: <span id="gift-count">0</span>/20
+                </div>
             </div>
             <div id="odm-game-container"></div>
-            <div class="voice-indicator hidden" id="voice-indicator">🎤 Character speaking...</div>
         </section>
 
         <section id="screen-final" class="screen hidden">
             <div class="message-content">
                 <div class="message-container">
                     <h2>To Dhanya,</h2>
-                    <p id="typewriter-text"></p>
-                    <div class="signature">- With love ❤️</div>
+                    <div class="message-body">
+                        <p id="typewriter-text"></p>
+                    </div>
+                    <div class="signature">
+                        With all my love ❤️
+                    </div>
                 </div>
-                <button class="btn-back" onclick="app.showScreen('screen-gallery')">Back to Gallery</button>
+                <button class="btn-back btn-back-message" onclick="app.showScreen('screen-gallery')">
+                    ← Back to Gallery
+                </button>
             </div>
-            <div class="confetti-container" id="confetti"></div>
         </section>
 
         <div id="photo-modal" class="modal hidden" onclick="gallery.closeModal()">
             <div class="modal-content" onclick="event.stopPropagation()">
                 <button class="close-btn" onclick="gallery.closeModal()">×</button>
-                <img id="modal-img" src="" alt="Memory">
-                <p id="modal-msg">Happy Birthday!</p>
+                <div class="modal-frame">
+                    <img id="modal-img" src="" alt="Memory">
+                </div>
+                <div class="modal-caption">
+                    <p id="modal-msg">Happy Birthday!</p>
+                </div>
             </div>
         </div>
 
-        <!-- Audio Elements (Preload important sounds) -->
-        <audio id="bgm-whack" preload="metadata" loop>
-            <source src="assets/audio/whack-bgm.mp3" type="audio/mpeg">
-        </audio>
         <audio id="bgm-odm" preload="metadata" loop>
             <source src="assets/audio/odm-bgm.mp3" type="audio/mpeg">
         </audio>
@@ -81,7 +113,6 @@
             <source src="assets/audio/final-bgm.mp3" type="audio/mpeg">
         </audio>
 
-        <!-- Scripts with proper ordering -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
@@ -90,12 +121,5 @@
         <script src="js/gallery.js"></script>
         <script src="js/whack.js"></script>
         <script src="js/odm.js"></script>
-        
-        <!-- Initialize after all scripts loaded -->
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                app.init();
-            });
-        </script>
     </body>
 </html>
