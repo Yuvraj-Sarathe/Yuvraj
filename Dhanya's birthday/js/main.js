@@ -1,5 +1,6 @@
 var app = {
     currentGame: null,
+    mainBGM: null,
     
     init: () => {
         setTimeout(() => {
@@ -19,6 +20,10 @@ var app = {
     },
     
     showScreen: (screenId) => {
+        if (screenId !== 'screen-gallery') {
+            app.stopMainBGM();
+        }
+        
         if (typeof destroyWhackGame === 'function') {
             destroyWhackGame();
         }
@@ -68,9 +73,76 @@ var app = {
                     if (typeof gallery !== 'undefined' && gallery.init) {
                         gallery.init();
                     }
+                    app.addFlowersToScreen();
+                    app.playMainBGM();
                 }, 100);
             }
         });
+    },
+
+    playMainBGM: () => {
+        if (!app.mainBGM) {
+            app.mainBGM = new Audio('assets/audio/bgm/bgm-main.mp3');
+            app.mainBGM.loop = true;
+            app.mainBGM.volume = 0.3;
+        }
+        app.mainBGM.play().catch(e => console.log('BGM play failed:', e));
+    },
+
+    stopMainBGM: () => {
+        if (app.mainBGM) {
+            app.mainBGM.pause();
+            app.mainBGM.currentTime = 0;
+        }
+    },
+
+    addFlowersToScreen: () => {
+        const flowersContainer = document.getElementById('flowers-container');
+        if (!flowersContainer) return;
+
+        // Clear previous flowers
+        flowersContainer.innerHTML = '';
+
+        // Add 20-30 flowers randomly positioned
+        const flowerCount = 25;
+
+        for (let i = 0; i < flowerCount; i++) {
+            const flower = document.createElement('img');
+            flower.className = 'flower';
+
+            // Randomly select a flower image (flower1 to flower5)
+            const flowerNumber = Math.floor(Math.random() * 5) + 1;
+            flower.src = `assets/images/main-screen/flower${flowerNumber}.png`;
+
+            // Random position
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+
+            flower.style.left = `${posX}%`;
+            flower.style.top = `${posY}%`;
+
+            // Random rotation
+            const rotation = Math.random() * 360;
+            flower.style.transform = `rotate(${rotation}deg)`;
+
+            // Random size variation
+            const sizeVariation = 0.7 + Math.random() * 0.6; // Between 0.7x and 1.3x original size
+            flower.style.width = `${80 * sizeVariation}px`;
+
+            // Add floating animation using GSAP if available
+            if (typeof gsap !== 'undefined') {
+                gsap.to(flower, {
+                    y: Math.random() * 20 - 10,
+                    duration: 3 + Math.random() * 3,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    delay: Math.random() * 2
+                });
+            }
+
+            flowersContainer.appendChild(flower);
+        }
     }
 };
 

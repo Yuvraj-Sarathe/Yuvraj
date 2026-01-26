@@ -219,13 +219,11 @@ body {
     left: 0;
     width: 100%;
     padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     z-index: 50;
     background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(5px);
     border-bottom: 2px solid var(--maroon);
+    height: 80px;
 }
 
 .score-board, .timer-board, .gift-counter {
@@ -240,6 +238,23 @@ body {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     min-width: 120px;
     text-align: center;
+    position: absolute;
+}
+
+.score-board {
+    left: 50%;
+    transform: translateX(-50%);
+    top: 20px;
+}
+
+.timer-board {
+    right: 20px;
+    top: 20px;
+}
+
+.gift-counter {
+    right: 20px;
+    top: 20px;
 }
 
 #whack-game-container {
@@ -606,4 +621,47 @@ body {
     .photo-frame {
         width: 100px;
     }
+}
+
+/* RAIN ANIMATION STYLES */
+.rain-particle {
+    position: absolute;
+    top: -50px;
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Make sure the gallery container doesn't block the rain */
+#gallery-container {
+    overflow: hidden;
+}
+
+/* Flowers container styles */
+.flowers-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    width: 80px;
+    height: auto;
+    opacity: 0.8;
+    transition: transform 0.3s ease;
+    user-select: none;
+}
+
+.flower:hover {
+    transform: scale(1.2);
+    opacity: 1;
+    z-index: 15;
 }
