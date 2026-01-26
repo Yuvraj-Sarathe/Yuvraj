@@ -12,14 +12,14 @@ const gallery = {
         { id: 10, msg: "Happy Birthday!!" }
     ],
 
-    // The Emojis that match your Maroon/Pink/Gold vibe
     rainItems: ['✨', '💖', '🦋', '🌷', '🎂' , '💕', '⭐', '💫', '💐', '🌸', '💮', '🪷', '🌹', '🌺'],
+    rainParticles: [],
 
     init: () => {
         const container = document.getElementById('gallery-container');
         if (!container) return;
 
-        // Clear previous content (photos + old rain) but keep flowers
+        gallery.clearRain();
         container.innerHTML = '';
 
         // 1. SETUP PHOTOS (Circular Layout)
@@ -43,12 +43,13 @@ const gallery = {
             frame.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
 
             const img = document.createElement('img');
+            img.loading = 'lazy';
             img.src = `assets/images/photos/${photo.id}.jpg`;
             img.alt = `Photo ${photo.id}`;
 
-            // Fallback if image missing
             img.onerror = function() {
                 this.src = 'https://placehold.co/300x400?text=Photo+' + photo.id;
+                this.onerror = null;
             };
 
             frame.appendChild(img);
@@ -71,39 +72,45 @@ const gallery = {
     },
 
     createRain: (container) => {
-        // Create 25 particles (adjust number for density)
         const particleCount = window.innerWidth < 768 ? 20 : 35;
 
         for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
             particle.className = 'rain-particle';
             
-            // Pick random emoji
             particle.innerText = gallery.rainItems[Math.floor(Math.random() * gallery.rainItems.length)];
             
-            // Random properties
-            const fontSize = Math.random() * 20 + 15; // 15px to 35px
+            const fontSize = Math.random() * 20 + 15;
             particle.style.fontSize = `${fontSize}px`;
-            particle.style.opacity = Math.random() * 0.6 + 0.2; // Semi-transparent
+            particle.style.opacity = Math.random() * 0.6 + 0.2;
             
-            // Random horizontal start position
             const startX = Math.random() * 100;
             particle.style.left = `${startX}vw`;
             particle.style.top = '-50px';
 
             container.appendChild(particle);
+            gallery.rainParticles.push(particle);
 
-            // Animate with GSAP
             gsap.to(particle, {
-                y: '110vh', // Fall off screen
-                x: `+=${Math.random() * 100 - 50}`, // Sway left/right randomly
-                rotation: Math.random() * 360, // Spin
-                duration: Math.random() * 5 + 5, // 5 to 10 seconds fall time
-                ease: "none", // Linear speed (gravity feel)
-                repeat: -1, // Infinite loop
-                delay: Math.random() * 5 // Random start delay
+                y: '110vh',
+                x: `+=${Math.random() * 100 - 50}`,
+                rotation: Math.random() * 360,
+                duration: Math.random() * 5 + 5,
+                ease: "none",
+                repeat: -1,
+                delay: Math.random() * 5
             });
         }
+    },
+
+    clearRain: () => {
+        gallery.rainParticles.forEach(particle => {
+            if (particle && particle.parentNode) {
+                gsap.killTweensOf(particle);
+                particle.parentNode.removeChild(particle);
+            }
+        });
+        gallery.rainParticles = [];
     },
 
     openModal: (photoData) => {

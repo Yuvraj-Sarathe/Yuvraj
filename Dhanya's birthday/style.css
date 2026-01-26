@@ -349,7 +349,10 @@ body {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.3s ease, z-index 0s, box-shadow 0.3s ease;
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s, box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
 }
 
 .photo-frame img {

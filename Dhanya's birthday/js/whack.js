@@ -44,6 +44,7 @@ class BootScene extends Phaser.Scene {
         this.load.image('game-bg', 'assets/images/whack/bg.jpg');
         this.load.audio('hit-sound', 'assets/audio/sfx/target-hit.mp3');
         this.load.audio('bomb-sound', 'assets/audio/sfx/bomb.mp3');
+        this.load.audio('whack-bgm', 'assets/audio/bgm/whack-bgm.mp3');
         
         this.load.on('loaderror', (file) => console.warn(`Failed: ${file.src}`));
     }
@@ -234,6 +235,12 @@ class WhackScene extends Phaser.Scene {
         this.bombsHit = 0;
         this.spawnDelay = 1100;
         this.targetDuration = 1300;
+        
+        // Audio ducking properties
+        this.bgmVolume = 0.25;
+        this.bgmDuckedVolume = 0.03;
+        this.bgmRestoreTimer = null;
+        this.isDucking = false;
     }
 
     create() {
@@ -243,6 +250,7 @@ class WhackScene extends Phaser.Scene {
         this.setupInputs();
         this.updateUI();
         this.cameras.main.fadeIn(400);
+        this.playBGM();
         this.showCountdown();
     }
 
@@ -664,15 +672,72 @@ class WhackScene extends Phaser.Scene {
         });
     }
 
+    // ═══════════════════════════════════════════════════════════════
+    // AUDIO DUCKING SYSTEM - Makes SFX clearly audible over BGM
+    // ═══════════════════════════════════════════════════════════════
+    
+    duckBGM(durationMs) {
+        if (!this.bgm || this.isGameOver) return;
+        
+        // Kill any existing volume tweens to prevent conflicts
+        this.tweens.killTweensOf(this.bgm);
+        
+        // Clear any pending restore timer
+        if (this.bgmRestoreTimer) {
+            this.bgmRestoreTimer.destroy();
+            this.bgmRestoreTimer = null;
+        }
+        
+        // Immediately duck the volume
+        this.bgm.setVolume(this.bgmDuckedVolume);
+        this.isDucking = true;
+        
+        // Schedule volume restoration
+        this.bgmRestoreTimer = this.time.delayedCall(durationMs, () => {
+            if (this.bgm && !this.isGameOver) {
+                this.isDucking = false;
+                this.tweens.add({
+                    targets: this.bgm,
+                    volume: this.bgmVolume,
+                    duration: 150,
+                    ease: 'Sine.easeOut'
+                });
+            }
+        });
+    }
+
     playHitSound() {
         if (this.cache.audio.exists('hit-sound')) {
-            this.sound.play('hit-sound', { volume: 0.6 });
+            // Duck the BGM for the duration of the hit sound
+            this.duckBGM(250);
+            
+            // Play hit sound with increased volume
+            this.sound.play('hit-sound', { 
+                volume: 0.7,
+                rate: 1 + (Math.random() * 0.1 - 0.05) // Slight pitch variation
+            });
         }
     }
 
     playBombSound() {
         if (this.cache.audio.exists('bomb-sound')) {
-            this.sound.play('bomb-sound', { volume: 0.75 });
+            // Duck the BGM longer for bomb explosion
+            this.duckBGM(500);
+            
+            // Play bomb sound with higher volume
+            this.sound.play('bomb-sound', { 
+                volume: 0.85
+            });
+        }
+    }
+
+    playBGM() {
+        if (this.cache.audio.exists('whack-bgm')) {
+            this.bgm = this.sound.add('whack-bgm', { 
+                volume: this.bgmVolume, 
+                loop: true 
+            });
+            this.bgm.play();
         }
     }
 
@@ -689,9 +754,23 @@ class WhackScene extends Phaser.Scene {
         if (this.spawnEvent) this.spawnEvent.destroy();
         if (this.timerEvent) this.timerEvent.destroy();
         if (this.difficultyEvent) this.difficultyEvent.destroy();
+        if (this.bgmRestoreTimer) this.bgmRestoreTimer.destroy();
 
         this.input.off('pointerdown');
         this.input.off('pointermove');
+        
+        // Fade out BGM smoothly
+        if (this.bgm) {
+            this.tweens.add({
+                targets: this.bgm,
+                volume: 0,
+                duration: 800,
+                onComplete: () => {
+                    if (this.bgm) this.bgm.stop();
+                }
+            });
+        }
+        
         if (this.hammerCursor) this.hammerCursor.setVisible(false);
         this.input.setDefaultCursor('auto');
 
@@ -925,6 +1004,13 @@ function initWhackGame() {
 
 function destroyWhackGame() {
     if (whackGame) {
+        if (whackGame.scene && whackGame.scene.scenes) {
+            whackGame.scene.scenes.forEach(scene => {
+                if (scene.tweens) scene.tweens.killAll();
+                if (scene.time) scene.time.removeAllEvents();
+            });
+        }
+        
         whackGame.destroy(true);
         whackGame = null;
     }

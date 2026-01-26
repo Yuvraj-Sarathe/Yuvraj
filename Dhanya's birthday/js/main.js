@@ -84,7 +84,7 @@ var app = {
         if (!app.mainBGM) {
             app.mainBGM = new Audio('assets/audio/bgm/bgm-main.mp3');
             app.mainBGM.loop = true;
-            app.mainBGM.volume = 0.3;
+            app.mainBGM.volume = 0.9;
         }
         app.mainBGM.play().catch(e => console.log('BGM play failed:', e));
     },
