@@ -36,9 +36,9 @@
                         <span class="btn-icon">🥊</span>
                         <span class="btn-text">Vent Anger</span>
                     </button>
-                    <button class="btn btn-game" onclick="app.showScreen('screen-odm')">
-                        <span class="btn-icon">⚔️</span>
-                        <span class="btn-text">Gift Catch</span>
+                    <button class="btn btn-special" onclick="app.showScreen('scene-screen')">
+                        <span class="btn-icon">🌅</span>
+                        <span class="btn-text">Wall Maria</span>
                     </button>
                     <button class="btn btn-special" onclick="app.showScreen('screen-final')">
                         <span class="btn-icon">💌</span>
@@ -63,21 +63,6 @@
             <div id="whack-game-container"></div>
         </section>
 
-        <section id="screen-odm" class="screen hidden">
-            <div class="game-ui">
-                <button class="btn-back" onclick="app.showScreen('screen-gallery')">
-                    ← Back
-                </button>
-                <div class="score-board">
-                    Score: <span id="odm-score">0</span>
-                </div>
-                <div class="gift-counter">
-                    Gifts: <span id="gift-count">0</span>/20
-                </div>
-            </div>
-            <div id="odm-game-container"></div>
-        </section>
-
         <section id="screen-final" class="screen hidden">
             <div class="message-content">
                 <div class="message-container">
@@ -95,6 +80,72 @@
             </div>
         </section>
 
+        <section id="scene-screen" class="screen hidden">
+            <button class="btn-back" onclick="app.showScreen('screen-gallery')">
+                ← Back
+            </button>
+            
+            <div class="parallax-container">
+                <div class="parallax-layer sky-layer" data-speed="0.1"></div>
+                <div class="parallax-layer sun-layer" data-speed="0.15">
+                    <div class="sun"></div>
+                </div>
+                <div class="parallax-layer clouds-layer" data-speed="0.3">
+                    <div class="cloud cloud-1">☁️</div>
+                    <div class="cloud cloud-2">☁️</div>
+                    <div class="cloud cloud-3">⛅</div>
+                </div>
+                <div class="parallax-layer wall-layer" data-speed="0.5"></div>
+                <div class="parallax-layer birds-layer" data-speed="0.4">
+                    <div class="bird">🦅</div>
+                    <div class="bird">🦅</div>
+                    <div class="bird">🦅</div>
+                </div>
+                
+                <div class="characters-layer">
+                    <div class="character" id="levi-char" data-character="levi">
+                        <div class="character-glow"></div>
+                        <div class="character-sprite">
+                            <img src="assets/images/odm/levi.png" alt="Levi" 
+                                 onerror="this.parentElement.innerHTML='🗡️'">
+                        </div>
+                        <div class="character-name">Levi</div>
+                        <div class="click-hint">✨ Click me!</div>
+                    </div>
+                    
+                    <div class="character" id="eren-char" data-character="eren">
+                        <div class="character-glow"></div>
+                        <div class="character-sprite">
+                            <img src="assets/images/odm/eren.png" alt="Eren"
+                                 onerror="this.parentElement.innerHTML='⚔️'">
+                        </div>
+                        <div class="character-name">Eren</div>
+                        <div class="click-hint">✨ Click me!</div>
+                    </div>
+                </div>
+                
+                <div class="roses-container" id="roses-container"></div>
+                <div class="particles-container" id="particles-container"></div>
+                
+                <div class="speech-bubble" id="speech-bubble">
+                    <div class="bubble-content">
+                        <div class="bubble-avatar"></div>
+                        <div class="bubble-text"></div>
+                    </div>
+                    <div class="bubble-close">×</div>
+                </div>
+            </div>
+            
+            <div class="scene-title">
+                <h1>🌹 A Message from Wall Maria 🌹</h1>
+                <p>Click on the characters for birthday wishes!</p>
+            </div>
+            
+            <button class="audio-toggle" id="scene-audio-toggle">
+                🔊
+            </button>
+        </section>
+
         <div id="photo-modal" class="modal hidden" onclick="gallery.closeModal()">
             <div class="modal-content" onclick="event.stopPropagation()">
                 <button class="close-btn" onclick="gallery.closeModal()">×</button>
@@ -107,9 +158,6 @@
             </div>
         </div>
 
-        <audio id="bgm-odm" preload="metadata" loop>
-            <source src="assets/audio/odm-bgm.mp3" type="audio/mpeg">
-        </audio>
         <audio id="bgm-final" preload="metadata">
             <source src="assets/audio/final-bgm.mp3" type="audio/mpeg">
         </audio>
@@ -121,6 +169,6 @@
         <script src="js/main.js"></script>
         <script src="js/gallery.js"></script>
         <script src="js/whack.js"></script>
-        <script src="js/odm.js"></script>
+        <script src="js/scene.js"></script>
     </body>
 </html>

@@ -1,6 +1,7 @@
 var app = {
     currentGame: null,
     mainBGM: null,
+    parallaxScene: null,
     
     init: () => {
         setTimeout(() => {
@@ -27,8 +28,9 @@ var app = {
         if (typeof destroyWhackGame === 'function') {
             destroyWhackGame();
         }
-        if (typeof destroyODMGame === 'function') {
-            destroyODMGame();
+        if (app.parallaxScene) {
+            app.parallaxScene.destroy();
+            app.parallaxScene = null;
         }
 
         document.querySelectorAll('.screen').forEach(el => {
@@ -52,19 +54,22 @@ var app = {
                         initWhackGame();
                     }
                 }, 100);
-            } else if (screenId === 'screen-odm') {
-                target.style.opacity = '0';
-                setTimeout(() => {
-                    target.style.opacity = '1';
-                    if (typeof initODMGame === 'function') {
-                        initODMGame();
-                    }
-                }, 100);
             } else if (screenId === 'screen-final') {
                 target.style.opacity = '0';
                 setTimeout(() => {
                     target.style.opacity = '1';
                     showFinalMessage();
+                }, 100);
+            } else if (screenId === 'scene-screen') {
+                target.style.opacity = '0';
+                setTimeout(() => {
+                    target.style.opacity = '1';
+                    if (typeof ParallaxScene !== 'undefined') {
+                        if (!app.parallaxScene) {
+                            app.parallaxScene = new ParallaxScene();
+                        }
+                        app.parallaxScene.init();
+                    }
                 }, 100);
             } else if (screenId === 'screen-gallery') {
                 target.style.opacity = '0';
