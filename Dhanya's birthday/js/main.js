@@ -24,7 +24,7 @@ var app = {
         if (screenId !== 'screen-gallery') {
             app.stopMainBGM();
         }
-        
+
         if (typeof destroyWhackGame === 'function') {
             destroyWhackGame();
         }
@@ -43,44 +43,35 @@ var app = {
         const target = document.getElementById(screenId);
         target.classList.remove('hidden');
 
+        target.style.opacity = '1';
+        target.style.visibility = 'visible';
+
         requestAnimationFrame(() => {
             target.classList.add('active');
 
             if (screenId === 'screen-whack') {
-                target.style.opacity = '0';
-                setTimeout(() => {
-                    target.style.opacity = '1';
-                    if (typeof initWhackGame === 'function') {
-                        initWhackGame();
-                    }
-                }, 100);
+                if (typeof initWhackGame === 'function') {
+                    initWhackGame();
+                }
             } else if (screenId === 'screen-final') {
-                target.style.opacity = '0';
-                setTimeout(() => {
-                    target.style.opacity = '1';
+                if (typeof showFinalMessage === 'function') {
                     showFinalMessage();
-                }, 100);
+                }
             } else if (screenId === 'scene-screen') {
-                target.style.opacity = '0';
-                setTimeout(() => {
-                    target.style.opacity = '1';
-                    if (typeof ParallaxScene !== 'undefined') {
-                        if (!app.parallaxScene) {
-                            app.parallaxScene = new ParallaxScene();
-                        }
-                        app.parallaxScene.init();
+                if (typeof ParallaxScene !== 'undefined') {
+                    if (!app.parallaxScene) {
+                        app.parallaxScene = new ParallaxScene();
                     }
-                }, 100);
+                    app.parallaxScene.init();
+                } else {
+                    console.error('ParallaxScene is not defined');
+                }
             } else if (screenId === 'screen-gallery') {
-                target.style.opacity = '0';
-                setTimeout(() => {
-                    target.style.opacity = '1';
-                    if (typeof gallery !== 'undefined' && gallery.init) {
-                        gallery.init();
-                    }
-                    app.addFlowersToScreen();
-                    app.playMainBGM();
-                }, 100);
+                if (typeof gallery !== 'undefined' && gallery.init) {
+                    gallery.init();
+                }
+                app.addFlowersToScreen();
+                app.playMainBGM();
             }
         });
     },
