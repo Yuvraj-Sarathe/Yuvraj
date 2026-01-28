@@ -53,6 +53,14 @@ var app = {
                 if (typeof initWhackGame === 'function') {
                     initWhackGame();
                 }
+            } else if (screenId === 'screen-wishes') {
+                if (typeof wishes !== 'undefined' && wishes.init) {
+                    wishes.init();
+                }
+            } else if (screenId === 'screen-reasons') {
+                if (typeof reasons !== 'undefined' && reasons.init) {
+                    reasons.init();
+                }
             } else if (screenId === 'screen-final') {
                 if (typeof showFinalMessage === 'function') {
                     showFinalMessage();
@@ -110,6 +118,19 @@ var app = {
             const flowerNumber = Math.floor(Math.random() * 5) + 1;
             flower.src = `assets/images/main-screen/flower${flowerNumber}.png`;
 
+            // Fallback to emoji if images don't load
+            flower.onerror = function() {
+                const flowerEmojis = ['🌸', '🌺', '🌻', '🌹', '🌷'];
+                const fallbackDiv = document.createElement('div');
+                fallbackDiv.className = 'flower';
+                fallbackDiv.style.fontSize = '40px';
+                fallbackDiv.textContent = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+                fallbackDiv.style.left = this.style.left;
+                fallbackDiv.style.top = this.style.top;
+                fallbackDiv.style.transform = this.style.transform;
+                this.parentNode.replaceChild(fallbackDiv, this);
+            };
+
             // Random position
             const posX = Math.random() * 100;
             const posY = Math.random() * 100;
@@ -165,7 +186,7 @@ function showFinalMessage() {
     if (finalBGM) {
         finalBGM.play().catch(e => console.log('Audio play failed:', e));
     }
-};
+}
 
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', app.init);
