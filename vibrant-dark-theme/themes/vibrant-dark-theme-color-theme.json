@@ -134,7 +134,7 @@
       "name": "HTML Tag Names",
       "scope": ["entity.name.tag.html", "entity.name.tag"],
       "settings": {
-        "foreground": "#ff6b9d"
+        "foreground": "#00ffff"
       }
     },
     {
