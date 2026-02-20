@@ -129,6 +129,48 @@
       "settings": {
         "foreground": "#ff7f50"
       }
+    },
+    {
+      "name": "HTML Tag Names",
+      "scope": ["entity.name.tag.html", "entity.name.tag"],
+      "settings": {
+        "foreground": "#ff6b9d"
+      }
+    },
+    {
+      "name": "HTML Tag Brackets",
+      "scope": ["punctuation.definition.tag.html", "punctuation.definition.tag.begin", "punctuation.definition.tag.end"],
+      "settings": {
+        "foreground": "#5dade2"
+      }
+    },
+    {
+      "name": "HTML Attributes",
+      "scope": ["entity.other.attribute-name.html", "entity.other.attribute-name"],
+      "settings": {
+        "foreground": "#58d68d"
+      }
+    },
+    {
+      "name": "HTML Attribute Values",
+      "scope": ["string.quoted.double.html", "string.quoted.single.html"],
+      "settings": {
+        "foreground": "#f8b739"
+      }
+    },
+    {
+      "name": "CSS Selectors",
+      "scope": ["entity.name.tag.css", "entity.other.attribute-name.class.css", "entity.other.attribute-name.id.css"],
+      "settings": {
+        "foreground": "#bb8fce"
+      }
+    },
+    {
+      "name": "CSS Properties",
+      "scope": ["support.type.property-name.css"],
+      "settings": {
+        "foreground": "#76d7c4"
+      }
     }
   ],
   "semanticTokenColors": {
