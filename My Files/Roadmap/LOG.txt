@@ -33,10 +33,12 @@ CURRENT STATE (January 11, 2026):
 Name: Yuvraj Sarathe
 Age: ~18-19
 College: LNCT Bhopal (Tier 3, BTech 2025-2029, First Year)
+Course: B. Tech 
+Branch: Cyber Security 
 Location: Indore, MP, India
 
 **SEVERE MENTAL HEALTH CONTEXT (UPDATED):**
-- 7 past suicide attempts
+- 10+ past suicide attempts
 - Active suicidal ideation (as of Jan 2, 2026)
 - Severe perfectionism causing paralysis
 - Black-and-white thinking (anything less than plan = total failure)
