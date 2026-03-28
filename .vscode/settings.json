@@ -4,7 +4,7 @@
         "Submaps",
         "Yuvraj"
     ],
-    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.colorTheme": "Dark Modern",
     "editor.fontFamily": "'Nerd Mono', monospace",
     "editor.bracketPairColorization.enabled": true,
     "editor.tokenColorCustomizations": {
