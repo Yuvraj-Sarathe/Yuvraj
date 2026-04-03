@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "A school or organization that submits forms.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the school or organization"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the organization"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "createdAt"]
+    },
+    "FormDefinition": {
+      "title": "FormDefinition",
+      "description": "A dynamic form schema created by the admin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "fields", "createdAt"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "A form submission from an organization.",
+      "type": "object",
+      "properties": {
+        "formId": {
+          "type": "string"
+        },
+        "organizationId": {
+          "type": "string"
+        },
+        "organizationName": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "description": "The submitted form data"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Received", "In Progress", "Done"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["formId", "organizationId", "organizationName", "data", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/organizations/{orgId}": {
+      "schema": {
+        "$ref": "#/entities/Organization"
+      },
+      "description": "Organizations registered in the system."
+    },
+    "/form_definitions/{formId}": {
+      "schema": {
+        "$ref": "#/entities/FormDefinition"
+      },
+      "description": "Dynamic form schemas."
+    },
+    "/submissions/{submissionId}": {
+      "schema": {
+        "$ref": "#/entities/Submission"
+      },
+      "description": "Form submissions."
+    }
+  }
+}
