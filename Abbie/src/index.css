@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.4)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.8)); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes squish {
+  0%, 100% { transform: scale(1, 1); }
+  25% { transform: scale(1.2, 0.8); }
+  50% { transform: scale(0.85, 1.15); }
+  75% { transform: scale(1.1, 0.9); }
+}
+
+@keyframes pen-draw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.1); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+@keyframes confetti-mobile-fall {
+  0% { transform: translateY(-50vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(50vh) rotate(360deg); opacity: 0; }
+}
+
+.float { animation: float 3s ease-in-out infinite; }
+.float-slow { animation: floatSlow 4s ease-in-out infinite; }
+.float-delay-1 { animation: float 3s ease-in-out infinite 0.5s; }
+.float-delay-2 { animation: float 3s ease-in-out infinite 1s; }
+.float-delay-3 { animation: float 3s ease-in-out infinite 1.5s; }
+.wiggle { animation: wiggle 2s ease-in-out infinite; }
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.bounce-soft { animation: bounce-soft 2s ease-in-out infinite; }
+.heartbeat { animation: heartBeat 1.5s ease-in-out infinite; }
+
+.squish {
+  animation: squish 0.6s ease-in-out;
+}
+
+.gradient-bg {
+  background: linear-gradient(-45deg, #fce4ec, #f3e5f5, #e8eaf6, #e0f7fa, #fff9c4);
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: confetti-fall linear forwards;
+}
+
+@media (max-width: 640px) {
+  .confetti-piece {
+    animation: confetti-mobile-fall linear forwards;
+    width: 6px;
+    height: 6px;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #f472b6, #a78bfa, #60a5fa, #f472b6);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.squishy-hover {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.squishy-hover:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.squishy-hover:active {
+  animation: squish 0.6s ease-in-out;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* Prevent text selection on touch interaction */
+button, .squishy-hover {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fce4ec;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f9a8d4, #c084fc);
+  border-radius: 10px;
+}
+
+/* ============================================
+   Prevent CSS from affecting emoji rendering
+   ============================================ */
+
+/* Fix: -webkit-text-fill-color: transparent makes emojis invisible/monochrome */
+.emoji-safe {
+  -webkit-text-fill-color: initial !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+  background: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  display: inline-block;
+}
+
+/* Safe area padding for notched phones */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+}
+
+/* Improve touch targets on mobile */
+@media (max-width: 640px) {
+  input[type="range"] {
+    height: 28px;
+  }
+}
