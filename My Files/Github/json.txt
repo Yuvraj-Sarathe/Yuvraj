@@ -1,0 +1,290 @@
+{
+    "notebook.backup.sizeLimit": 0,
+    "python.analysis.addHoverSummaries": true,
+    "editor.inlineCompletionsAccessibilityVerbose": true,
+    "diffEditor.experimental.useTrueInlineView": true,
+    "editor.inlineSuggest.showToolbar": "always",
+    "editor.inlineSuggest.suppressSuggestions": true,
+    "editor.defaultFormatter": "amazonwebservices.amazon-q-vscode",
+    "workbench.editorAssociations": {
+        "*.xlsx": "default"
+    },
+    "python.defaultInterpreterPath": "c:\\Python314\\python.exe",
+    "editor.guides.bracketPairs": "active",
+    "emmet.includeLanguages": {
+        "python": "python"
+    },
+    "prettier.bracketSameLine": true,
+    "prettier.enableDebugLogs": true,
+    "prettier.experimentalTernaries": true,
+    "prettier.insertPragma": true,
+    "prettier.jsxSingleQuote": true,
+    "prettier.requireConfig": true,
+    "prettier.requirePragma": true,
+    "prettier.resolveGlobalModules": true,
+    "prettier.singleQuote": true,
+    "prettier.singleAttributePerLine": true,
+    "prettier.useTabs": true,
+    "prettier.vueIndentScriptAndStyle": true,
+    "prettier.withNodeModules": true,
+    "python.createEnvironment.trigger": "off",
+    "coderabbit.autoReviewMode": "auto",
+    "git.openRepositoryInParentFolders": "always",
+    "git.path": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "terminal.integrated.enableMultiLinePasteWarning": "never",
+    "amazonQ.suppressPrompts": {
+        "amazonQChatDisclaimer": true,
+        "amazonQChatPairProgramming": true
+    },
+    "editor.allowVariableFontsInAccessibilityMode": true,
+    "editor.fontFamily": "JetBrainsMono Nerd Font Mono, JetBrains Mono, Consolas, 'Courier New', monospace",
+    "workbench.colorCustomizations": {
+        "editorUnnecessaryCode.border": "#00000000",
+        "editorUnnecessaryCode.opacity": "#00000000",
+        "editorWarning.foreground": "#FFFFFF00",
+        "editorInfo.foreground": "#FFFFFF00"
+    },
+    "editor.tokenColorCustomizations": {
+        "[GitHub Dark High Contrast]": {
+            "textMateRules": [
+                {
+                    "scope": "keyword",
+                    "settings": {
+                        "foreground": "#FF6188"
+                    }
+                },
+                {
+                    "scope": "entity.name.function",
+                    "settings": {
+                        "foreground": "#8CE5B0"
+                    }
+                },
+                {
+                    "scope": "string",
+                    "settings": {
+                        "foreground": "#E6DB74"
+                    }
+                },
+                {
+                    "scope": "constant.numeric",
+                    "settings": {
+                        "foreground": "#AE81FF"
+                    }
+                }
+            ]
+        }
+    },
+    "editor.semanticTokenColorCustomizations": {
+        "[GitHub Dark High Contrast]": {
+            "rules": {
+                "variable": {
+                    "foreground": "#66D9EF"
+                }
+            }
+        }
+    },
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportUnusedVariable": "none"
+    },
+    "python.linting.pylintEnabled": false,
+    "python.linting.pylintArgs": [],
+    "python.linting.flake8Args": [],
+    "python.linting.enabled": false,
+    "json.schemas": [
+
+    ],
+    "editor.formatOnSave": true,
+    "editor.autoIndentOnPaste": true,
+    "indentRainbow.colorOnWhiteSpaceOnly": true,
+    "indentRainbow.indicatorStyle": "light",
+    "indentRainbow.lightIndicatorStyleLineWidth": 2,
+    "editor.guides.indentation": false,
+    "indentRainbow.colors": [
+
+        "rgba(255, 0, 0, 0.6)",
+        "rgba(255, 255, 0, 0.6)",
+        "rgba(0, 255, 0, 0.6)",
+        "rgba(0, 255, 255, 0.6)",
+        "rgba(255, 0, 255, 0.6)",
+        "rgba(0, 0, 255, 0.6)"
+    ],
+    "files.autoSave": "afterDelay",
+    "files.autoSaveWhenNoErrors": true,
+    "files.autoSaveDelay": 100,
+    "C_Cpp.codeAnalysis.updateDelay": 200,
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.runInTerminal": true,
+    "code-runner.saveAllFilesBeforeRun": true,
+    "code-runner.saveFileBeforeRun": true,
+    "editor.cursorBlinking": "expand",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.wordWrap": "on",
+    "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+    "indentRainbow.includedLanguages": [
+
+    ],
+    "code-runner.executorMap": {
+        "javascript": "node",
+        "java": "cd $dir && javac $fileName && java $fileNameWithoutExt",
+        "c": "cd $dir && gcc $fileName -o $fileNameWithoutExt && $dir$fileNameWithoutExt",
+        "cpp": "cd $dir && g++ $fileName -o $fileNameWithoutExt -std=c++17 && $dir$fileNameWithoutExt",
+        "python": "python -u",
+        "powershell": "powershell -ExecutionPolicy ByPass -File"
+    },
+    "code-runner.executorMapByFileExtension": {
+
+    },
+    "diffEditor.ignoreTrimWhitespace": false,
+    "git.confirmSync": false,
+    "git.autofetch": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.colorTheme": "One Dark Pro Night Flat",
+    "mcpServers": {},
+    "gitlens.ai.model": "vscode",
+    "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+    "extensions.allowed": {
+        "*": true
+    },
+    "extensions.ignoreRecommendations": true,
+    "workbench.editor.empty.hint": "hidden",
+    "tabnine.experimentalAutoImports": true,
+    "amazonQ.ignoredSecurityIssues": [
+        "Inadequate error handling detected.",
+        "Reverse Tabnabbing"
+    ],
+    "chat.mcp.autostart": "never",
+    "diffEditor.codeLens": true,
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "editor.linkedEditing": true,
+    "editor.rulers": [
+        {
+            "column": 80,
+            "color": "#00FF0010"
+        },
+        {
+            "column": 100,
+            "color": "#BDB76B15"
+        },
+        {
+            "column": 120,
+            "color": "#FA807219"
+        }
+    ],
+    "editor.unicodeHighlight.includeComments": true,
+    "workbench.editor.revealIfOpen": true,
+    "files.eol": "\n",
+    "[bat]": {
+        "files.eol": "\r\n"
+    },
+    "emmet.variables": {
+        "lang": "en"
+    },
+    "cSpell.diagnosticLevel": "Hint",
+    "trailing-spaces.backgroundColor": "rgba(255,0,0,0.1)",
+    "trailing-spaces.includeEmptyLines": false,
+    "terminal.integrated.tabs.hideCondition": "never",
+    "terminal.integrated.enablePersistentSessions": false,
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.detectJdksAtStart": false,
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.debug.settings.hotCodeReplace": "auto",
+    "java.dependency.packagePresentation": "hierarchical",
+    "java.maxConcurrentBuilds": 4,
+    "java.sources.organizeImports.staticStarThreshold": 1,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-17",
+            "path": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\17"
+        },
+        {
+            "name": "JavaSE-21",
+            "path": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\21"
+        },
+        {
+            "name": "JavaSE-25",
+            "path": "C:\\Program Files\\Java\\jdk-25",
+            "default": true
+        }
+    ],
+    "terminal.integrated.profiles.windows": {
+        "JavaSE-17 LTS": {
+            "overrideName": true,
+            "env": {
+                "PATH": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\17\\bin;${env:PATH}",
+                "JAVA_HOME": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\17"
+            },
+            "path": "cmd"
+        },
+        "JavaSE-21 LTS": {
+            "overrideName": true,
+            "env": {
+                "PATH": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\21\\bin;${env:PATH}",
+                "JAVA_TOOL_OPTIONS": "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+                "JAVA_HOME": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\21"
+            },
+            "path": "cmd",
+            "args": [
+                "/k",
+                "chcp",
+                "65001"
+            ]
+        },
+        "JavaSE-25 LTS": {
+            "overrideName": true,
+            "env": {
+                "PATH": "C:\\Program Files\\Java\\jdk-25\\bin;${env:PATH}",
+                "JAVA_TOOL_OPTIONS": "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+                "JAVA_HOME": "C:\\Program Files\\Java\\jdk-25"
+            },
+            "path": "cmd",
+            "args": [
+                "/k",
+                "chcp",
+                "65001"
+            ]
+        }
+    },
+    "terminal.integrated.automationProfile.windows": {
+        "path": "cmd"
+    },
+    "terminal.integrated.defaultProfile.windows": "JavaSE-25 LTS",
+    "java.test.config": {
+        "vmArgs": [
+            "-Dstdout.encoding=UTF-8",
+            "-Dstderr.encoding=UTF-8"
+        ]
+    },
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:\\Program Files\\Java\\jdk-25",
+        "PATH": "C:\\Program Files\\Java\\jdk-25\\bin;${env:PATH}"
+    },
+    "maven.terminal.customEnv": [
+        {
+            "environmentVariable": "JAVA_HOME",
+            "value": "C:\\Program Files\\Java\\jdk-25"
+        }
+    ],
+    "java.import.gradle.java.home": "C:\\Program Files\\Java\\jdk-25",
+    "maven.executable.path": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\maven\\latest\\bin\\mvn",
+    "java.import.gradle.home": "C:\\Users\\DELL\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\gradle\\latest",
+    "jdk.telemetry.enabled": true,
+    "redhat.telemetry.enabled": true,
+    "code-runner.ignoreSelection": true,
+    "cSpell.userWords": [
+        "Mikky"
+    ],
+    "geminicodeassist.inlineSuggestions.enableAuto": true,
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "java": false
+    },
+    "window.menuBarVisibility": "compact",
+    "window.commandCenter": false,
+    "workbench.colorTheme": "Default High Contrast",
+    "yaml.schemas": {
+        "file:///c%3A/Users/DELL/.vscode/extensions/atlassian.atlascode-4.0.11/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
+    }
+}
