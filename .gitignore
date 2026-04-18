@@ -2,3 +2,4 @@ venv/
 *.dll
 *.pyd
 __pycache__/
+\node_modules
