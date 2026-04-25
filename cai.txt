@@ -1,0 +1,89 @@
+Alright, here's exactly what you need and how to get it. This is 100% achievable, free, and private.
+
+---
+
+## The Stack You Want
+
+**Ollama + Open WebUI**
+
+- **Ollama** — a tool that runs AI models (the "brain") directly on a computer. No internet needed, no company watching you.
+- **Open WebUI** — a slick chat interface (the "face" you talk to) that wraps around Ollama. It's a PWA (Progressive Web App — a website that installs on your phone and behaves like a real app, with an icon and everything).
+- **Memory** — Open WebUI has built-in chat history and a dedicated "memory" feature that saves facts about you across sessions.
+
+---
+
+## The Two Paths
+
+### Path A: PC at Home + Phone on Same WiFi (Easiest, Zero Cost)
+
+Works if you're mostly home. Phone talks to PC over your home WiFi.
+
+**Step 1 — Install Ollama on your Windows PC:**
+- Go to [ollama.com](https://ollama.com) → Download → Install it like any `.exe`
+
+**Step 2 — Pull an uncensored model:**
+Open Command Prompt and run:
+```
+ollama pull dolphin-mistral
+```
+`dolphin-mistral` is an uncensored variant (a version stripped of all content restrictions) of Mistral (a powerful open-source AI model). It won't refuse you.
+
+Other good uncensored options:
+```
+ollama pull dolphin-llama3
+```
+
+**Step 3 — Install Open WebUI via Docker:**
+
+Docker is a tool that runs apps in isolated containers (think of it like a self-contained box that has everything the app needs to run). Install Docker Desktop from [docker.com](https://docker.com), then run:
+
+```bash
+docker run -d -p 3000:80 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
+```
+
+Then go to `http://localhost:3000` on your PC — it'll ask you to create an account (local, just for you).
+
+**Step 4 — Access from phone:**
+- Find your PC's local IP (open CMD → type `ipconfig` → look for something like `192.168.1.5`)
+- On your phone browser, go to `http://192.168.1.5:3000`
+- Click the browser's "Add to Home Screen" → now it's a PWA icon on your phone
+
+---
+
+### Path B: Oracle Cloud Free Tier (Access From Anywhere, Still Free)
+
+This is better if you want it working outside home too. Oracle gives you a genuinely free-forever ARM server (a type of computer processor) with **4 CPU cores and 24GB RAM** — enough to run decent models.
+
+This is more setup but the payoff is your chatbot is always on, reachable from anywhere.
+
+I can walk you through this in full detail if you want — it's a bit more involved (setting up a server, installing stuff via terminal, opening firewall ports).
+
+---
+
+## The Customization / Adult Content Part
+
+Since it's running **entirely on your machine or your private server**, nobody can see your conversations. The dolphin models have zero content filters — you can set a custom system prompt (a hidden instruction that tells the AI who it is and how to behave before the chat starts) to give it any personality you want, including a romantic/NSFW one.
+
+In Open WebUI you do this via **Settings → Models → Edit Model → System Prompt**.
+
+---
+
+## Memory
+
+Open WebUI has two memory layers:
+1. **Chat history** — every conversation is saved automatically, searchable
+2. **Memory feature** — go to Settings → Memory → enable it. It saves persistent facts ("user's name is X", "user likes Y") that get injected into every new conversation automatically
+
+---
+
+## Hardware Reality Check
+
+For this to work on Path A, your PC needs:
+- At least **8GB RAM** (16GB is much better)
+- GPU (graphics card) is optional but makes responses way faster — even an old NVIDIA card helps
+
+If your PC is underpowered, Path B (Oracle Cloud) is actually better because their free ARM server is beefy.
+
+---
+
+Tell me which path you want to go with and I'll give you the exact commands, step by step.
