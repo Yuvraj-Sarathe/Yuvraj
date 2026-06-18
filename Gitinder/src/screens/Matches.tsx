@@ -39,9 +39,23 @@ const MATCHES = [
 
 export function Matches() {
   const [filter, setFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
   const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
 
   const statuses = ['All', 'Pending', 'Intro Sent', 'In Conversation', 'Archived'];
+
+  const filteredMatches = MATCHES
+    .filter(m => filter === 'All' || m.status === filter)
+    .filter(m => {
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        m.name.toLowerCase().includes(q) ||
+        m.handle.toLowerCase().includes(q) ||
+        m.tags.some((t: string) => t.toLowerCase().includes(q)) ||
+        (m.notes || '').toLowerCase().includes(q)
+      );
+    });
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
@@ -65,6 +79,8 @@ export function Matches() {
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
         <input 
           type="text" 
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
           aria-label="Search matches"
           name="search"
           autoComplete="off"
@@ -74,7 +90,7 @@ export function Matches() {
       </div>
 
       <div className="flex flex-col gap-4">
-        {MATCHES.filter(m => filter === 'All' || m.status === filter).map(match => (
+        {filteredMatches.map(match => (
           <MatchRow 
             key={match.id} 
             match={match} 
@@ -82,8 +98,10 @@ export function Matches() {
             onToggle={() => setExpandedMatchId(expandedMatchId === match.id ? null : match.id)}
           />
         ))}
-        {MATCHES.length === 0 && (
-          <p className="text-text-muted text-center py-12">No matches found.</p>
+        {filteredMatches.length === 0 && (
+          <p className="text-text-muted text-center py-12">
+            {searchQuery ? 'No matches match your search.' : 'No matches found.'}
+          </p>
         )}
       </div>
     </div>
@@ -95,6 +113,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
     'Pending': 'text-accent-warn bg-accent-warn/10 border-accent-warn/20',
     'Intro Sent': 'text-accent-mint bg-accent-mint/10 border-accent-mint/20',
     'In Conversation': 'text-accent-primary bg-accent-primary/10 border-accent-primary/20',
+    'Archived': 'text-text-muted bg-bg-elevated border-border',
   };
 
   return (
