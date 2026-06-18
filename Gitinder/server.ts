@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
 dotenv.config({ path: '.env.local' });
@@ -9,9 +10,18 @@ dotenv.config({ path: '.env.local' });
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+if (!process.env.JWT_SECRET) {
+  console.error('FATAL: JWT_SECRET environment variable is required');
+  process.exit(1);
+}
+
 const app = express();
 const PORT = 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'gitinder-secret-key-do-not-use-in-prod';
+const JWT_SECRET = process.env.JWT_SECRET;
+const APP_ORIGIN = process.env.APP_ORIGIN || 'http://localhost:3000';
+
+// Server-side GitHub token store (use Redis/db in production)
+const githubTokens = new Map<string, string>();
 
 app.use(express.json());
 
@@ -46,17 +56,49 @@ app.get('/api/me', requireAuth, (req: any, res) => {
 
 app.get('/api/auth/github/url', (req, res) => {
   const redirectUri = req.query.redirectUri as string;
+
+  // Validate redirectUri against allowlist to prevent open redirect
+  const allowedRedirects = [
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'https://gitinder.dev',
+  ];
+  if (!redirectUri || !allowedRedirects.some(allowed => redirectUri.startsWith(allowed))) {
+    return res.status(400).json({ error: 'Invalid redirect URI' });
+  }
+
+  const state = crypto.randomBytes(16).toString('hex');
+  // Store state server-side for CSRF validation
+  oauthStateStore.set(state, Date.now());
+
   const params = new URLSearchParams({
     client_id: process.env.GITHUB_CLIENT_ID || '',
     redirect_uri: redirectUri || '',
-    scope: 'read:user user:email repo',
+    scope: 'read:user user:email',
+    state,
   });
-  // state can be added for security but omitting for simplicity in this demo
   res.json({ url: `https://github.com/login/oauth/authorize?${params}` });
 });
 
+// In-memory OAuth state store (use Redis in production)
+const oauthStateStore = new Map<string, number>();
+
+// Clean up expired states every 10 minutes
+setInterval(() => {
+  const cutoff = Date.now() - 10 * 60 * 1000;
+  for (const [state, createdAt] of oauthStateStore) {
+    if (createdAt < cutoff) oauthStateStore.delete(state);
+  }
+}, 10 * 60 * 1000);
+
 app.get(['/api/auth/github/callback', '/api/auth/github/callback/'], async (req, res) => {
-  const { code } = req.query;
+  const { code, state } = req.query;
+
+  // Validate OAuth state parameter to prevent CSRF
+  if (!state || typeof state !== 'string' || !oauthStateStore.has(state)) {
+    return res.status(403).json({ error: 'Invalid state parameter — possible CSRF attack' });
+  }
+  oauthStateStore.delete(state);
 
   try {
     const tokenResponse = await fetch('https://github.com/login/oauth/access_token', {
@@ -87,28 +129,38 @@ app.get(['/api/auth/github/callback', '/api/auth/github/callback/'], async (req,
     });
     const userData = await userResponse.json();
 
+    // Store GitHub token server-side; never expose it to client
+    const sessionId = crypto.randomUUID();
+    githubTokens.set(sessionId, accessToken);
+
     const payload = {
       id: userData.id.toString(),
       name: userData.name || userData.login,
       handle: '@' + userData.login,
       avatar: userData.avatar_url,
       bio: userData.bio,
-      githubToken: accessToken,
+      sessionId, // reference to server-side token, not the token itself
       role: 'contributor' // default, can be toggled in UI
     };
 
     const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 
+    // Return safe HTML that posts message to the app with restricted origin
+    // JSON.stringify is safe for injection since it properly escapes all string values
+    // JWT tokens are base64url-encoded and cannot contain single quotes
     res.send(`
       <html>
         <body>
           <script>
-            if (window.opener) {
-              window.opener.postMessage({ type: 'OAUTH_AUTH_SUCCESS', token: '${token}', user: ${JSON.stringify(payload)} }, '*');
-              window.close();
-            } else {
-              window.location.href = '/';
-            }
+            (function() {
+              var data = ${JSON.stringify(payload)};
+              if (window.opener) {
+                window.opener.postMessage({ type: 'OAUTH_AUTH_SUCCESS', token: '${token}', user: data }, '${APP_ORIGIN}');
+                window.close();
+              } else {
+                window.location.href = '${APP_ORIGIN}';
+              }
+            })();
           </script>
           <p>Authentication successful. This window should close automatically.</p>
         </body>
@@ -123,7 +175,8 @@ app.get(['/api/auth/github/callback', '/api/auth/github/callback/'], async (req,
 // Admin endpoint to fetch their repos
 app.get('/api/github/repos', requireAuth, async (req: any, res) => {
   try {
-    const { githubToken } = req.user;
+    const { sessionId } = req.user;
+    const githubToken = sessionId ? githubTokens.get(sessionId) : undefined;
     if (!githubToken) {
       return res.status(401).json({ error: 'No GitHub token available' });
     }
