@@ -1,0 +1,160 @@
+import { useState } from "react";
+import { Search, Mail, Eye, Archive } from "lucide-react";
+
+const MATCHES = [
+  {
+    id: 'm1',
+    name: 'Radiant UI',
+    handle: '@radiant-labs',
+    avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI',
+    matchedAt: 'Matched Jan 14, 2025',
+    status: 'Pending',
+    tags: ['React', 'TypeScript'],
+    lastContact: '3 days ago',
+    notes: ''
+  },
+  {
+    id: 'm2',
+    name: 'Atlas DB',
+    handle: '@atlas-core',
+    avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=AtlasDB',
+    matchedAt: 'Matched Jan 10, 2025',
+    status: 'Intro Sent',
+    tags: ['Go', 'Systems'],
+    lastContact: '5 days ago',
+    notes: 'Need to follow up about the architecture docs.'
+  },
+  {
+    id: 'm3',
+    name: 'Kestrel API',
+    handle: '@kestrel-dev',
+    avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=Kestrel',
+    matchedAt: 'Matched Jan 5, 2025',
+    status: 'In Conversation',
+    tags: ['Python', 'GraphQL'],
+    lastContact: '1 week ago',
+    notes: ''
+  }
+];
+
+export function Matches() {
+  const [filter, setFilter] = useState('All');
+  const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
+
+  const statuses = ['All', 'Pending', 'Intro Sent', 'In Conversation', 'Archived'];
+
+  return (
+    <div className="max-w-5xl mx-auto px-6 py-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <h1 className="text-2xl font-bold text-white">Your Matches</h1>
+        
+        <div className="flex bg-bg-surface border border-border rounded-xl p-1 overflow-x-auto w-full md:w-auto">
+          {statuses.map(s => (
+            <button 
+              key={s} 
+              onClick={() => setFilter(s)}
+              className={`px-4 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${filter === s ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative mb-8 max-w-md">
+        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
+        <input 
+          type="text" 
+          aria-label="Search matches"
+          name="search"
+          autoComplete="off"
+          placeholder="Search matches\u2026" 
+          className="w-full bg-bg-surface border border-border rounded-xl pl-10 pr-4 py-2 text-sm text-text-primary placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-primary"
+        />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        {MATCHES.filter(m => filter === 'All' || m.status === filter).map(match => (
+          <MatchRow 
+            key={match.id} 
+            match={match} 
+            isExpanded={expandedMatchId === match.id}
+            onToggle={() => setExpandedMatchId(expandedMatchId === match.id ? null : match.id)}
+          />
+        ))}
+        {MATCHES.length === 0 && (
+          <p className="text-text-muted text-center py-12">No matches found.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boolean, onToggle: () => void }) {
+  const statusColors: any = {
+    'Pending': 'text-accent-warn bg-accent-warn/10 border-accent-warn/20',
+    'Intro Sent': 'text-accent-mint bg-accent-mint/10 border-accent-mint/20',
+    'In Conversation': 'text-accent-primary bg-accent-primary/10 border-accent-primary/20',
+  };
+
+  return (
+    <div className={`bg-bg-surface border ${isExpanded ? 'border-accent-primary/50' : 'border-border'} rounded-2xl overflow-hidden transition-colors`}>
+      <button 
+        onClick={onToggle}
+        type="button"
+        className="p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 w-full text-left hover:bg-bg-elevated/50 transition-colors"
+      >
+        <img src={match.avatar} alt={match.name} width={48} height={48} loading="lazy" className="w-12 h-12 rounded-full border border-border bg-bg-elevated shrink-0" />
+        
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-1">
+            <h3 className="text-base font-bold text-white truncate">{match.name}</h3>
+            <span className="text-xs text-text-muted">({match.handle})</span>
+          </div>
+          <p className="text-xs text-text-secondary mb-2">{match.matchedAt}</p>
+          
+          <div className="flex flex-wrap items-center gap-2">
+            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${statusColors[match.status]}`}>
+              {match.status}
+            </span>
+            {match.tags.map((t: string) => (
+              <span key={t} className="text-[10px] font-mono text-tag-text bg-tag-bg px-2 py-0.5 rounded-full">
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="shrink-0 flex flex-col items-end gap-3 w-full sm:w-auto mt-4 sm:mt-0">
+          <span className="text-xs text-text-muted">Last contact: {match.lastContact}</span>
+          <div className="flex gap-2 w-full sm:w-auto">
+            <button className="flex-1 sm:flex-none border border-border hover:border-accent-primary hover:text-accent-primary text-text-primary px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              <Mail className="w-3.5 h-3.5" /> Message
+            </button>
+            <button aria-label="View profile" className="p-1.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors" title="Revisit Profile">
+              <Eye className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button aria-label="Archive" className="p-1.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors" title="Archive">
+              <Archive className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </button>
+
+      {isExpanded && (
+        <div className="border-t border-border bg-bg-elevated/30 p-4 sm:p-6 flex flex-col gap-4">
+          <div className="w-full">
+            <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Private Notes</label>
+            <textarea 
+              className="w-full bg-bg-base border border-border rounded-xl p-3 text-sm text-text-primary focus:ring-1 focus:ring-accent-primary outline-none resize-none"
+              rows={3}
+              name="notes"
+              placeholder="Add a note\u2026"
+              defaultValue={match.notes}
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
