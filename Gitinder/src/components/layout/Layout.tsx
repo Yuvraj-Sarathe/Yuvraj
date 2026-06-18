@@ -65,6 +65,21 @@ export function Layout({ children, role, isLoggedIn }: LayoutProps) {
           </AnimatePresence>
         </div>
       </main>
+
+      <footer className="bg-bg-surface border-t border-border text-text-secondary text-sm px-6 py-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-white">Gitinder</span>
+            <span className="text-text-muted">v1.0.0</span>
+          </div>
+          <nav className="flex items-center gap-6 text-sm">
+            <Link to="#" className="hover:text-text-primary transition-colors" onClick={(e) => { e.preventDefault(); }}>Docs</Link>
+            <Link to="#" className="hover:text-text-primary transition-colors" onClick={(e) => { e.preventDefault(); }}>Privacy</Link>
+            <Link to="#" className="hover:text-text-primary transition-colors" onClick={(e) => { e.preventDefault(); }}>Status</Link>
+          </nav>
+          <p className="text-text-muted text-xs">&copy; {new Date().getFullYear()} Gitinder. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
