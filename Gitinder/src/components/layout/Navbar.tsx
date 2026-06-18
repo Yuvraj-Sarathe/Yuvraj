@@ -1,8 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Bell, ChevronDown, Code2, Settings2 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useMagnetic } from "../../hooks/useMagnetic";
 
 export function Navbar({ 
   role, 
@@ -18,34 +19,61 @@ export function Navbar({
   onLoginClick?: () => void
 }) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
   const location = useLocation();
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const { x: magneticX, y: magneticY, handlers: magneticHandlers } = useMagnetic(logoRef);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 20);
+      
+      if (currentScrollY > 50) {
+        if (currentScrollY > lastScrollYRef.current) {
+          setHidden(true);
+        } else {
+          setHidden(false);
+        }
+      } else {
+        setHidden(false);
+      }
+      lastScrollYRef.current = currentScrollY;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const isLanding = location.pathname === "/";
 
   return (
-    <nav
+    <motion.nav
       className={cn(
         "sticky top-0 z-50 h-16 w-full px-6 flex items-center justify-between transition-colors duration-300",
         scrolled ? "bg-bg-base/85 backdrop-blur-md border-b border-border/50" : "bg-transparent border-b border-transparent"
       )}
+      animate={{ y: hidden ? -100 : 0 }}
+      transition={{ type: "spring", stiffness: 200, damping: 25 }}
     >
       {/* Left: Logo */}
-      <Link to={isLanding ? "/" : "/swipe"} className="flex items-center gap-3 relative z-10 w-[200px] group">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="text-accent-primary group-hover:text-accent-hover transition-colors">
-          <circle cx="6" cy="18" r="3" stroke="currentColor" strokeWidth="2"/>
-          <circle cx="6" cy="6" r="3" stroke="currentColor" strokeWidth="2"/>
-          <circle cx="18" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-          <path d="M6 9V15M6 9A6 6 0 0 0 12 15h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="M14 12l4-4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ transformOrigin: 'center rotate(45deg)' }} />
-          <path d="M14 9l4 3-4 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-        <span className="font-[700] font-sans text-[18px] tracking-tight text-white">Gitinder</span>
+      <Link 
+        ref={logoRef}
+        to={isLanding ? "/" : "/swipe"} 
+        className="flex items-center gap-3 relative z-10 w-[200px] group"
+        {...magneticHandlers}
+      >
+        <motion.div className="flex items-center gap-3" style={{ x: magneticX, y: magneticY }}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="text-accent-primary group-hover:text-accent-hover transition-colors">
+            <circle cx="6" cy="18" r="3" stroke="currentColor" strokeWidth="2"/>
+            <circle cx="6" cy="6" r="3" stroke="currentColor" strokeWidth="2"/>
+            <circle cx="18" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+            <path d="M6 9V15M6 9A6 6 0 0 0 12 15h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M14 12l4-4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ transformOrigin: 'center rotate(45deg)' }} />
+            <path d="M14 9l4 3-4 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <span className="font-[700] font-sans text-[18px] tracking-tight text-white">Gitinder</span>
+        </motion.div>
       </Link>
 
       {/* Center: Nav / Role Toggle */}
@@ -111,6 +139,6 @@ export function Navbar({
           </>
         )}
       </div>
-    </nav>
+    </motion.nav>
   );
 }
