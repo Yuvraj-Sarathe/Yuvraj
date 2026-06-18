@@ -1,12 +1,44 @@
 import { useState, useEffect } from "react";
-import { Check, X, Plus, Github, FolderGit2 } from "lucide-react";
+import { Check, X, Plus, Github, FolderGit2, RefreshCw } from "lucide-react";
 
 export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: any }) {
   const [tags, setTags] = useState(['React', 'TypeScript', 'Next.js', 'Testing', 'API Design']);
   const [suggestedTags, setSuggestedTags] = useState(['GraphQL', 'Docker', 'Rust', 'CI/CD']);
   const [repos, setRepos] = useState<any[]>([]);
   const [loadingRepos, setLoadingRepos] = useState(false);
+  const [errorRepos, setErrorRepos] = useState<string | null>(null);
   
+  const fetchRepos = () => {
+    if (role === 'admin' && user) {
+      setLoadingRepos(true);
+      setErrorRepos(null);
+      const token = localStorage.getItem('token');
+      if (token) {
+        fetch('/api/github/repos', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        })
+        .then(res => {
+          if (!res.ok) throw new Error(`Failed to fetch repos (${res.status})`);
+          return res.json();
+        })
+        .then(data => {
+          if (data.repos) {
+            setRepos(data.repos.filter((r: any) => !r.fork).slice(0, 5));
+          } else {
+            setRepos([]);
+          }
+        })
+        .catch(err => {
+          setErrorRepos(err.message || 'Unable to load repositories.');
+          setRepos([]);
+        })
+        .finally(() => setLoadingRepos(false));
+      } else {
+        setLoadingRepos(false);
+      }
+    }
+  };
+
   const removeTag = (t: string) => {
     setTags(tags.filter(tag => tag !== t));
     setSuggestedTags([...suggestedTags, t]);
@@ -18,26 +50,8 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
   };
 
   useEffect(() => {
-    if (role === 'admin' && user) {
-      setLoadingRepos(true);
-      const token = localStorage.getItem('token');
-      if (token) {
-        fetch('/api/github/repos', {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        })
-        .then(res => res.json())
-        .then(data => {
-          if (data.repos) {
-            setRepos(data.repos.filter((r: any) => !r.fork).slice(0, 5)); // Just show some non-fork repos for demo
-          }
-        })
-        .finally(() => setLoadingRepos(false));
-      } else {
-        setLoadingRepos(false);
-      }
-    }
+    fetchRepos();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role, user]);
 
   return (
@@ -96,6 +110,14 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
                 <div className="animate-pulse space-y-4">
                    <div className="h-16 bg-bg-elevated rounded-xl w-full"></div>
                    <div className="h-16 bg-bg-elevated rounded-xl w-full"></div>
+                </div>
+              ) : errorRepos ? (
+                <div className="p-8 text-center border border-accent-danger/30 bg-accent-danger/5 rounded-xl text-sm">
+                  <p className="text-accent-danger font-medium mb-2">Failed to load repositories</p>
+                  <p className="text-text-secondary mb-4">{errorRepos}</p>
+                  <button onClick={fetchRepos} className="inline-flex items-center gap-2 px-4 py-2 bg-bg-surface border border-border hover:border-accent-primary rounded-lg text-xs font-semibold text-text-primary transition-colors">
+                    <RefreshCw className="w-3.5 h-3.5" /> Retry
+                  </button>
                 </div>
               ) : repos.length > 0 ? (
                 repos.map((repo) => (
