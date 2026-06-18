@@ -7,6 +7,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
   const [repos, setRepos] = useState<any[]>([]);
   const [loadingRepos, setLoadingRepos] = useState(false);
   const [errorRepos, setErrorRepos] = useState<string | null>(null);
+  const [listedRepos, setListedRepos] = useState<Set<string>>(new Set());
   
   const fetchRepos = () => {
     if (role === 'admin' && user) {
@@ -47,6 +48,14 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
   const addTag = (t: string) => {
     setSuggestedTags(suggestedTags.filter(tag => tag !== t));
     setTags([...tags, t]);
+  };
+
+  const handleListProject = (repoId: string, repoName: string) => {
+    setListedRepos(prev => {
+      const next = new Set(prev);
+      next.add(repoId);
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -131,9 +140,18 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
                         <p className="text-xs text-text-secondary w-full max-w-[200px] sm:max-w-xs truncate">{repo.description || 'No description provided'}</p>
                       </div>
                     </div>
-                    <button className="flex items-center gap-2 px-4 py-2 bg-tag-bg border border-tag-border text-tag-text rounded-lg text-xs font-semibold hover:border-accent-primary transition-colors hover:text-white">
-                      <Plus className="w-3.5 h-3.5" /> List Project
-                    </button>
+                    {listedRepos.has(repo.id) ? (
+                      <span className="flex items-center gap-2 px-4 py-2 bg-accent-mint/10 border border-accent-mint/30 text-accent-mint rounded-lg text-xs font-semibold">
+                        <Check className="w-3.5 h-3.5" /> Listed
+                      </span>
+                    ) : (
+                      <button 
+                        onClick={() => handleListProject(repo.id, repo.name)}
+                        className="flex items-center gap-2 px-4 py-2 bg-tag-bg border border-tag-border text-tag-text rounded-lg text-xs font-semibold hover:border-accent-primary transition-colors hover:text-white cursor-pointer"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> List Project
+                      </button>
+                    )}
                   </div>
                 ))
               ) : (
