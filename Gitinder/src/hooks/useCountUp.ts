@@ -27,19 +27,21 @@ export function useCountUp(targetValue: number, duration = 1500) {
     const increment = targetValue / totalFrames;
     let current = 0;
     let frame = 0;
+    let frameId: number;
 
     function animate() {
       if (frame < totalFrames) {
         current += increment;
         motionValue.set(current);
         frame++;
-        requestAnimationFrame(animate);
+        frameId = requestAnimationFrame(animate);
       } else {
         motionValue.set(targetValue);
       }
     }
 
-    requestAnimationFrame(animate);
+    frameId = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frameId);
   }, [isInView, targetValue, duration, motionValue]);
 
   return { count, ref, isInView };

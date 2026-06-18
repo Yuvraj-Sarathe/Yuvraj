@@ -156,12 +156,12 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 200, damping: 15 }}
-              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${statusColors[match.status]}`}
+              className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${statusColors[match.status]}`}
             >
               {match.status}
             </motion.span>
             {match.tags.map((t: string) => (
-              <span key={t} className="text-[10px] font-mono text-tag-text bg-tag-bg px-2 py-0.5 rounded-full">
+              <span key={t} className="text-xs font-mono text-tag-text bg-tag-bg px-2 py-0.5 rounded-full">
                 {t}
               </span>
             ))}

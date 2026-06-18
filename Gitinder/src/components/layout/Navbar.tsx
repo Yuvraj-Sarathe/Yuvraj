@@ -69,7 +69,7 @@ export function Navbar({
             <circle cx="6" cy="6" r="3" stroke="currentColor" strokeWidth="2"/>
             <circle cx="18" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
             <path d="M6 9V15M6 9A6 6 0 0 0 12 15h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M14 12l4-4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ transformOrigin: 'center rotate(45deg)' }} />
+            <path d="M14 12l4-4-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-0 group-hover:opacity-100 transition-opacity" style={{ transformOrigin: 'center center' }} />
             <path d="M14 9l4 3-4 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
           <span className="font-[700] font-sans text-[18px] tracking-tight text-white">Gitinder</span>
@@ -89,13 +89,13 @@ export function Navbar({
           <div className="relative flex items-center bg-bg-surface border border-border rounded-full p-1 w-[200px] md:w-[260px]">
             <button
               onClick={() => setRole('contributor')}
-              className={cn("flex-1 flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-medium py-1.5 rounded-full z-10 transition-colors", role === 'contributor' ? 'text-white' : 'text-text-muted hover:text-text-secondary')}
+              className={cn("flex-1 flex items-center justify-center gap-1.5 text-xs font-medium py-1.5 rounded-full z-10 transition-colors", role === 'contributor' ? 'text-white' : 'text-text-muted hover:text-text-secondary')}
             >
               <Code2 className="w-3.5 h-3.5 hidden md:block" /> Contrib
             </button>
             <button
               onClick={() => setRole('admin')}
-              className={cn("flex-1 flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-medium py-1.5 rounded-full z-10 transition-colors", role === 'admin' ? 'text-white' : 'text-text-muted hover:text-text-secondary')}
+              className={cn("flex-1 flex items-center justify-center gap-1.5 text-xs font-medium py-1.5 rounded-full z-10 transition-colors", role === 'admin' ? 'text-white' : 'text-text-muted hover:text-text-secondary')}
             >
               <Settings2 className="w-3.5 h-3.5 hidden md:block" /> Admin
             </button>

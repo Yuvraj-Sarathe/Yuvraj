@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { motion, useMotionValue, useTransform, AnimatePresence } from "motion/react";
+import { motion, useMotionValue, useTransform, AnimatePresence, type PanInfo } from "motion/react";
 import { X, Star, Heart, Filter, MessageSquare, CheckCircle, Code, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMagnetic } from "../hooks/useMagnetic";
@@ -186,7 +186,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
     }, 10);
   };
 
-  const handleDragEnd = (_, info) => {
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     const threshold = 100;
     if (info.offset.x > threshold) {
       performSwipe('right');
@@ -258,7 +258,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1">
               <h2 className="text-2xl font-bold text-white truncate">{card.name}</h2>
-              {role === 'contributor' && <span className="bg-accent-warn px-2 py-0.5 rounded-full text-[10px] font-bold text-bg-base uppercase tracking-wider">Hot</span>}
+              {role === 'contributor' && <span className="bg-accent-warn px-2 py-0.5 rounded-full text-xs font-bold text-bg-base uppercase tracking-wider">Hot</span>}
             </div>
             <p className="text-sm text-text-muted mb-2">{card.handle}</p>
             

@@ -61,7 +61,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
     setTags([...tags, t]);
   };
 
-  const handleListProject = (repoId: string, repoName: string) => {
+  const handleListProject = (repoId: string) => {
     setListedRepos(prev => {
       const next = new Set(prev);
       next.add(repoId);
@@ -166,7 +166,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
                         </motion.span>
                       ) : (
                         <button 
-                          onClick={() => handleListProject(repo.id, repo.name)}
+                          onClick={() => handleListProject(repo.id)}
                           className="flex items-center gap-2 px-4 py-2 bg-tag-bg border border-tag-border text-tag-text rounded-lg text-xs font-semibold hover:border-accent-primary transition-colors hover:text-white cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" /> List Project
