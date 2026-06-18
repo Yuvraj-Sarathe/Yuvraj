@@ -1,6 +1,28 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
 import { Heart, TrendingUp, Mail, MessageSquare, BarChart3 } from "lucide-react";
+import { motion, AnimatePresence, useInView } from "motion/react";
+
+const ranges = ['7d', '30d', 'all'];
+const rangeLabels: Record<string, string> = { '7d': 'Last 7d', '30d': 'Last 30d', 'all': 'All Time' };
+
+const kpiVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.1, type: "spring" as const, stiffness: 100, damping: 20 }
+  })
+};
+
+const timelineVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { delay: i * 0.12, type: "spring" as const, stiffness: 100, damping: 20 }
+  })
+};
 
 function generateActivityData() {
   return Array.from({ length: 5 }, (_, i) => {
@@ -34,24 +56,67 @@ export function Analytics() {
   const hasActivityData = activityData.length > 0;
   const hasTagsData = tagsData.length > 0;
 
+  // Count-up animation state
+  const kpiRef = useRef<HTMLDivElement>(null);
+  const kpiInView = useInView(kpiRef, { once: true });
+  const [counts, setCounts] = useState({ matches: 0, rate: 0, email: 0, response: 0 });
+
+  useEffect(() => {
+    if (!kpiInView) return;
+    const duration = 1500;
+    const startTime = Date.now();
+    const timer = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      setCounts({
+        matches: Math.round(24 * progress),
+        rate: Math.round(18 * progress),
+        email: Math.round(74 * progress),
+        response: Math.round(41 * progress),
+      });
+      if (progress >= 1) clearInterval(timer);
+    }, 16);
+    return () => clearInterval(timer);
+  }, [kpiInView]);
+
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <h1 className="text-2xl font-bold text-white" style={{ textWrap: 'balance' }}>Your Match Analytics</h1>
         <div className="bg-bg-surface border border-border rounded-xl p-1 flex items-center w-full sm:w-auto text-sm font-medium overflow-x-auto">
-          <button onClick={() => setRange('7d')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${range === '7d' ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}>Last 7d</button>
-          <button onClick={() => setRange('30d')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${range === '30d' ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}>Last 30d</button>
-          <button onClick={() => setRange('all')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${range === 'all' ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}>All Time</button>
+          {ranges.map(s => (
+            <button
+              key={s}
+              onClick={() => setRange(s)}
+              className={`relative px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors ${range === s ? 'text-white' : 'text-text-muted hover:text-text-primary'}`}
+            >
+              {range === s && (
+                <motion.div layoutId="range-pill" className="absolute inset-0 bg-bg-elevated rounded-lg" />
+              )}
+              <span className="relative z-10">{rangeLabels[s]}</span>
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Top Row KPIs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-        <KPICard title="Total Matches" value="24" trend="↑ 6 this week" icon={<Heart className="w-5 h-5 text-accent-danger" />} trendType="up" />
-        <KPICard title="Swipe-to-Match Rate" value="18%" trend="↑ 3% vs last month" icon={<TrendingUp className="w-5 h-5 text-accent-mint" />} trendType="up" />
-        <KPICard title="Email Open Rate" value="74%" trend="— stable" icon={<Mail className="w-5 h-5 text-accent-primary" />} trendType="flat" />
-        <KPICard title="Response Rate" value="41%" trend="↑ 8%" icon={<MessageSquare className="w-5 h-5 text-accent-warn" />} trendType="up" />
-      </div>
+      <motion.div
+        ref={kpiRef}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4"
+        initial="hidden"
+        animate="visible"
+      >
+        {[
+          { title: "Total Matches", value: counts.matches, trend: "↑ 6 this week", icon: <Heart className="w-5 h-5 text-accent-danger" />, trendType: "up" as const },
+          { title: "Swipe-to-Match Rate", value: `${counts.rate}%`, trend: "↑ 3% vs last month", icon: <TrendingUp className="w-5 h-5 text-accent-mint" />, trendType: "up" as const },
+          { title: "Email Open Rate", value: `${counts.email}%`, trend: "— stable", icon: <Mail className="w-5 h-5 text-accent-primary" />, trendType: "flat" as const },
+          { title: "Response Rate", value: `${counts.response}%`, trend: "↑ 8%", icon: <MessageSquare className="w-5 h-5 text-accent-warn" />, trendType: "up" as const },
+        ].map((kpi, i) => (
+          <motion.div key={kpi.title} custom={i} variants={kpiVariants}>
+            <KPICard title={kpi.title} value={kpi.value} trend={kpi.trend} icon={kpi.icon} trendType={kpi.trendType} />
+          </motion.div>
+        ))}
+      </motion.div>
 
       {/* Second Row Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
@@ -72,7 +137,7 @@ export function Analytics() {
                   contentStyle={{ backgroundColor: '#1A1F2E', borderColor: '#2D2B5E', borderRadius: '8px', color: '#fff' }} 
                   itemStyle={{ color: '#6C63FF' }}
                 />
-                <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" />
+                <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" animationDuration={1500} />
               </AreaChart>
             </ResponsiveContainer>
             ) : (
@@ -92,7 +157,7 @@ export function Analytics() {
                 <XAxis type="number" hide />
                 <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#F0F2F8' }} dx={-10} />
                 <Tooltip cursor={{ fill: '#1A1F2E' }} contentStyle={{ backgroundColor: '#151820', borderColor: '#1E2330', borderRadius: '8px' }} />
-                <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} />
+                <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} animationDuration={1000} />
               </BarChart>
             </ResponsiveContainer>
             ) : (
@@ -124,18 +189,24 @@ export function Analytics() {
 
         <div className="bg-bg-surface border border-border rounded-[16px] p-6">
           <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Recent Match Timeline</h3>
-          <div className="space-y-4">
-            <TimelineItem name="Radiant UI" time="matched 2 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI" />
-            <TimelineItem name="rust-cli-tools" time="matched 5 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RustCLI" />
-            <TimelineItem name="OpenMemo" time="matched 1 week ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=OpenMemo" />
-          </div>
+          <motion.div className="space-y-4" initial="hidden" animate="visible">
+            <motion.div custom={0} variants={timelineVariants}>
+              <TimelineItem name="Radiant UI" time="matched 2 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI" />
+            </motion.div>
+            <motion.div custom={1} variants={timelineVariants}>
+              <TimelineItem name="rust-cli-tools" time="matched 5 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RustCLI" />
+            </motion.div>
+            <motion.div custom={2} variants={timelineVariants}>
+              <TimelineItem name="OpenMemo" time="matched 1 week ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=OpenMemo" />
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </div>
   );
 }
 
-function KPICard({ title, value, trend, icon, trendType }: { title: string, value: string, trend: string, icon: React.ReactNode, trendType: 'up' | 'down' | 'flat' }) {
+function KPICard({ title, value, trend, icon, trendType }: { title: string, value: string | number, trend: string, icon: React.ReactNode, trendType: 'up' | 'down' | 'flat' }) {
   const trendColors = {
     up: 'text-accent-mint bg-accent-mint/10',
     down: 'text-accent-danger bg-accent-danger/10',
@@ -162,7 +233,7 @@ function LegendRow({ label, percent, color }: { label: string, percent: string, 
   return (
     <div className="flex items-center justify-between text-sm">
       <div className="flex items-center gap-2">
-        <div className={`w-3 h-3 rounded-full ${color}`} />
+        <motion.div whileHover={{ scale: 1.5 }} className={`w-3 h-3 rounded-full ${color}`} />
         <span className="text-text-primary">{label}</span>
       </div>
       <span className="font-mono text-text-secondary">{percent}</span>
@@ -172,7 +243,10 @@ function LegendRow({ label, percent, color }: { label: string, percent: string, 
 
 function TimelineItem({ name, time, avatar }: { name: string, time: string, avatar: string }) {
   return (
-    <div className="flex items-center justify-between py-2 border-b border-border last:border-0 last:pb-0">
+    <motion.div
+      whileHover={{ x: 4 }}
+      className="flex items-center justify-between py-2 border-b border-border last:border-0 last:pb-0"
+    >
       <div className="flex items-center gap-3">
         <img src={avatar} alt={name} width={32} height={32} loading="lazy" className="w-8 h-8 rounded-full bg-bg-elevated" />
         <div>
@@ -183,6 +257,6 @@ function TimelineItem({ name, time, avatar }: { name: string, time: string, avat
       <button className="text-xs font-semibold bg-bg-elevated hover:bg-border text-text-primary px-3 py-1.5 rounded-xl transition-colors">
         View
       </button>
-    </div>
+    </motion.div>
   );
 }
