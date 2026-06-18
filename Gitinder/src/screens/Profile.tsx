@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from "react";
-import { Check, X, Plus, Github, FolderGit2, RefreshCw } from "lucide-react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Check, X, Plus, Github, FolderGit2, RefreshCw, Loader2, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { useMagnetic } from "../hooks/useMagnetic";
 
@@ -19,6 +19,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
   const [loadingRepos, setLoadingRepos] = useState(false);
   const [errorRepos, setErrorRepos] = useState<string | null>(null);
   const [listedRepos, setListedRepos] = useState<Set<string>>(new Set());
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'success' | 'error'>('idle');
   
   const fetchRepos = () => {
     if (role === 'admin' && user) {
@@ -267,14 +268,42 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
           ref={saveBtnRef}
           style={{ x, y }}
           {...handlers}
+          disabled={saveState === 'saving'}
           onClick={() => {
+            if (saveState === 'saving') return;
+            setSaveState('saving');
             const prefs = { tags, listedRepos: Array.from(listedRepos) };
-            localStorage.setItem('preferences', JSON.stringify(prefs));
-            alert('Preferences saved!');
+            setTimeout(() => {
+              try {
+                localStorage.setItem('preferences', JSON.stringify(prefs));
+                setSaveState('success');
+                setTimeout(() => setSaveState('idle'), 2000);
+              } catch {
+                setSaveState('error');
+                setTimeout(() => setSaveState('idle'), 3000);
+              }
+            }, 1000);
           }}
-          className="w-full py-4 rounded-xl bg-accent-primary hover:bg-accent-hover text-white font-bold text-lg transition-colors mt-4 cursor-pointer"
+          className="w-full py-4 rounded-xl bg-accent-primary hover:bg-accent-hover text-white font-bold text-lg transition-colors mt-4 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          Save Preferences
+          {saveState === 'saving' ? (
+            <span className="flex items-center justify-center gap-2">
+              <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+              Saving...
+            </span>
+          ) : saveState === 'success' ? (
+            <span className="flex items-center justify-center gap-2">
+              <Check className="w-5 h-5" aria-hidden="true" />
+              Saved!
+            </span>
+          ) : saveState === 'error' ? (
+            <span className="flex items-center justify-center gap-2">
+              <AlertCircle className="w-5 h-5" aria-hidden="true" />
+              Failed. Try again.
+            </span>
+          ) : (
+            'Save Preferences'
+          )}
         </motion.button>
 
       </div>
