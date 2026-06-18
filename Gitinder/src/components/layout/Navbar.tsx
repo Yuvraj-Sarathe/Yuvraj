@@ -52,10 +52,10 @@ export function Navbar({
       <div className="flex-1 flex justify-center items-center">
         {!isLoggedIn ? (
           <div className="hidden lg:flex items-center gap-8 text-sm font-medium">
-            <button className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer">How it Works</button>
-            <button className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer">Explore</button>
-            <button className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer">Pricing</button>
-            <button className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer">Changelog</button>
+            <button disabled title="Coming soon" className="text-text-secondary opacity-50 cursor-default transition-colors">How it Works</button>
+            <button disabled title="Coming soon" className="text-text-secondary opacity-50 cursor-default transition-colors">Explore</button>
+            <button disabled title="Coming soon" className="text-text-secondary opacity-50 cursor-default transition-colors">Pricing</button>
+            <button disabled title="Coming soon" className="text-text-secondary opacity-50 cursor-default transition-colors">Changelog</button>
           </div>
         ) : (
           <div className="relative flex items-center bg-bg-surface border border-border rounded-full p-1 w-[200px] md:w-[260px]">
@@ -94,9 +94,8 @@ export function Navbar({
            </>
         ) : (
           <>
-            <button aria-label="Notifications" className="relative text-text-secondary hover:text-text-primary transition-colors">
+            <button aria-label="Notifications" className="text-text-secondary hover:text-text-primary transition-colors">
               <Bell className="w-5 h-5" aria-hidden="true" />
-              <span className="absolute top-0 right-0 w-2 h-2 bg-accent-primary rounded-full ring-2 ring-bg-base" />
             </button>
             
             <div className="flex items-center gap-2 group">
