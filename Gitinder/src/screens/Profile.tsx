@@ -1,5 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Check, X, Plus, Github, FolderGit2, RefreshCw } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { useMagnetic } from "../hooks/useMagnetic";
+
+const repoVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.08, type: "spring" as const, stiffness: 100, damping: 20 }
+  })
+};
 
 export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: any }) {
   const [tags, setTags] = useState(['React', 'TypeScript', 'Next.js', 'Testing', 'API Design']);
@@ -62,6 +73,9 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
     fetchRepos();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role, user]);
+
+  const saveBtnRef = useRef<HTMLButtonElement>(null);
+  const { x, y, handlers } = useMagnetic(saveBtnRef);
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-12 text-text-primary">
@@ -129,30 +143,37 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
                   </button>
                 </div>
               ) : repos.length > 0 ? (
-                repos.map((repo) => (
-                  <div key={repo.id} className="flex items-center justify-between p-4 bg-bg-base border border-border rounded-xl hover:border-border-subtle transition-colors">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-bg-elevated rounded-lg flex items-center justify-center">
-                        <FolderGit2 className="w-5 h-5 text-text-muted" />
+                repos.map((repo, i) => (
+                  <motion.div key={repo.id} custom={i} variants={repoVariants} initial="hidden" animate="visible">
+                    <div className="flex items-center justify-between p-4 bg-bg-base border border-border rounded-xl hover:border-border-subtle transition-colors">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-bg-elevated rounded-lg flex items-center justify-center">
+                          <FolderGit2 className="w-5 h-5 text-text-muted" />
+                        </div>
+                        <div>
+                          <h4 className="text-sm font-bold text-white">{repo.name}</h4>
+                          <p className="text-xs text-text-secondary w-full max-w-[200px] sm:max-w-xs truncate">{repo.description || 'No description provided'}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-white">{repo.name}</h4>
-                        <p className="text-xs text-text-secondary w-full max-w-[200px] sm:max-w-xs truncate">{repo.description || 'No description provided'}</p>
-                      </div>
+                      {listedRepos.has(repo.id) ? (
+                        <motion.span
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                          className="flex items-center gap-2 px-4 py-2 bg-accent-mint/10 border border-accent-mint/30 text-accent-mint rounded-lg text-xs font-semibold"
+                        >
+                          <Check className="w-3.5 h-3.5" /> Listed
+                        </motion.span>
+                      ) : (
+                        <button 
+                          onClick={() => handleListProject(repo.id, repo.name)}
+                          className="flex items-center gap-2 px-4 py-2 bg-tag-bg border border-tag-border text-tag-text rounded-lg text-xs font-semibold hover:border-accent-primary transition-colors hover:text-white cursor-pointer"
+                        >
+                          <Plus className="w-3.5 h-3.5" /> List Project
+                        </button>
+                      )}
                     </div>
-                    {listedRepos.has(repo.id) ? (
-                      <span className="flex items-center gap-2 px-4 py-2 bg-accent-mint/10 border border-accent-mint/30 text-accent-mint rounded-lg text-xs font-semibold">
-                        <Check className="w-3.5 h-3.5" /> Listed
-                      </span>
-                    ) : (
-                      <button 
-                        onClick={() => handleListProject(repo.id, repo.name)}
-                        className="flex items-center gap-2 px-4 py-2 bg-tag-bg border border-tag-border text-tag-text rounded-lg text-xs font-semibold hover:border-accent-primary transition-colors hover:text-white cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" /> List Project
-                      </button>
-                    )}
-                  </div>
+                  </motion.div>
                 ))
               ) : (
                 <div className="p-8 text-center border border-dashed border-border rounded-xl bg-bg-base text-text-muted text-sm">
@@ -168,31 +189,51 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
               <div className="mb-6">
                 <p className="text-sm font-medium text-text-muted mb-3">Current Tags</p>
                 <div className="flex flex-wrap gap-2">
-                  {tags.map(t => (
-                    <button 
-                      key={t}
-                      onClick={() => removeTag(t)}
-                      className="group flex items-center gap-1.5 bg-tag-bg border border-tag-border text-tag-text font-mono text-xs px-3 py-1.5 rounded-full hover:border-accent-primary hover:text-accent-hover transition-colors"
-                    >
-                      <X className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity -ml-1" />
-                      {t}
-                    </button>
-                  ))}
+                  <AnimatePresence mode="popLayout">
+                    {tags.map(t => (
+                      <motion.div
+                        layout
+                        key={t}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                      >
+                        <button
+                          onClick={() => removeTag(t)}
+                          className="group flex items-center gap-1.5 bg-tag-bg border border-tag-border text-tag-text font-mono text-xs px-3 py-1.5 rounded-full hover:border-accent-primary hover:text-accent-hover transition-colors"
+                        >
+                          <X className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity -ml-1" />
+                          {t}
+                        </button>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </div>
               </div>
               <div>
                 <p className="text-sm font-medium text-text-muted mb-3">Suggested Tags</p>
                 <div className="flex flex-wrap gap-2">
-                  {suggestedTags.map(t => (
-                    <button 
-                      key={t}
-                      onClick={() => addTag(t)}
-                      className="flex items-center gap-1.5 bg-bg-base border border-border text-text-secondary font-mono text-xs px-3 py-1.5 rounded-full hover:border-accent-primary hover:text-text-primary transition-colors"
-                    >
-                      <Plus className="w-3 h-3" />
-                      {t}
-                    </button>
-                  ))}
+                  <AnimatePresence mode="popLayout">
+                    {suggestedTags.map(t => (
+                      <motion.div
+                        layout
+                        key={t}
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                      >
+                        <button
+                          onClick={() => addTag(t)}
+                          className="flex items-center gap-1.5 bg-bg-base border border-border text-text-secondary font-mono text-xs px-3 py-1.5 rounded-full hover:border-accent-primary hover:text-text-primary transition-colors"
+                        >
+                          <Plus className="w-3 h-3" />
+                          {t}
+                        </button>
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </div>
               </div>
             </section>
@@ -205,11 +246,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
                 <ToggleRow label="Full-time open source" defaultChecked={false} />
               </div>
               <div>
-                <div className="flex justify-between text-sm font-medium mb-3">
-                  <span>Hours per week</span>
-                  <span className="text-accent-primary">12 hrs</span>
-                </div>
-                <input type="range" name="hours" aria-label="Hours per week" min="2" max="40" defaultValue="12" className="w-full accent-accent-primary" />
+                <HoursSlider />
               </div>
             </section>
 
@@ -226,9 +263,14 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
           </>
         )}
 
-        <button className="w-full py-4 rounded-xl bg-accent-primary hover:bg-accent-hover text-white font-bold text-lg transition-colors mt-4">
+        <motion.button
+          ref={saveBtnRef}
+          style={{ x, y }}
+          {...handlers}
+          className="w-full py-4 rounded-xl bg-accent-primary hover:bg-accent-hover text-white font-bold text-lg transition-colors mt-4 cursor-pointer"
+        >
           Save Preferences
-        </button>
+        </motion.button>
 
       </div>
     </div>
@@ -247,7 +289,11 @@ function ToggleRow({ label, defaultChecked }: { label: string, defaultChecked: b
         onClick={() => setChecked(!checked)}
         className={`w-11 h-6 rounded-full relative transition-colors ${checked ? 'bg-accent-primary' : 'bg-bg-elevated border border-border'}`}
       >
-        <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-transform ${checked ? 'left-6' : 'left-1'}`} />
+        <motion.div
+          layout
+          className={`absolute top-1 w-4 h-4 rounded-full bg-white ${checked ? 'left-6' : 'left-1'}`}
+          transition={{ type: "spring", stiffness: 300, damping: 25 }}
+        />
       </button>
     </div>
   );
@@ -256,14 +302,37 @@ function ToggleRow({ label, defaultChecked }: { label: string, defaultChecked: b
 function PrefsChip({ label, checked: defaultChecked }: { label: string, checked: boolean }) {
   const [checked, setChecked] = useState(defaultChecked);
   return (
-    <button 
+    <motion.button
+      whileTap={{ scale: 0.95 }}
       onClick={() => setChecked(!checked)}
-      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors ${
+      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
         checked ? 'bg-accent-primary/10 border-accent-primary text-accent-primary' : 'bg-bg-base border-border text-text-secondary hover:border-border-subtle'
       }`}
     >
       {checked && <Check className="w-4 h-4" />}
       {label}
-    </button>
+    </motion.button>
+  );
+}
+
+function HoursSlider() {
+  const [hours, setHours] = useState(12);
+  return (
+    <div>
+      <div className="flex justify-between text-sm font-medium mb-3">
+        <span>Hours per week</span>
+        <span className="text-accent-primary">{hours} hrs</span>
+      </div>
+      <input
+        type="range"
+        name="hours"
+        aria-label="Hours per week"
+        min="2"
+        max="40"
+        value={hours}
+        onChange={(e) => setHours(Number(e.target.value))}
+        className="w-full accent-accent-primary"
+      />
+    </div>
   );
 }
