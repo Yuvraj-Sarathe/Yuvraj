@@ -50,6 +50,17 @@ const MOCK_CONTRIBUTORS = [
 
 export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', onMatch: (card: any) => void }) {
   const [cards, setCards] = useState(role === 'contributor' ? MOCK_PROJECTS : MOCK_CONTRIBUTORS);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredCards = cards.filter(card => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      card.name.toLowerCase().includes(q) ||
+      (card.desc || card.bio || '').toLowerCase().includes(q) ||
+      card.tags.some((t: string) => t.toLowerCase().includes(q))
+    );
+  });
 
   const handleSwipe = (id: string, direction: 'left' | 'right' | 'up') => {
     const swipedCard = cards.find(c => c.id === id);
@@ -84,6 +95,8 @@ export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', on
           <Filter className="w-4 h-4 text-text-muted" />
           <input 
             type="text" 
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="Search projects"
             name="search"
             autoComplete="off"
@@ -93,24 +106,40 @@ export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', on
         </div>
       </div>
       
+      {/* No search results */}
+      {searchQuery && filteredCards.length === 0 && (
+        <div className="flex-1 flex flex-col items-center justify-center h-full max-w-sm mx-auto text-center px-4">
+          <div className="w-24 h-24 bg-bg-surface border border-border rounded-full flex items-center justify-center mb-6">
+            <Filter className="w-10 h-10 text-text-muted" />
+          </div>
+          <h3 className="text-xl font-bold text-white mb-2">No results found.</h3>
+          <p className="text-text-secondary mb-6 text-sm">Try a different search term or clear the filter.</p>
+          <button onClick={() => setSearchQuery('')} className="bg-bg-surface border border-border hover:border-accent-primary px-6 py-2 rounded-xl text-sm font-medium transition-colors">
+            Clear Search
+          </button>
+        </div>
+      )}
+
       {/* Cards Stack */}
-      <div className="relative w-full max-w-[420px] aspect-[4/5] sm:aspect-[3/4] max-h-[70vh] sm:h-[600px] sm:max-h-none flex justify-center items-center perspective-1000" style={{ touchAction: 'manipulation' }}>
-        <AnimatePresence>
-          {cards.map((card, index) => {
-            const isFront = index === 0;
-            return (
-              <SwipeCard 
-                key={card.id}
-                card={card}
-                role={role}
-                isFront={isFront}
-                index={index}
-                onSwipe={(dir) => handleSwipe(card.id, dir)}
-              />
-            );
-          }).reverse()}
-        </AnimatePresence>
-      </div>
+      {filteredCards.length > 0 && (
+        <div className="relative w-full max-w-[420px] aspect-[4/5] sm:aspect-[3/4] max-h-[70vh] sm:h-[600px] sm:max-h-none flex justify-center items-center perspective-1000" style={{ touchAction: 'manipulation' }}>
+          <AnimatePresence>
+            {filteredCards.map((card, index) => {
+              const isFront = index === 0;
+              return (
+                <SwipeCard 
+                  key={card.id}
+                  card={card}
+                  role={role}
+                  isFront={isFront}
+                  index={index}
+                  onSwipe={(dir) => handleSwipe(card.id, dir)}
+                />
+              );
+            }).reverse()}
+          </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }
