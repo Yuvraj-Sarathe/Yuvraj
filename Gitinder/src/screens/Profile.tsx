@@ -35,7 +35,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
         })
         .then(data => {
           if (data.repos) {
-            setRepos(data.repos.filter((r: any) => !r.fork).slice(0, 5));
+            setRepos(data.repos.filter((r: any) => !r.fork));
           } else {
             setRepos([]);
           }
