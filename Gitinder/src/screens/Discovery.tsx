@@ -1,0 +1,278 @@
+import { useState } from "react";
+import { motion, useMotionValue, useTransform, AnimatePresence } from "motion/react";
+import { X, Star, Heart, Filter, MessageSquare, CheckCircle, Code, Compass } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+// Mock Data
+const MOCK_PROJECTS = [
+  {
+    id: 'p1',
+    name: 'Radiant UI',
+    handle: '@radiant-labs',
+    desc: "An accessible, composable React component library built for design systems. We're looking for contributors passionate about a11y, theming, and documentation.",
+    stars: 4200,
+    forks: 312,
+    lastCommit: '3 days ago',
+    tags: ['React', 'TypeScript', 'Storybook', 'CSS Modules', 'Accessibility'],
+    lookingFor: ['Bug Fixers', 'Docs Writers', 'UI Contributors'],
+    matchPercent: 87,
+    avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI'
+  },
+  {
+    id: 'p2',
+    name: 'rust-cli-tools',
+    handle: '@rust-builders',
+    desc: "High-performance CLI utilities written in Rust. We need help expanding our test suite and adding cross-platform build support.",
+    stars: 840,
+    forks: 56,
+    lastCommit: '1 week ago',
+    tags: ['Rust', 'CLI', 'Systems', 'Testing'],
+    lookingFor: ['Core Devs', 'Testers'],
+    matchPercent: 62,
+    avatar: 'https://api.dicebear.com/7.x/identicon/svg?seed=RustCLI'
+  }
+];
+
+const MOCK_CONTRIBUTORS = [
+  {
+    id: 'u1',
+    name: 'Priya Nair',
+    handle: '@priya-codes',
+    location: 'Bangalore · UTC+5:30',
+    bio: "Frontend engineer by day, open source contributor by night. Obsessed with accessibility, component APIs, and clean diffs.",
+    tags: ['React', 'TypeScript', 'Jest', 'Figma', 'a11y'],
+    availability: ['Part-time', 'Remote', 'Mentorship OK'],
+    similarActivity: 3,
+    matchPercent: 91,
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Priya'
+  }
+];
+
+export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', onMatch: (card: any) => void }) {
+  const [cards, setCards] = useState(role === 'contributor' ? MOCK_PROJECTS : MOCK_CONTRIBUTORS);
+
+  const handleSwipe = (id: string, direction: 'left' | 'right' | 'up') => {
+    const swipedCard = cards.find(c => c.id === id);
+    setCards(prev => prev.filter(c => c.id !== id));
+    
+    // Simulate a mutual match if swiped right/up (for demo purposes)
+    if ((direction === 'right' || direction === 'up') && swipedCard) {
+      setTimeout(() => onMatch(swipedCard), 400); 
+    }
+  };
+
+  if (cards.length === 0) {
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center h-full max-w-sm mx-auto text-center px-4">
+        <div className="w-24 h-24 bg-bg-surface border border-border rounded-full flex items-center justify-center mb-6">
+          <Compass className="w-10 h-10 text-text-muted" />
+        </div>
+        <h3 className="text-xl font-bold text-white mb-2">You've seen everything in your area.</h3>
+        <p className="text-text-secondary mb-6 text-sm">Adjust your filters or check back tomorrow.</p>
+        <button className="bg-bg-surface border border-border hover:border-accent-primary px-6 py-2 rounded-xl text-sm font-medium transition-colors">
+          Adjust Filters
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 flex flex-col items-center py-8 px-4 relative h-full">
+      {/* Top Filter Bar */}
+      <div className="w-full max-w-[480px] flex items-center justify-between mb-8 z-10 gap-2">
+        <div className="flex-1 bg-bg-surface border border-border rounded-xl px-4 py-2.5 flex items-center gap-2">
+          <Filter className="w-4 h-4 text-text-muted" />
+          <input 
+            type="text" 
+            aria-label="Search projects"
+            name="search"
+            autoComplete="off"
+            placeholder="Search by stack or keyword\u2026" 
+            className="bg-transparent border-none outline-none focus-visible:ring-1 focus-visible:ring-accent-primary text-sm w-full text-text-primary placeholder:text-text-muted"
+          />
+        </div>
+      </div>
+      
+      {/* Cards Stack */}
+      <div className="relative w-full max-w-[420px] aspect-[4/5] sm:aspect-[3/4] max-h-[70vh] sm:h-[600px] sm:max-h-none flex justify-center items-center perspective-1000" style={{ touchAction: 'manipulation' }}>
+        <AnimatePresence>
+          {cards.map((card, index) => {
+            const isFront = index === 0;
+            return (
+              <SwipeCard 
+                key={card.id}
+                card={card}
+                role={role}
+                isFront={isFront}
+                index={index}
+                onSwipe={(dir) => handleSwipe(card.id, dir)}
+              />
+            );
+          }).reverse()}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: string, isFront: boolean, index: number, onSwipe: (dir: 'left'|'right'|'up') => void }) {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-200, 200], [-15, 15]);
+  const opacity = useTransform(x, [-200, -100, 0, 100, 200], [0, 1, 1, 1, 0]);
+  
+  // Visual feedback overlays
+  const likeOpacity = useTransform(x, [50, 150], [0, 1]);
+  const skipOpacity = useTransform(x, [-50, -150], [0, 1]);
+
+  const [exitDir, setExitDir] = useState<'left'|'right'|'up'|null>(null);
+
+  const performSwipe = (dir: 'left'|'right'|'up') => {
+    setExitDir(dir);
+    setTimeout(() => {
+      onSwipe(dir);
+    }, 10);
+  };
+
+  const handleDragEnd = (_, info) => {
+    const threshold = 100;
+    if (info.offset.x > threshold) {
+      performSwipe('right');
+    } else if (info.offset.x < -threshold) {
+      performSwipe('left');
+    } else if (info.offset.y < -threshold) {
+      performSwipe('up');
+    }
+  };
+
+  return (
+    <motion.div
+      className={cn(
+        "absolute top-0 w-full h-full bg-bg-surface border border-border rounded-[24px] overflow-hidden flex flex-col origin-bottom shadow-[0_0_0_1px_#1E2330,0_4px_24px_rgba(0,0,0,0.4)]",
+        !isFront && "pointer-events-none"
+      )}
+      style={{
+        x: isFront ? x : 0,
+        rotate: isFront ? rotate : 0,
+        zIndex: 10 - index,
+        scale: 1 - index * 0.05,
+        y: index * 12,
+      }}
+      drag={isFront ? "x" : false}
+      dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+      onDragEnd={handleDragEnd}
+      animate={{ scale: 1 - index * 0.05, y: index * 12 }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      exit={{ 
+        x: exitDir === 'right' ? 400 : exitDir === 'left' ? -400 : 0, 
+        y: exitDir === 'up' ? -400 : 0, 
+        opacity: 0, 
+        transition: { duration: 0.2 } 
+      }}
+    >
+      {/* Like Overlay */}
+      <motion.div style={{ opacity: likeOpacity }} className="absolute z-50 top-12 right-8 border-4 border-accent-primary text-accent-primary font-black uppercase tracking-widest text-3xl px-4 py-2 rounded-xl rotate-12 pointer-events-none">
+        LIKE
+      </motion.div>
+      {/* Skip Overlay */}
+      <motion.div style={{ opacity: skipOpacity }} className="absolute z-50 top-12 left-8 border-4 border-accent-danger text-accent-danger font-black uppercase tracking-widest text-3xl px-4 py-2 rounded-xl -rotate-12 pointer-events-none">
+        NOPE
+      </motion.div>
+
+      {/* Header */}
+      <div className="p-6 pb-4 border-b border-border/50 bg-bg-elevated/30">
+        <div className="flex gap-4 items-start">
+          <div className="w-16 h-16 rounded-full bg-bg-elevated border-2 border-border overflow-hidden shrink-0">
+            <img src={card.avatar} alt={card.name} width={64} height={64} loading="lazy" className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <h2 className="text-2xl font-bold text-white truncate">{card.name}</h2>
+              {role === 'contributor' && <span className="bg-accent-warn px-2 py-0.5 rounded-full text-[10px] font-bold text-bg-base uppercase tracking-wider">Hot</span>}
+            </div>
+            <p className="text-sm text-text-muted mb-2">{card.handle}</p>
+            
+            {role === 'contributor' ? (
+              <div className="flex items-center gap-4 text-xs font-medium text-text-secondary">
+                <span className="flex items-center gap-1"><Star className="w-3.5 h-3.5" /> {(card.stars/1000).toFixed(1)}k</span>
+                <span className="flex items-center gap-1"><Code className="w-3.5 h-3.5" /> {card.forks}</span>
+                <span className="flex items-center gap-1 ml-auto text-accent-mint/80"><CheckCircle className="w-3 h-3" /> active</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 text-xs font-medium text-text-secondary">
+                <span className="truncate">{card.location}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="p-6 flex-1 overflow-y-auto flex flex-col gap-6">
+        <p className="text-text-primary text-sm leading-relaxed">{role === 'contributor' ? card.desc : card.bio}</p>
+        
+        <div>
+          <h4 className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3">Stack</h4>
+          <div className="flex flex-wrap gap-2">
+            {card.tags.map(tag => (
+              <span key={tag} className="bg-tag-bg border border-tag-border text-tag-text font-mono text-xs px-2.5 py-1 rounded-full">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-xs font-semibold text-text-muted uppercase tracking-wider mb-3">
+            {role === 'contributor' ? 'Looking For' : 'Available For'}
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {(role === 'contributor' ? card.lookingFor : card.availability).map(req => (
+              <span key={req} className="bg-bg-elevated border border-border text-text-secondary text-xs px-3 py-1 rounded-full">
+                {req}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-auto pt-4 flex flex-col gap-2">
+          <div className="flex justify-between text-xs font-medium">
+            <span className="text-text-muted">Compatibility</span>
+            <span className="text-accent-primary">{card.matchPercent}%</span>
+          </div>
+          <div className="w-full h-1.5 bg-bg-elevated rounded-full overflow-hidden">
+            <div className="h-full bg-accent-primary rounded-full" style={{ width: `${card.matchPercent}%` }} />
+          </div>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="p-4 sm:p-6 border-t border-border flex justify-center gap-4 bg-bg-elevated/20 z-10 shrink-0">
+        <button 
+          aria-label="Skip"
+          onPointerDownCapture={(e) => e.stopPropagation()}
+          onClick={() => performSwipe('left')}
+          className="w-14 h-14 rounded-full border border-accent-danger/30 text-accent-danger hover:bg-accent-danger/10 flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+        >
+          <X className="w-6 h-6" aria-hidden="true" />
+        </button>
+        <button 
+          aria-label="Super Like"
+          onPointerDownCapture={(e) => e.stopPropagation()}
+          onClick={() => performSwipe('up')}
+          className="w-12 h-12 rounded-full border border-accent-warn/30 text-accent-warn hover:bg-accent-warn/10 flex items-center justify-center mt-2 transition-transform hover:scale-105 active:scale-95"
+        >
+          <Star className="w-5 h-5 fill-current" aria-hidden="true" />
+        </button>
+        <button 
+          aria-label="Like"
+          onPointerDownCapture={(e) => e.stopPropagation()}
+          onClick={() => performSwipe('right')}
+          className="w-14 h-14 rounded-full bg-accent-primary text-white hover:bg-accent-hover flex items-center justify-center transition-transform hover:scale-105 active:scale-95 shadow-[0_4px_24px_rgba(108,99,255,0.25)]"
+        >
+          <Heart className="w-6 h-6 fill-current" aria-hidden="true" />
+        </button>
+      </div>
+
+    </motion.div>
+  );
+}
