@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Search, Mail, Eye, Archive } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
 
 const MATCHES = [
   {
@@ -37,6 +38,15 @@ const MATCHES = [
   }
 ];
 
+const rowVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.06, type: "spring" as const, stiffness: 100, damping: 20 }
+  })
+};
+
 export function Matches() {
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -67,9 +77,12 @@ export function Matches() {
             <button 
               key={s} 
               onClick={() => setFilter(s)}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${filter === s ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}
+              className={`relative px-4 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${filter === s ? 'text-white' : 'text-text-muted hover:text-text-primary'}`}
             >
-              {s}
+              {filter === s && (
+                <motion.div layoutId="filter-pill" className="absolute inset-0 bg-bg-elevated rounded-lg" />
+              )}
+              <span className="relative z-10">{s}</span>
             </button>
           ))}
         </div>
@@ -89,21 +102,27 @@ export function Matches() {
         />
       </div>
 
-      <div className="flex flex-col gap-4">
-        {filteredMatches.map(match => (
-          <MatchRow 
-            key={match.id} 
-            match={match} 
-            isExpanded={expandedMatchId === match.id}
-            onToggle={() => setExpandedMatchId(expandedMatchId === match.id ? null : match.id)}
-          />
+      <motion.div className="flex flex-col gap-4" initial="hidden" animate="visible">
+        {filteredMatches.map((match, i) => (
+          <motion.div key={match.id} custom={i} variants={rowVariants}>
+            <MatchRow 
+              match={match} 
+              isExpanded={expandedMatchId === match.id}
+              onToggle={() => setExpandedMatchId(expandedMatchId === match.id ? null : match.id)}
+            />
+          </motion.div>
         ))}
         {filteredMatches.length === 0 && (
-          <p className="text-text-muted text-center py-12">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+            className="text-text-muted text-center py-12"
+          >
             {searchQuery ? 'No matches match your search.' : 'No matches found.'}
-          </p>
+          </motion.p>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -133,9 +152,14 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
           <p className="text-xs text-text-secondary mb-2">{match.matchedAt}</p>
           
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${statusColors[match.status]}`}>
+            <motion.span
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 200, damping: 15 }}
+              className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${statusColors[match.status]}`}
+            >
               {match.status}
-            </span>
+            </motion.span>
             {match.tags.map((t: string) => (
               <span key={t} className="text-[10px] font-mono text-tag-text bg-tag-bg px-2 py-0.5 rounded-full">
                 {t}
@@ -150,30 +174,48 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
             <button className="flex-1 sm:flex-none border border-border hover:border-accent-primary hover:text-accent-primary text-text-primary px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
               <Mail className="w-3.5 h-3.5" /> Message
             </button>
-            <button aria-label="View profile" className="p-1.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors" title="Revisit Profile">
+            <motion.button
+              whileHover={{ scale: 1.15 }}
+              aria-label="View profile"
+              className="p-1.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors"
+              title="Revisit Profile"
+            >
               <Eye className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <button aria-label="Archive" className="p-1.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors" title="Archive">
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.15 }}
+              aria-label="Archive"
+              className="p-1.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors"
+              title="Archive"
+            >
               <Archive className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </button>
 
-      {isExpanded && (
-        <div className="border-t border-border bg-bg-elevated/30 p-4 sm:p-6 flex flex-col gap-4">
-          <div className="w-full">
-            <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Private Notes</label>
-            <textarea 
-              className="w-full bg-bg-base border border-border rounded-xl p-3 text-sm text-text-primary focus-visible:ring-1 focus-visible:ring-accent-primary outline-none resize-none"
-              rows={3}
-              name="notes"
-              placeholder="Add a note\u2026"
-              defaultValue={match.notes}
-            />
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {isExpanded && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 200, damping: 25 }}
+            className="border-t border-border bg-bg-elevated/30 p-4 sm:p-6 flex flex-col gap-4 overflow-hidden"
+          >
+            <div className="w-full">
+              <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Private Notes</label>
+              <textarea 
+                className="w-full bg-bg-base border border-border rounded-xl p-3 text-sm text-text-primary focus-visible:ring-1 focus-visible:ring-accent-primary outline-none resize-none"
+                rows={3}
+                name="notes"
+                placeholder="Add a note\u2026"
+                defaultValue={match.notes}
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
