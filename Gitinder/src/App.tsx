@@ -17,9 +17,15 @@ function AppContent() {
   const [role, setRole] = useState<'contributor' | 'admin'>('contributor');
   const [activeMatch, setActiveMatch] = useState<any>(null);
   const [showPreloader, setShowPreloader] = useState(true);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      // Validate origin to prevent cross-origin message injection (CR-02/WR-06)
+      const allowedOrigins = ['http://localhost:3000', 'http://localhost:5173', 'https://gitinder.dev'];
+      if (!allowedOrigins.includes(event.origin)) return;
+
       if (event.data?.type === 'OAUTH_AUTH_SUCCESS') {
         localStorage.setItem('token', event.data.token);
         setUser(event.data.user);
@@ -60,6 +66,9 @@ function AppContent() {
   );
 
   async function handleConnect() {
+    if (authLoading) return;
+    setAuthLoading(true);
+    setAuthError(null);
     try {
       const redirectUri = `${window.location.origin}/api/auth/github/callback`;
       const response = await fetch(`/api/auth/github/url?redirectUri=${encodeURIComponent(redirectUri)}`);
@@ -72,7 +81,10 @@ function AppContent() {
         alert('Please allow popups for this site to connect your account.');
       }
     } catch (error) {
+      setAuthError('Failed to connect to GitHub. Please try again.');
       console.error('OAuth error:', error);
+    } finally {
+      setAuthLoading(false);
     }
   }
 }
