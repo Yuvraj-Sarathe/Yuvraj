@@ -1,25 +1,38 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
-import { Heart, TrendingUp, Mail, MessageSquare } from "lucide-react";
+import { Heart, TrendingUp, Mail, MessageSquare, BarChart3 } from "lucide-react";
 
-const ACTIVITY_DATA = [
-  { date: 'Jan 1', count: 2 },
-  { date: 'Jan 8', count: 4 },
-  { date: 'Jan 15', count: 3 },
-  { date: 'Jan 22', count: 8 },
-  { date: 'Jan 29', count: 7 },
-];
+function generateActivityData() {
+  return Array.from({ length: 5 }, (_, i) => {
+    const date = new Date(2025, 0, 1 + i * 7);
+    return {
+      date: date.toLocaleDateString('en', { month: 'short', day: 'numeric' }),
+      count: Math.floor(Math.random() * 8) + 2,
+    };
+  });
+}
 
-const TAGS_DATA = [
-  { name: 'React', count: 34 },
-  { name: 'TypeScript', count: 28 },
-  { name: 'Next.js', count: 19 },
-  { name: 'Python', count: 14 },
-  { name: 'Docs', count: 11 },
-];
+function generateTagsData() {
+  const bases = [
+    { name: 'React', base: 34 },
+    { name: 'TypeScript', base: 28 },
+    { name: 'Next.js', base: 19 },
+    { name: 'Python', base: 14 },
+    { name: 'Docs', base: 11 },
+  ];
+  return bases.map(b => ({
+    ...b,
+    count: Math.max(1, b.base + Math.floor(Math.random() * 10) - 4),
+  }));
+}
 
 export function Analytics() {
   const [range, setRange] = useState('30d');
+
+  const activityData = useMemo(() => generateActivityData(), []);
+  const tagsData = useMemo(() => generateTagsData(), []);
+  const hasActivityData = activityData.length > 0;
+  const hasTagsData = tagsData.length > 0;
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
@@ -45,8 +58,9 @@ export function Analytics() {
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
           <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Match Activity Over Time</h3>
           <div className="flex-1 w-full relative">
+            {hasActivityData ? (
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={ACTIVITY_DATA}>
+              <AreaChart data={activityData}>
                 <defs>
                   <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.3}/>
@@ -61,20 +75,31 @@ export function Analytics() {
                 <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" />
               </AreaChart>
             </ResponsiveContainer>
+            ) : (
+              <div className="flex items-center justify-center h-full text-text-muted text-sm gap-2">
+                <BarChart3 className="w-5 h-5 shrink-0" /> No activity data yet.
+              </div>
+            )}
           </div>
         </div>
 
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
           <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Top Matching Tags</h3>
           <div className="flex-1 w-full">
+            {hasTagsData ? (
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={TAGS_DATA} layout="vertical" margin={{ top: 0, right: 0, left: 30, bottom: 0 }}>
+              <BarChart data={tagsData} layout="vertical" margin={{ top: 0, right: 0, left: 30, bottom: 0 }}>
                 <XAxis type="number" hide />
                 <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#F0F2F8' }} dx={-10} />
                 <Tooltip cursor={{ fill: '#1A1F2E' }} contentStyle={{ backgroundColor: '#151820', borderColor: '#1E2330', borderRadius: '8px' }} />
                 <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} />
               </BarChart>
             </ResponsiveContainer>
+            ) : (
+              <div className="flex items-center justify-center h-full text-text-muted text-sm gap-2">
+                <BarChart3 className="w-5 h-5 shrink-0" /> No tags data yet.
+              </div>
+            )}
           </div>
         </div>
       </div>
