@@ -45,7 +45,7 @@ function AppContent() {
           <Navbar isLoggedIn={isLoggedIn} user={user} role={role} setRole={setRole} onLoginClick={handleConnect} />
           <Layout isLoggedIn={isLoggedIn} role={role}>
             <Routes>
-              <Route path="/" element={!isLoggedIn ? <Landing onConnect={handleConnect} /> : <Navigate to="/swipe" replace />} />
+              <Route path="/" element={!isLoggedIn ? <Landing onConnect={handleConnect} authLoading={authLoading} /> : <Navigate to="/swipe" replace />} />
               <Route path="/swipe" element={<Discovery role={role} onMatch={setActiveMatch} />} />
               <Route path="/matches" element={<Matches />} />
               <Route path="/profile" element={<Profile role={role} user={user} />} />

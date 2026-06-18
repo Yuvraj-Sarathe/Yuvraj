@@ -23,7 +23,7 @@ const cardVariants = {
   })
 };
 
-export function Landing({ onConnect }: { onConnect?: () => void }) {
+export function Landing({ onConnect, authLoading }: { onConnect?: () => void; authLoading?: boolean }) {
   // Magnetic for CTA buttons
   const ctaRef1 = useRef<HTMLButtonElement>(null);
   const ctaRef2 = useRef<HTMLButtonElement>(null);
@@ -65,7 +65,7 @@ export function Landing({ onConnect }: { onConnect?: () => void }) {
         <div className="flex-1 flex flex-col items-start max-w-2xl mt-8 lg:mt-0 lg:ml-8 z-10 font-sans">
           {/* Badge */}
           <div className="px-3 py-1 bg-bg-elevated border border-border rounded-full mb-6 max-w-[90vw] lg:mb-8 animate-float">
-            <span className="text-[10px] lg:text-xs font-semibold tracking-wider text-text-secondary uppercase">
+            <span className="text-xs font-semibold tracking-wider text-text-secondary uppercase">
               Now in open beta · Free for contributors
             </span>
           </div>
@@ -118,11 +118,16 @@ export function Landing({ onConnect }: { onConnect?: () => void }) {
             <motion.button
               ref={ctaRef1}
               onClick={() => onConnect?.()}
-              className="bg-accent-primary hover:bg-accent-hover text-white w-full sm:w-auto px-8 py-4 rounded-xl font-medium text-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-glow-primary/20"
+              disabled={authLoading}
+              className="bg-accent-primary hover:bg-accent-hover text-white w-full sm:w-auto px-8 py-4 rounded-xl font-medium text-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-glow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ x: ctaX1, y: ctaY1 }}
               {...ctaHandlers1}
             >
-              Sign in with GitHub <ArrowRight className="w-5 h-5 ml-1" />
+              {authLoading ? (
+                <>Connecting<span className="animate-pulse">...</span></>
+              ) : (
+                <>Sign in with GitHub <ArrowRight className="w-5 h-5 ml-1" /></>
+              )}
             </motion.button>
             <motion.button
               ref={ctaRef2}
