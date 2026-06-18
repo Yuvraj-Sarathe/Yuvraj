@@ -1,8 +1,10 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import { Compass, Heart, User, BarChart2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Lenis from "lenis";
+import { NoiseOverlay } from "../NoiseOverlay";
 
 interface LayoutProps {
   children: ReactNode;
@@ -14,8 +16,24 @@ export function Layout({ children, role, isLoggedIn }: LayoutProps) {
   const location = useLocation();
   const isLanding = location.pathname === '/';
 
+  useEffect(() => {
+    const isScrollable = location.pathname === '/' || location.pathname === '/analytics';
+    if (!isScrollable) return;
+    const instance = new Lenis({
+      duration: 1.2,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+    function raf(time: number) {
+      instance.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    return () => instance.destroy();
+  }, [location.pathname]);
+
   // We wrap page transitions with AnimatePresence across the main content
   return (
+    <>
     <div className="min-h-screen flex flex-col bg-bg-base overflow-hidden">
       <main className="flex-1 flex w-full relative">
         {/* Only show sidebar if logged in and not on landing page */}
@@ -81,5 +99,7 @@ export function Layout({ children, role, isLoggedIn }: LayoutProps) {
         </div>
       </footer>
     </div>
+      <NoiseOverlay />
+    </>
   );
 }

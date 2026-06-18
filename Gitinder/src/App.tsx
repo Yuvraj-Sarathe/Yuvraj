@@ -8,6 +8,7 @@ import { Matches } from "./screens/Matches";
 import { Profile } from "./screens/Profile";
 import { Analytics } from "./screens/Analytics";
 import { MatchState } from "./screens/MatchState";
+import { Preloader } from "./components/Preloader";
 import { AnimatePresence } from "motion/react";
 
 function AppContent() {
@@ -15,6 +16,7 @@ function AppContent() {
   const [user, setUser] = useState<any>(null);
   const [role, setRole] = useState<'contributor' | 'admin'>('contributor');
   const [activeMatch, setActiveMatch] = useState<any>(null);
+  const [showPreloader, setShowPreloader] = useState(true);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -29,26 +31,32 @@ function AppContent() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-bg-base text-text-primary">
-      <Navbar isLoggedIn={isLoggedIn} user={user} role={role} setRole={setRole} onLoginClick={handleConnect} />
-      <Layout isLoggedIn={isLoggedIn} role={role}>
-        <Routes>
-          <Route path="/" element={!isLoggedIn ? <Landing onConnect={handleConnect} /> : <Navigate to="/swipe" replace />} />
-          <Route path="/swipe" element={<Discovery role={role} onMatch={setActiveMatch} />} />
-          <Route path="/matches" element={<Matches />} />
-          <Route path="/profile" element={<Profile role={role} user={user} />} />
-          <Route path="/analytics" element={<Analytics />} />
-          {/* Catch all to swipe */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
-      
-      <AnimatePresence>
-        {activeMatch && (
-          <MatchState match={activeMatch} onClose={() => setActiveMatch(null)} />
-        )}
-      </AnimatePresence>
-    </div>
+    <AnimatePresence mode="wait">
+      {showPreloader ? (
+        <Preloader onComplete={() => setShowPreloader(false)} />
+      ) : (
+        <div className="flex flex-col min-h-screen bg-bg-base text-text-primary">
+          <Navbar isLoggedIn={isLoggedIn} user={user} role={role} setRole={setRole} onLoginClick={handleConnect} />
+          <Layout isLoggedIn={isLoggedIn} role={role}>
+            <Routes>
+              <Route path="/" element={!isLoggedIn ? <Landing onConnect={handleConnect} /> : <Navigate to="/swipe" replace />} />
+              <Route path="/swipe" element={<Discovery role={role} onMatch={setActiveMatch} />} />
+              <Route path="/matches" element={<Matches />} />
+              <Route path="/profile" element={<Profile role={role} user={user} />} />
+              <Route path="/analytics" element={<Analytics />} />
+              {/* Catch all to swipe */}
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Layout>
+          
+          <AnimatePresence>
+            {activeMatch && (
+              <MatchState match={activeMatch} onClose={() => setActiveMatch(null)} />
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+    </AnimatePresence>
   );
 
   async function handleConnect() {

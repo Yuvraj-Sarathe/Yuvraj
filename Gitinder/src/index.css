@@ -27,10 +27,72 @@
   --color-tag-border: #2D2B5E;
 
   --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-count-up: count-up 0.6s ease-out forwards;
+  --animate-particle-burst: particle-burst 0.8s ease-out forwards;
+
+  /* Fluid Typography Scale */
+  --text-hero: clamp(3rem, 6.5vw, 8rem);
+  --text-display: clamp(2.5rem, 5vw, 6rem);
+  --text-title: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Animation Durations */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-navbar: 50;
+  --z-sidebar: 40;
+  --z-overlay: 80;
+  --z-modal: 100;
+  --z-cursor: 200;
+
+  /* Shadow System */
+  --shadow-card: 0 0 0 1px #1E2330, 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow-primary: 0 0 32px rgba(108,99,255,0.25);
+  --shadow-glow-mint: 0 0 32px rgba(0,217,163,0.25);
+  --shadow-elevated: 0 8px 32px rgba(0,0,0,0.5);
 
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(108,99,255,0.2); }
+    50% { box-shadow: 0 0 40px rgba(108,99,255,0.4); }
+  }
+
+  @keyframes count-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes particle-burst {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  @keyframes noise-anim {
+    0% { transform: translate(0, 0); }
+    10% { transform: translate(-5%, -5%); }
+    20% { transform: translate(-10%, 5%); }
+    30% { transform: translate(5%, -10%); }
+    40% { transform: translate(-5%, 15%); }
+    50% { transform: translate(-10%, 5%); }
+    60% { transform: translate(15%, 0); }
+    70% { transform: translate(0, 10%); }
+    80% { transform: translate(-15%, 0); }
+    90% { transform: translate(10%, 5%); }
+    100% { transform: translate(5%, 0); }
   }
 }
 
