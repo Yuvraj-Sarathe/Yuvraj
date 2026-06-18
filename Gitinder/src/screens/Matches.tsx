@@ -46,7 +46,7 @@ export function Matches() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-        <h1 className="text-2xl font-bold text-white">Your Matches</h1>
+        <h1 className="text-2xl font-bold text-white" style={{ textWrap: 'balance' }}>Your Matches</h1>
         
         <div className="flex bg-bg-surface border border-border rounded-xl p-1 overflow-x-auto w-full md:w-auto">
           {statuses.map(s => (
@@ -108,7 +108,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
         
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <h3 className="text-base font-bold text-white truncate">{match.name}</h3>
+            <h3 className="text-base font-bold text-white truncate" style={{ textWrap: 'balance' }}>{match.name}</h3>
             <span className="text-xs text-text-muted">({match.handle})</span>
           </div>
           <p className="text-xs text-text-secondary mb-2">{match.matchedAt}</p>
@@ -146,7 +146,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
           <div className="w-full">
             <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">Private Notes</label>
             <textarea 
-              className="w-full bg-bg-base border border-border rounded-xl p-3 text-sm text-text-primary focus:ring-1 focus:ring-accent-primary outline-none resize-none"
+              className="w-full bg-bg-base border border-border rounded-xl p-3 text-sm text-text-primary focus-visible:ring-1 focus-visible:ring-accent-primary outline-none resize-none"
               rows={3}
               name="notes"
               placeholder="Add a note\u2026"

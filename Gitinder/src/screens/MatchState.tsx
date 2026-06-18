@@ -40,7 +40,7 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
             <div className="w-10 h-10 border-4 border-accent-mint rounded-full border-t-transparent animate-spin" style={{ animationDuration: '3s' }} />
             <div className="absolute w-8 h-8 bg-accent-mint rounded-full" />
           </motion.div>
-          <h2 className="text-5xl font-black text-white tracking-tight mb-4">It's a Match!</h2>
+          <h2 className="text-5xl font-black text-white tracking-tight mb-4" style={{ textWrap: 'balance' }}>It's a Match!</h2>
           <p className="text-lg text-text-secondary">
             You and <span className="font-semibold text-white">{match.name}</span> both said yes. Time to make something great.
           </p>

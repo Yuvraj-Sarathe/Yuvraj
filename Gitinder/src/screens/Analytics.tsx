@@ -43,7 +43,7 @@ export function Analytics() {
       {/* Second Row Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
-          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Match Activity Over Time</h3>
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Match Activity Over Time</h3>
           <div className="flex-1 w-full relative">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={ACTIVITY_DATA}>
@@ -65,7 +65,7 @@ export function Analytics() {
         </div>
 
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
-          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Top Matching Tags</h3>
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Top Matching Tags</h3>
           <div className="flex-1 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={TAGS_DATA} layout="vertical" margin={{ top: 0, right: 0, left: 30, bottom: 0 }}>
@@ -84,7 +84,7 @@ export function Analytics() {
         {/* Simple mock donut using CSS gradients for presentation */}
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 flex flex-col sm:flex-row items-center gap-8">
           <div className="flex-1">
-            <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Saved Matches Breakdown</h3>
+            <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Saved Matches Breakdown</h3>
             <div className="space-y-4">
               <LegendRow label="Messaged" percent="40%" color="bg-accent-primary" />
               <LegendRow label="Pending" percent="35%" color="bg-accent-mint" />
@@ -98,7 +98,7 @@ export function Analytics() {
         </div>
 
         <div className="bg-bg-surface border border-border rounded-[16px] p-6">
-          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Recent Match Timeline</h3>
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Recent Match Timeline</h3>
           <div className="space-y-4">
             <TimelineItem name="Radiant UI" time="matched 2 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI" />
             <TimelineItem name="rust-cli-tools" time="matched 5 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RustCLI" />
