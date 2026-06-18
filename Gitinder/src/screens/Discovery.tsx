@@ -81,7 +81,7 @@ export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', on
         </div>
         <h3 className="text-xl font-bold text-white mb-2">You've seen everything in your area.</h3>
         <p className="text-text-secondary mb-6 text-sm">Adjust your filters or check back tomorrow.</p>
-        <button className="bg-bg-surface border border-border hover:border-accent-primary px-6 py-2 rounded-xl text-sm font-medium transition-colors">
+        <button onClick={() => alert('Filter customization coming soon!')} className="bg-bg-surface border border-border hover:border-accent-primary px-6 py-2 rounded-xl text-sm font-medium transition-colors">
           Adjust Filters
         </button>
       </div>

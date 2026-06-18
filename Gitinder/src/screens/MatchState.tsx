@@ -146,10 +146,10 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
               <li className="flex gap-2 text-sm text-text-secondary"><span className="text-accent-primary">•</span> Their activity matches your part-time availability.</li>
             </ul>
             <div className="flex gap-3">
-              <button className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors">
+              <button onClick={() => alert('GitHub profile view coming soon!')} className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors">
                 View GitHub
               </button>
-              <button className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors">
+              <button onClick={() => alert('Repo view coming soon!')} className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors">
                 View Repo
               </button>
             </div>
@@ -161,6 +161,7 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
             ref={emailRef}
             style={{ translateX: magneticEmail.x, translateY: magneticEmail.y }}
             {...magneticEmail.handlers}
+            onClick={() => alert('Intro email feature coming soon!')}
             className="flex-1 bg-accent-primary hover:bg-accent-hover text-white rounded-xl py-3.5 font-semibold transition-colors shadow-lg shadow-accent-primary/20"
           >
             Send Intro Email

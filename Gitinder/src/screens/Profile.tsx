@@ -267,6 +267,11 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
           ref={saveBtnRef}
           style={{ x, y }}
           {...handlers}
+          onClick={() => {
+            const prefs = { tags, listedRepos: Array.from(listedRepos) };
+            localStorage.setItem('preferences', JSON.stringify(prefs));
+            alert('Preferences saved!');
+          }}
           className="w-full py-4 rounded-xl bg-accent-primary hover:bg-accent-hover text-white font-bold text-lg transition-colors mt-4 cursor-pointer"
         >
           Save Preferences

@@ -91,9 +91,9 @@ export function Layout({ children, role, isLoggedIn }: LayoutProps) {
             <span className="text-text-muted">v1.0.0</span>
           </div>
           <nav className="flex items-center gap-6 text-sm">
-            <Link to="#" className="hover:text-text-primary transition-colors" onClick={(e) => { e.preventDefault(); }}>Docs</Link>
-            <Link to="#" className="hover:text-text-primary transition-colors" onClick={(e) => { e.preventDefault(); }}>Privacy</Link>
-            <Link to="#" className="hover:text-text-primary transition-colors" onClick={(e) => { e.preventDefault(); }}>Status</Link>
+            <button disabled title="Coming soon" className="hover:text-text-primary transition-colors cursor-default opacity-60">Docs</button>
+            <button disabled title="Coming soon" className="hover:text-text-primary transition-colors cursor-default opacity-60">Privacy</button>
+            <button disabled title="Coming soon" className="hover:text-text-primary transition-colors cursor-default opacity-60">Status</button>
           </nav>
           <p className="text-text-muted text-xs">&copy; {new Date().getFullYear()} Gitinder. All rights reserved.</p>
         </div>

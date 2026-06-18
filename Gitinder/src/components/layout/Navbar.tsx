@@ -122,11 +122,11 @@ export function Navbar({
            </>
         ) : (
           <>
-            <button aria-label="Notifications" className="text-text-secondary hover:text-text-primary transition-colors">
+            <button aria-label="Notifications" onClick={() => alert('Notifications coming soon!')} className="text-text-secondary hover:text-text-primary transition-colors">
               <Bell className="w-5 h-5" aria-hidden="true" />
             </button>
             
-            <div className="flex items-center gap-2 group">
+            <div className="flex items-center gap-2 group" role="button" tabIndex={0} onClick={() => alert('Profile settings coming soon!')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') alert('Profile settings coming soon!'); }}>
               <img 
                 src={user?.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya"} 
                 alt="" 

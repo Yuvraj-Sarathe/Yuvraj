@@ -171,12 +171,13 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
         <div className="shrink-0 flex flex-col items-end gap-3 w-full sm:w-auto mt-4 sm:mt-0">
           <span className="text-xs text-text-muted">Last contact: {match.lastContact}</span>
           <div className="flex gap-2 w-full sm:w-auto">
-            <button className="flex-1 sm:flex-none border border-border hover:border-accent-primary hover:text-accent-primary text-text-primary px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+            <button onClick={() => alert('Messaging coming soon!')} className="flex-1 sm:flex-none border border-border hover:border-accent-primary hover:text-accent-primary text-text-primary px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
               <Mail className="w-3.5 h-3.5" /> Message
             </button>
             <motion.button
               whileHover={{ scale: 1.15 }}
               aria-label="View profile"
+              onClick={() => alert('Profile view coming soon!')}
               className="p-1.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors"
               title="Revisit Profile"
             >
@@ -185,6 +186,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
             <motion.button
               whileHover={{ scale: 1.15 }}
               aria-label="Archive"
+              onClick={() => alert('Archiving coming soon!')}
               className="p-1.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors"
               title="Archive"
             >
