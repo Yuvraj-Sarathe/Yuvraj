@@ -1,0 +1,163 @@
+import { useState } from "react";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
+import { Heart, TrendingUp, Mail, MessageSquare } from "lucide-react";
+
+const ACTIVITY_DATA = [
+  { date: 'Jan 1', count: 2 },
+  { date: 'Jan 8', count: 4 },
+  { date: 'Jan 15', count: 3 },
+  { date: 'Jan 22', count: 8 },
+  { date: 'Jan 29', count: 7 },
+];
+
+const TAGS_DATA = [
+  { name: 'React', count: 34 },
+  { name: 'TypeScript', count: 28 },
+  { name: 'Next.js', count: 19 },
+  { name: 'Python', count: 14 },
+  { name: 'Docs', count: 11 },
+];
+
+export function Analytics() {
+  const [range, setRange] = useState('30d');
+
+  return (
+    <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+        <h1 className="text-2xl font-bold text-white" style={{ textWrap: 'balance' }}>Your Match Analytics</h1>
+        <div className="bg-bg-surface border border-border rounded-xl p-1 flex items-center w-full sm:w-auto text-sm font-medium overflow-x-auto">
+          <button onClick={() => setRange('7d')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${range === '7d' ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}>Last 7d</button>
+          <button onClick={() => setRange('30d')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${range === '30d' ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}>Last 30d</button>
+          <button onClick={() => setRange('all')} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${range === 'all' ? 'bg-bg-elevated text-white' : 'text-text-muted hover:text-text-primary'}`}>All Time</button>
+        </div>
+      </div>
+
+      {/* Top Row KPIs */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+        <KPICard title="Total Matches" value="24" trend="↑ 6 this week" icon={<Heart className="w-5 h-5 text-accent-danger" />} trendType="up" />
+        <KPICard title="Swipe-to-Match Rate" value="18%" trend="↑ 3% vs last month" icon={<TrendingUp className="w-5 h-5 text-accent-mint" />} trendType="up" />
+        <KPICard title="Email Open Rate" value="74%" trend="— stable" icon={<Mail className="w-5 h-5 text-accent-primary" />} trendType="flat" />
+        <KPICard title="Response Rate" value="41%" trend="↑ 8%" icon={<MessageSquare className="w-5 h-5 text-accent-warn" />} trendType="up" />
+      </div>
+
+      {/* Second Row Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Match Activity Over Time</h3>
+          <div className="flex-1 w-full relative">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={ACTIVITY_DATA}>
+                <defs>
+                  <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#6C63FF" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6B7280' }} dy={10} />
+                <Tooltip 
+                  contentStyle={{ backgroundColor: '#1A1F2E', borderColor: '#2D2B5E', borderRadius: '8px', color: '#fff' }} 
+                  itemStyle={{ color: '#6C63FF' }}
+                />
+                <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Top Matching Tags</h3>
+          <div className="flex-1 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={TAGS_DATA} layout="vertical" margin={{ top: 0, right: 0, left: 30, bottom: 0 }}>
+                <XAxis type="number" hide />
+                <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#F0F2F8' }} dx={-10} />
+                <Tooltip cursor={{ fill: '#1A1F2E' }} contentStyle={{ backgroundColor: '#151820', borderColor: '#1E2330', borderRadius: '8px' }} />
+                <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* Third Row Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Simple mock donut using CSS gradients for presentation */}
+        <div className="bg-bg-surface border border-border rounded-[16px] p-6 flex flex-col sm:flex-row items-center gap-8">
+          <div className="flex-1">
+            <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Saved Matches Breakdown</h3>
+            <div className="space-y-4">
+              <LegendRow label="Messaged" percent="40%" color="bg-accent-primary" />
+              <LegendRow label="Pending" percent="35%" color="bg-accent-mint" />
+              <LegendRow label="Archived" percent="25%" color="bg-text-muted" />
+            </div>
+          </div>
+          <div className="w-32 h-32 rounded-full border-[16px] border-bg-elevated relative shrink-0" 
+               style={{ borderTopColor: '#6C63FF', borderRightColor: '#00D9A3', transform: 'rotate(45deg)' }}>
+            <div className="absolute inset-0 rounded-full border-4 border-transparent" />
+          </div>
+        </div>
+
+        <div className="bg-bg-surface border border-border rounded-[16px] p-6">
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6">Recent Match Timeline</h3>
+          <div className="space-y-4">
+            <TimelineItem name="Radiant UI" time="matched 2 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI" />
+            <TimelineItem name="rust-cli-tools" time="matched 5 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RustCLI" />
+            <TimelineItem name="OpenMemo" time="matched 1 week ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=OpenMemo" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function KPICard({ title, value, trend, icon, trendType }: { title: string, value: string, trend: string, icon: React.ReactNode, trendType: 'up' | 'down' | 'flat' }) {
+  const trendColors = {
+    up: 'text-accent-mint bg-accent-mint/10',
+    down: 'text-accent-danger bg-accent-danger/10',
+    flat: 'text-text-muted bg-bg-elevated'
+  };
+
+  return (
+    <div className="bg-bg-surface border border-border rounded-[16px] p-6 flex flex-col justify-between h-[140px]">
+      <div className="flex justify-between items-start">
+        <h3 className="text-sm font-medium text-text-muted">{title}</h3>
+        {icon}
+      </div>
+      <div>
+        <h2 className="text-4xl font-bold text-white mb-2" style={{ fontVariantNumeric: 'tabular-nums' }}>{value}</h2>
+        <div className={`px-2 py-0.5 rounded-full inline-flex text-xs font-semibold ${trendColors[trendType]}`}>
+          {trend}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LegendRow({ label, percent, color }: { label: string, percent: string, color: string }) {
+  return (
+    <div className="flex items-center justify-between text-sm">
+      <div className="flex items-center gap-2">
+        <div className={`w-3 h-3 rounded-full ${color}`} />
+        <span className="text-text-primary">{label}</span>
+      </div>
+      <span className="font-mono text-text-secondary">{percent}</span>
+    </div>
+  );
+}
+
+function TimelineItem({ name, time, avatar }: { name: string, time: string, avatar: string }) {
+  return (
+    <div className="flex items-center justify-between py-2 border-b border-border last:border-0 last:pb-0">
+      <div className="flex items-center gap-3">
+        <img src={avatar} alt={name} width={32} height={32} loading="lazy" className="w-8 h-8 rounded-full bg-bg-elevated" />
+        <div>
+          <p className="text-sm font-bold text-text-primary">{name}</p>
+          <p className="text-xs text-text-secondary">{time}</p>
+        </div>
+      </div>
+      <button className="text-xs font-semibold bg-bg-elevated hover:bg-border text-text-primary px-3 py-1.5 rounded-xl transition-colors">
+        View
+      </button>
+    </div>
+  );
+}
