@@ -50,10 +50,26 @@ body {
   @apply bg-bg-surface border border-border rounded-full hover:bg-bg-elevated;
 }
 
-/* Reduced motion: disable marquee animation for accessibility */
+/* Reduced motion: disable animations, transitions, and transforms for accessibility */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hover\:-translate-y-0\.5:hover,
+  .active\:scale-95:active,
+  [class*="hover:scale-"]:hover,
+  [class*="active:scale-"]:active {
+    transform: none !important;
   }
 }
 
