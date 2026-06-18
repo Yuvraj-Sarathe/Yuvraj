@@ -1,8 +1,28 @@
-import { motion } from "motion/react";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Link } from "react-router-dom";
 import { Copy, Mail, X } from "lucide-react";
+import { useMagnetic } from "../hooks/useMagnetic";
 
 export function MatchState({ match, onClose }: { match: any, onClose: () => void }) {
+  const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, color: string, size: number}>>([]);
+  const emailRef = useRef<HTMLButtonElement>(null!);
+  const magneticEmail = useMagnetic(emailRef);
+
+  useEffect(() => {
+    const colors = ['#6C63FF', '#00D9A3', '#FF5E6C', '#F59E0B', '#A78BFA'];
+    const generated = Array.from({ length: 12 }, (_, i) => ({
+      id: i,
+      x: (Math.random() - 0.5) * 240,
+      y: (Math.random() - 0.5) * 240,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      size: Math.random() * 6 + 4,
+    }));
+    setParticles(generated);
+    const timer = setTimeout(() => setParticles([]), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   if (!match) return null;
 
   return (
@@ -23,6 +43,28 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
         transition={{ type: "spring", damping: 25, stiffness: 300 }}
         className="relative w-full max-w-2xl bg-bg-surface border border-border rounded-3xl p-8 md:p-12 shadow-[0_0_32px_rgba(0,217,163,0.25)] z-10 my-8"
       >
+        {/* Confetti Particles */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <AnimatePresence>
+            {particles.map(p => (
+              <motion.div
+                key={p.id}
+                initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
+                animate={{ scale: 1.5, x: p.x, y: p.y, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1.5, ease: "easeOut", delay: Math.random() * 0.2 }}
+                className="absolute rounded-full"
+                style={{ 
+                  width: p.size, height: p.size, 
+                  backgroundColor: p.color,
+                  top: '50%', left: '50%',
+                  marginLeft: -p.size/2, marginTop: -p.size/2
+                }}
+              />
+            ))}
+          </AnimatePresence>
+        </div>
+
         <button 
           aria-label="Close match modal"
           onClick={onClose}
@@ -40,24 +82,51 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
             <div className="w-10 h-10 border-4 border-accent-mint rounded-full border-t-transparent animate-spin" style={{ animationDuration: '3s' }} />
             <div className="absolute w-8 h-8 bg-accent-mint rounded-full" />
           </motion.div>
-          <h2 className="text-5xl font-black text-white tracking-tight mb-4" style={{ textWrap: 'balance' }}>It's a Match!</h2>
+          <motion.h2 className="text-5xl font-black tracking-tight mb-4 bg-gradient-to-r from-accent-mint to-accent-primary bg-clip-text text-transparent">
+            {"It's a Match!".split("").map((char, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.03, type: "spring", stiffness: 200, damping: 15 }}
+                className="inline-block"
+              >
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
+          </motion.h2>
           <p className="text-lg text-text-secondary">
             You and <span className="font-semibold text-white">{match.name}</span> both said yes. Time to make something great.
           </p>
         </div>
 
         <div className="flex justify-center items-center gap-4 mb-10">
-          <div className="w-24 h-24 rounded-full border-4 border-bg-surface bg-bg-elevated overflow-hidden -rotate-6 z-10 shadow-xl">
+          <motion.div 
+            initial={{ x: -60, opacity: 0 }} 
+            animate={{ x: 0, opacity: 1 }} 
+            transition={{ delay: 0.5, type: "spring", stiffness: 200, damping: 20 }}
+            className="w-24 h-24 rounded-full border-4 border-bg-surface bg-bg-elevated overflow-hidden -rotate-6 z-10 shadow-xl"
+          >
             <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya" alt="" width={96} height={96} loading="lazy" className="w-full h-full object-cover" />
-          </div>
-          <div className="w-8 h-8 rounded-full bg-accent-mint flex items-center justify-center z-20 -mx-6 ring-4 ring-bg-surface">
+          </motion.div>
+          <motion.div 
+            initial={{ scale: 0 }} 
+            animate={{ scale: 1 }} 
+            transition={{ delay: 0.7, type: "spring", stiffness: 300, damping: 15 }}
+            className="w-8 h-8 rounded-full bg-accent-mint flex items-center justify-center z-20 -mx-6 ring-4 ring-bg-surface"
+          >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 6L9 17l-5-5" stroke="#151820" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-          </div>
-          <div className="w-24 h-24 rounded-full border-4 border-bg-surface bg-bg-elevated overflow-hidden rotate-6 z-10 shadow-xl">
+          </motion.div>
+          <motion.div 
+            initial={{ x: 60, opacity: 0 }} 
+            animate={{ x: 0, opacity: 1 }} 
+            transition={{ delay: 0.6, type: "spring", stiffness: 200, damping: 20 }}
+            className="w-24 h-24 rounded-full border-4 border-bg-surface bg-bg-elevated overflow-hidden rotate-6 z-10 shadow-xl"
+          >
             <img src={match.avatar} alt={match.name} width={96} height={96} loading="lazy" className="w-full h-full object-cover" />
-          </div>
+          </motion.div>
         </div>
 
         {/* Email Preview Panel */}
@@ -88,15 +157,22 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4">
-          <button className="flex-1 bg-accent-primary hover:bg-accent-hover text-white rounded-xl py-3.5 font-semibold transition-colors shadow-lg shadow-accent-primary/20">
+          <motion.button
+            ref={emailRef}
+            style={{ translateX: magneticEmail.x, translateY: magneticEmail.y }}
+            {...magneticEmail.handlers}
+            className="flex-1 bg-accent-primary hover:bg-accent-hover text-white rounded-xl py-3.5 font-semibold transition-colors shadow-lg shadow-accent-primary/20"
+          >
             Send Intro Email
-          </button>
-          <button 
+          </motion.button>
+          <motion.button
             onClick={onClose}
+            whileHover={{ borderColor: 'rgba(108,99,255,0.5)' }}
+            transition={{ duration: 0.2 }}
             className="flex-1 bg-transparent hover:bg-bg-elevated border border-border text-text-primary rounded-xl py-3.5 font-semibold transition-colors"
           >
             Keep Swiping
-          </button>
+          </motion.button>
         </div>
       </motion.div>
     </div>
