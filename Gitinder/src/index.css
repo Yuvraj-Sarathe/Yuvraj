@@ -42,6 +42,19 @@
   --duration-normal: 300ms;
   --duration-slow: 600ms;
 
+  /* Chart Theme Colors */
+  --color-chart-line: #6C63FF;
+  --color-chart-tick: #6B7280;
+  --color-chart-bar: #A78BFA;
+  --color-chart-grid: #2D2B5E;
+
+  /* Border-Radius Tokens */
+  --radius-card: 24px;
+  --radius-panel: 16px;
+  --radius-section: 12px;
+  --radius-button: 12px;
+  --radius-full: 9999px;
+
   /* Z-Index Scale */
   --z-base: 0;
   --z-navbar: 50;

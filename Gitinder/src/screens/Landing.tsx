@@ -164,7 +164,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
             
             {/* Back Card (Contributor) */}
             <div 
-              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[24px] shadow-[0_0_0_1px_#1E2330,0_4px_24px_rgba(0,0,0,0.4)] p-6 transform translate-x-12 -translate-y-8 rotate-12 opacity-80 backdrop-blur-md"
+              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[24px] shadow-card p-6 transform translate-x-12 -translate-y-8 rotate-12 opacity-80 backdrop-blur-md"
               style={{ animation: 'float 6s ease-in-out infinite' }}
             >
               <div className="w-16 h-16 rounded-full overflow-hidden mb-4 border border-border">
@@ -180,7 +180,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
 
             {/* Front Card (Project) */}
             <div 
-              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[24px] shadow-[0_0_0_1px_#1E2330,0_4px_24px_rgba(0,0,0,0.4)] p-6 transform -translate-x-8 translate-y-4 -rotate-6 backdrop-blur-md"
+              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[24px] shadow-card p-6 transform -translate-x-8 translate-y-4 -rotate-6 backdrop-blur-md"
               style={{ animation: 'float 8s ease-in-out infinite' }}
             >
               <div className="flex items-center gap-4 mb-6">

@@ -4,6 +4,9 @@ import { Link } from "react-router-dom";
 import { Copy, Mail, X } from "lucide-react";
 import { useMagnetic } from "../hooks/useMagnetic";
 
+// Color tokens matching CSS vars in index.css
+const CONFETTI_COLORS = ['#6C63FF', '#00D9A3', '#FF5E6C', '#F59E0B', '#A78BFA'];
+
 export function MatchState({ match, onClose }: { match: any, onClose: () => void }) {
   const prefersReduced = useReducedMotion();
   const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, color: string, size: number}>>([]);
@@ -12,7 +15,7 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
 
   useEffect(() => {
     if (prefersReduced) return;
-    const colors = ['#6C63FF', '#00D9A3', '#FF5E6C', '#F59E0B', '#A78BFA'];
+    const colors = CONFETTI_COLORS;
     const generated = Array.from({ length: 12 }, (_, i) => ({
       id: i,
       x: (Math.random() - 0.5) * 240,
@@ -44,7 +47,7 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
         transition={prefersReduced ? { duration: 0.3 } : { type: "spring", damping: 25, stiffness: 300 }}
-        className="relative w-full max-w-2xl bg-bg-surface border border-border rounded-3xl p-8 md:p-12 shadow-[0_0_32px_rgba(0,217,163,0.25)] z-10 my-8"
+        className="relative w-full max-w-2xl bg-bg-surface border border-border rounded-3xl p-8 md:p-12 shadow-glow-mint z-10 my-8"
       >
         {/* Confetti Particles (skip when reduced motion) */}
         {!prefersReduced && (
@@ -125,7 +128,7 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
             className="w-8 h-8 rounded-full bg-accent-mint flex items-center justify-center z-20 -mx-6 ring-4 ring-bg-surface"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 6L9 17l-5-5" stroke="#151820" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="text-bg-surface"/>
             </svg>
           </motion.div>
           <motion.div 

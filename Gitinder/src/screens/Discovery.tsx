@@ -201,7 +201,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
   return (
     <motion.div
       className={cn(
-        "absolute top-0 w-full h-full bg-bg-surface border border-border rounded-[24px] overflow-hidden flex flex-col origin-bottom shadow-[0_0_0_1px_#1E2330,0_4px_24px_rgba(0,0,0,0.4)]",
+        "absolute top-0 w-full h-full bg-bg-surface border border-border rounded-[24px] overflow-hidden flex flex-col origin-bottom shadow-card",
         !isFront && "pointer-events-none"
       )}
       style={{
@@ -355,7 +355,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
           aria-label="Like"
           onPointerDownCapture={(e) => e.stopPropagation()}
           onClick={() => performSwipe('right')}
-          className="w-14 h-14 rounded-full bg-accent-primary text-white hover:bg-accent-hover flex items-center justify-center transition-transform shadow-[0_4px_24px_rgba(108,99,255,0.25),0_0_24px_rgba(108,99,255,0.4)]"
+          className="w-14 h-14 rounded-full bg-accent-primary text-white hover:bg-accent-hover flex items-center justify-center transition-transform shadow-glow-primary"
         >
           <Heart className="w-6 h-6 fill-current" aria-hidden="true" />
         </motion.button>

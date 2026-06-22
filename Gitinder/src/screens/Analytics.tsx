@@ -6,6 +6,18 @@ import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/rea
 const ranges = ['7d', '30d', 'all'];
 const rangeLabels: Record<string, string> = { '7d': 'Last 7d', '30d': 'Last 30d', 'all': 'All Time' };
 
+// Chart color constants — kept in sync with CSS vars in index.css
+const CHART = {
+  accent: '#6C63FF',
+  muted: '#6B7280',
+  bar: '#A78BFA',
+  grid: '#2D2B5E',
+  surface: '#1A1F2E',
+  bgSurface: '#151820',
+  border: '#1E2330',
+  textPrimary: '#F0F2F8',
+};
+
 const kpiVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: (i: number) => ({
@@ -111,10 +123,10 @@ export function Analytics() {
         animate="visible"
       >
         {[
-          { title: "Total Matches", value: counts.matches, trend: "↑ 6 this week", icon: <Heart className="w-5 h-5 text-accent-danger" />, trendType: "up" as const },
-          { title: "Swipe-to-Match Rate", value: `${counts.rate}%`, trend: "↑ 3% vs last month", icon: <TrendingUp className="w-5 h-5 text-accent-mint" />, trendType: "up" as const },
+          { title: "Total Matches", value: counts.matches, trend: "↑ 6 this week", icon: <Heart className="w-5 h-5 text-accent-primary" />, trendType: "up" as const },
+          { title: "Swipe-to-Match Rate", value: `${counts.rate}%`, trend: "↑ 3% vs last month", icon: <TrendingUp className="w-5 h-5 text-accent-primary" />, trendType: "up" as const },
           { title: "Email Open Rate", value: `${counts.email}%`, trend: "— stable", icon: <Mail className="w-5 h-5 text-accent-primary" />, trendType: "flat" as const },
-          { title: "Response Rate", value: `${counts.response}%`, trend: "↑ 8%", icon: <MessageSquare className="w-5 h-5 text-accent-warn" />, trendType: "up" as const },
+          { title: "Response Rate", value: `${counts.response}%`, trend: "↑ 8%", icon: <MessageSquare className="w-5 h-5 text-accent-primary" />, trendType: "up" as const },
         ].map((kpi, i) => (
           <motion.div key={kpi.title} custom={i} variants={kpiVariants}>
             <KPICard title={kpi.title} value={kpi.value} trend={kpi.trend} icon={kpi.icon} trendType={kpi.trendType} />
@@ -132,16 +144,16 @@ export function Analytics() {
               <AreaChart data={activityData}>
                 <defs>
                   <linearGradient id="colorCount" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6C63FF" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#6C63FF" stopOpacity={0}/>
+                    <stop offset="5%" stopColor={CHART.accent} stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor={CHART.accent} stopOpacity={0}/>
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6B7280' }} dy={10} />
+                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: CHART.muted }} dy={10} />
                 <Tooltip 
-                  contentStyle={{ backgroundColor: '#1A1F2E', borderColor: '#2D2B5E', borderRadius: '8px', color: '#fff' }} 
-                  itemStyle={{ color: '#6C63FF' }}
+                  contentStyle={{ backgroundColor: CHART.surface, borderColor: CHART.grid, borderRadius: '8px', color: '#fff' }} 
+                  itemStyle={{ color: CHART.accent }}
                 />
-                <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" animationDuration={prefersReduced ? 0 : 1500} />
+                <Area type="monotone" dataKey="count" stroke={CHART.accent} strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" animationDuration={prefersReduced ? 0 : 1500} />
               </AreaChart>
             </ResponsiveContainer>
             ) : (
@@ -159,9 +171,9 @@ export function Analytics() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={tagsData} layout="vertical" margin={{ top: 0, right: 0, left: 30, bottom: 0 }}>
                 <XAxis type="number" hide />
-                <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#F0F2F8' }} dx={-10} />
-                <Tooltip cursor={{ fill: '#1A1F2E' }} contentStyle={{ backgroundColor: '#151820', borderColor: '#1E2330', borderRadius: '8px' }} />
-                <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} animationDuration={prefersReduced ? 0 : 1000} />
+                <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: CHART.textPrimary }} dx={-10} />
+                <Tooltip cursor={{ fill: CHART.surface }} contentStyle={{ backgroundColor: CHART.bgSurface, borderColor: CHART.border, borderRadius: '8px' }} />
+                <Bar dataKey="count" fill={CHART.bar} radius={[0, 4, 4, 0]} barSize={24} animationDuration={prefersReduced ? 0 : 1000} />
               </BarChart>
             </ResponsiveContainer>
             ) : (
@@ -186,7 +198,7 @@ export function Analytics() {
             </div>
           </div>
           <div className="w-32 h-32 rounded-full border-[16px] border-bg-elevated relative shrink-0" 
-               style={{ borderTopColor: '#6C63FF', borderRightColor: '#00D9A3', transform: 'rotate(45deg)' }}>
+               style={{ borderTopColor: CHART.accent, borderRightColor: '#00D9A3', transform: 'rotate(45deg)' }}>
             <div className="absolute inset-0 rounded-full border-4 border-transparent" />
           </div>
         </div>
