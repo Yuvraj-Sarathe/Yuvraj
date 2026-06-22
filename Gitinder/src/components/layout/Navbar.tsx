@@ -4,6 +4,7 @@ import { Bell, ChevronDown, Code2, Settings2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useMagnetic } from "../../hooks/useMagnetic";
+import type { User } from "../../types";
 
 export function Navbar({ 
   role, 
@@ -15,7 +16,7 @@ export function Navbar({
   role: 'contributor' | 'admin', 
   setRole: (r: 'contributor' | 'admin') => void,
   isLoggedIn: boolean,
-  user?: any,
+  user?: User | null,
   onLoginClick?: () => void
 }) {
   const prefersReduced = useReducedMotion();

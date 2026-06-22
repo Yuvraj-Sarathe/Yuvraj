@@ -32,8 +32,52 @@ export interface Match {
   projectId: string;
   userId: string;
   matchedAt: string;
-  status: 'Pending' | 'Intro Sent' | 'In Conversation';
+  status: 'Pending' | 'Intro Sent' | 'In Conversation' | 'Archived';
   matchedTags: string[];
   lastContact: string; 
   notes?: string;
+}
+
+export interface MatchRowData {
+  id: string;
+  name: string;
+  handle: string;
+  avatar: string;
+  matchedAt: string;
+  status: 'Pending' | 'Intro Sent' | 'In Conversation' | 'Archived';
+  tags: string[];
+  lastContact: string;
+  notes: string;
+}
+
+export interface Contributor {
+  id: string;
+  name: string;
+  handle: string;
+  avatar: string;
+  location?: string;
+  bio: string;
+  tags: string[];
+  availability: string[];
+  similarActivity: number;
+  matchPercent: number;
+}
+
+export type SwipeCardData = Project | Contributor;
+
+export interface MatchEvent {
+  id: string;
+  name: string;
+  handle: string;
+  avatar: string;
+  [key: string]: unknown;
+}
+
+export interface Repo {
+  id: string;
+  name: string;
+  description: string | null;
+  fork: boolean;
+  stars?: number;
+  language?: string;
 }

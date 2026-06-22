@@ -10,12 +10,13 @@ import { Analytics } from "./screens/Analytics";
 import { MatchState } from "./screens/MatchState";
 import { Preloader } from "./components/Preloader";
 import { AnimatePresence } from "motion/react";
+import type { User, MatchEvent } from "./types";
 
 function AppContent() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState<any>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [role, setRole] = useState<'contributor' | 'admin'>('contributor');
-  const [activeMatch, setActiveMatch] = useState<any>(null);
+  const [activeMatch, setActiveMatch] = useState<MatchEvent | null>(null);
   const [showPreloader, setShowPreloader] = useState(true);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);

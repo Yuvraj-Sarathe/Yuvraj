@@ -3,6 +3,7 @@ import { motion, useMotionValue, useTransform, AnimatePresence, useReducedMotion
 import { X, Star, Heart, Filter, MessageSquare, CheckCircle, Code, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMagnetic } from "../hooks/useMagnetic";
+import type { SwipeCardData, MatchEvent } from "../types";
 
 // Mock Data
 const MOCK_PROJECTS = [
@@ -49,7 +50,7 @@ const MOCK_CONTRIBUTORS = [
   }
 ];
 
-export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', onMatch: (card: any) => void }) {
+export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', onMatch: (card: MatchEvent) => void }) {
   const [cards, setCards] = useState(role === 'contributor' ? MOCK_PROJECTS : MOCK_CONTRIBUTORS);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -145,7 +146,7 @@ export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', on
   );
 }
 
-function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: string, isFront: boolean, index: number, onSwipe: (dir: 'left'|'right'|'up') => void }) {
+function SwipeCard({ card, role, isFront, index, onSwipe }: { card: SwipeCardData, role: string, isFront: boolean, index: number, onSwipe: (dir: 'left'|'right'|'up') => void }) {
   const prefersReduced = useReducedMotion();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 200], prefersReduced ? [0, 0] : [-15, 15]);

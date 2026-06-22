@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Search, Mail, Eye, Archive } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import type { MatchRowData } from "../types";
 
-const MATCHES = [
+const MATCHES: MatchRowData[] = [
   {
     id: 'm1',
     name: 'Radiant UI',
@@ -120,7 +121,7 @@ export function Matches() {
             transition={{ duration: 0.4 }}
             className="text-text-muted text-center py-12"
           >
-            {searchQuery ? 'No matches match your search.' : 'No matches found.'}
+            {searchQuery ? 'No matches match your search.' : 'No matches yet. Keep swiping!'}
           </motion.p>
         )}
       </motion.div>
@@ -128,9 +129,9 @@ export function Matches() {
   );
 }
 
-function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boolean, onToggle: () => void }) {
+function MatchRow({ match, isExpanded, onToggle }: { match: MatchRowData, isExpanded: boolean, onToggle: () => void }) {
   const prefersReduced = useReducedMotion();
-  const statusColors: any = {
+  const statusColors: Record<string, string> = {
     'Pending': 'text-accent-warn bg-accent-warn/10 border-accent-warn/20',
     'Intro Sent': 'text-accent-mint bg-accent-mint/10 border-accent-mint/20',
     'In Conversation': 'text-accent-primary bg-accent-primary/10 border-accent-primary/20',

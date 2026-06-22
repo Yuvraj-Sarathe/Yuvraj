@@ -3,11 +3,12 @@ import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { Copy, Mail, X, Loader2, Check, AlertCircle } from "lucide-react";
 import { useMagnetic } from "../hooks/useMagnetic";
+import type { MatchEvent } from "../types";
 
 // Color tokens matching CSS vars in index.css
 const CONFETTI_COLORS = ['#6C63FF', '#00D9A3', '#FF5E6C', '#F59E0B', '#A78BFA'];
 
-export function MatchState({ match, onClose }: { match: any, onClose: () => void }) {
+export function MatchState({ match, onClose }: { match: MatchEvent, onClose: () => void }) {
   const prefersReduced = useReducedMotion();
   const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, color: string, size: number}>>([]);
   const [emailState, setEmailState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');

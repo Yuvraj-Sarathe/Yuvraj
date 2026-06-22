@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Check, X, Plus, Github, FolderGit2, RefreshCw, Loader2, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useMagnetic } from "../hooks/useMagnetic";
+import type { User, Repo } from "../types";
 
 const repoVariants = {
   hidden: { opacity: 0, y: 10 },
@@ -12,11 +13,11 @@ const repoVariants = {
   })
 };
 
-export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: any }) {
+export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: User | null }) {
   const prefersReduced = useReducedMotion();
   const [tags, setTags] = useState(['React', 'TypeScript', 'Next.js', 'Testing', 'API Design']);
   const [suggestedTags, setSuggestedTags] = useState(['GraphQL', 'Docker', 'Rust', 'CI/CD']);
-  const [repos, setRepos] = useState<any[]>([]);
+  const [repos, setRepos] = useState<Repo[]>([]);
   const [loadingRepos, setLoadingRepos] = useState(false);
   const [errorRepos, setErrorRepos] = useState<string | null>(null);
   const [listedRepos, setListedRepos] = useState<Set<string>>(new Set());
@@ -37,7 +38,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
         })
         .then(data => {
           if (data.repos) {
-            setRepos(data.repos.filter((r: any) => !r.fork));
+            setRepos(data.repos.filter((r: Repo) => !r.fork));
           } else {
             setRepos([]);
           }
