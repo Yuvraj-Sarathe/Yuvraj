@@ -85,7 +85,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
       <h1 className="sr-only">Profile</h1>
       {/* Left Sidebar - Profile Card */}
       <div className="w-full md:w-80 shrink-0">
-        <div className="bg-bg-surface border border-border rounded-3xl p-6 flex flex-col items-center text-center">
+        <div className="bg-bg-surface border border-border rounded-[--radius-card] p-6 flex flex-col items-center text-center">
           <div className="w-24 h-24 rounded-full border-2 border-border overflow-hidden mb-4">
             <img src={user?.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya"} alt="" width={96} height={96} loading="lazy" className="w-full h-full bg-bg-elevated" />
           </div>

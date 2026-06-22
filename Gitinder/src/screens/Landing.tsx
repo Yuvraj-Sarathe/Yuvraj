@@ -164,7 +164,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
             
             {/* Back Card (Contributor) */}
             <div 
-              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[24px] shadow-card p-6 transform translate-x-12 -translate-y-8 rotate-12 opacity-80 backdrop-blur-md"
+              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[--radius-card] shadow-card p-6 transform translate-x-12 -translate-y-8 rotate-12 opacity-80 backdrop-blur-md"
               style={{ animation: 'float 6s ease-in-out infinite' }}
             >
               <div className="w-16 h-16 rounded-full overflow-hidden mb-4 border border-border">
@@ -180,11 +180,11 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
 
             {/* Front Card (Project) */}
             <div 
-              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[24px] shadow-card p-6 transform -translate-x-8 translate-y-4 -rotate-6 backdrop-blur-md"
+              className="absolute w-[320px] h-[400px] bg-bg-surface border border-border rounded-[--radius-card] shadow-card p-6 transform -translate-x-8 translate-y-4 -rotate-6 backdrop-blur-md"
               style={{ animation: 'float 8s ease-in-out infinite' }}
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 bg-bg-elevated border border-border rounded-[16px] flex items-center justify-center">
+                <div className="w-16 h-16 bg-bg-elevated border border-border rounded-[--radius-panel] flex items-center justify-center">
                   <div className="w-8 h-8 rounded-full border-2 border-accent-primary/50" />
                 </div>
                 <div>

@@ -201,7 +201,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: SwipeCardDat
   return (
     <motion.div
       className={cn(
-        "absolute top-0 w-full h-full bg-bg-surface border border-border rounded-[24px] overflow-hidden flex flex-col origin-bottom shadow-card",
+        "absolute top-0 w-full h-full bg-bg-surface border border-border rounded-[--radius-card] overflow-hidden flex flex-col origin-bottom shadow-card",
         !isFront && "pointer-events-none"
       )}
       style={{

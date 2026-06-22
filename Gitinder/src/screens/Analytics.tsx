@@ -136,7 +136,7 @@ export function Analytics() {
 
       {/* Second Row Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
+        <div className="bg-bg-surface border border-border rounded-[--radius-panel] p-6 h-[320px] flex flex-col">
           <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Match Activity Over Time</h3>
           <div className="flex-1 w-full relative">
             {hasActivityData ? (
@@ -164,7 +164,7 @@ export function Analytics() {
           </div>
         </div>
 
-        <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
+        <div className="bg-bg-surface border border-border rounded-[--radius-panel] p-6 h-[320px] flex flex-col">
           <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Top Matching Tags</h3>
           <div className="flex-1 w-full">
             {hasTagsData ? (
@@ -188,7 +188,7 @@ export function Analytics() {
       {/* Third Row Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Simple mock donut using CSS gradients for presentation */}
-        <div className="bg-bg-surface border border-border rounded-[16px] p-6 flex flex-col sm:flex-row items-center gap-8">
+        <div className="bg-bg-surface border border-border rounded-[--radius-panel] p-6 flex flex-col sm:flex-row items-center gap-8">
           <div className="flex-1">
             <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Saved Matches Breakdown</h3>
             <div className="space-y-4">
@@ -203,7 +203,7 @@ export function Analytics() {
           </div>
         </div>
 
-        <div className="bg-bg-surface border border-border rounded-[16px] p-6">
+        <div className="bg-bg-surface border border-border rounded-[--radius-panel] p-6">
           <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Recent Match Timeline</h3>
           <motion.div className="space-y-4" initial="hidden" animate="visible">
             <motion.div custom={0} variants={timelineVariants}>
@@ -230,7 +230,7 @@ function KPICard({ title, value, trend, icon, trendType }: { title: string, valu
   };
 
   return (
-    <div className="bg-bg-surface border border-border rounded-[16px] p-6 flex flex-col justify-between h-[140px]">
+    <div className="bg-bg-surface border border-border rounded-[--radius-panel] p-6 flex flex-col justify-between h-[140px]">
       <div className="flex justify-between items-start">
         <h3 className="text-sm font-medium text-text-muted">{title}</h3>
         {icon}
