@@ -72,7 +72,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
           </div>
 
           {/* Hero H1 - Split-word stagger */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-4 lg:mb-6 leading-[1.1]" style={{ textWrap: 'balance' }}>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-balance text-white mb-4 lg:mb-6 leading-[1.1]">
             {firstLineHero.map((word, i) => (
               <motion.span
                 key={word}
@@ -276,7 +276,7 @@ function FeatureCard({ title, desc, icon, index }: { title: string; desc: string
           <path d={icon} />
         </svg>
       </div>
-      <h3 className="text-xl font-bold text-white mb-3" style={{ textWrap: 'balance' }}>{title}</h3>
+      <h3 className="text-xl font-bold text-white mb-3 text-balance">{title}</h3>
       <p className="text-text-secondary leading-relaxed">{desc}</p>
     </motion.div>
   );

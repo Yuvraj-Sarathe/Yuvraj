@@ -98,7 +98,7 @@ export function Analytics() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-        <h1 className="text-2xl font-bold text-white" style={{ textWrap: 'balance' }}>Your Match Analytics</h1>
+        <h1 className="text-2xl font-bold text-white text-balance">Your Match Analytics</h1>
         <div className="bg-bg-surface border border-border rounded-xl p-1 flex items-center w-full sm:w-auto text-sm font-medium overflow-x-auto">
           {ranges.map(s => (
             <button
@@ -137,7 +137,7 @@ export function Analytics() {
       {/* Second Row Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
-          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Match Activity Over Time</h3>
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Match Activity Over Time</h3>
           <div className="flex-1 w-full relative">
             {hasActivityData ? (
             <ResponsiveContainer width="100%" height="100%">
@@ -165,7 +165,7 @@ export function Analytics() {
         </div>
 
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 h-[320px] flex flex-col">
-          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Top Matching Tags</h3>
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Top Matching Tags</h3>
           <div className="flex-1 w-full">
             {hasTagsData ? (
             <ResponsiveContainer width="100%" height="100%">
@@ -190,7 +190,7 @@ export function Analytics() {
         {/* Simple mock donut using CSS gradients for presentation */}
         <div className="bg-bg-surface border border-border rounded-[16px] p-6 flex flex-col sm:flex-row items-center gap-8">
           <div className="flex-1">
-            <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Saved Matches Breakdown</h3>
+            <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Saved Matches Breakdown</h3>
             <div className="space-y-4">
               <LegendRow label="Messaged" percent="40%" color="bg-accent-primary" />
               <LegendRow label="Pending" percent="35%" color="bg-accent-mint" />
@@ -204,7 +204,7 @@ export function Analytics() {
         </div>
 
         <div className="bg-bg-surface border border-border rounded-[16px] p-6">
-          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6" style={{ textWrap: 'balance' }}>Recent Match Timeline</h3>
+          <h3 className="text-sm font-bold text-text-muted uppercase tracking-wider mb-6 text-balance">Recent Match Timeline</h3>
           <motion.div className="space-y-4" initial="hidden" animate="visible">
             <motion.div custom={0} variants={timelineVariants}>
               <TimelineItem name="Radiant UI" time="matched 2 days ago" avatar="https://api.dicebear.com/7.x/identicon/svg?seed=RadiantUI" />

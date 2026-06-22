@@ -89,7 +89,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
           <div className="w-24 h-24 rounded-full border-2 border-border overflow-hidden mb-4">
             <img src={user?.avatar || "https://api.dicebear.com/7.x/avataaars/svg?seed=Priya"} alt="" width={96} height={96} loading="lazy" className="w-full h-full bg-bg-elevated" />
           </div>
-          <h2 className="text-xl font-bold mb-1" style={{ textWrap: 'balance' }}>{user?.name || 'Priya Nair'}</h2>
+          <h2 className="text-xl font-bold mb-1 text-balance">{user?.name || 'Priya Nair'}</h2>
           <p className="text-text-secondary text-sm mb-4">{user?.handle || '@priya-codes'}</p>
           
           <textarea 
@@ -126,7 +126,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
         
         {role === 'admin' ? (
           <section className="bg-bg-surface border border-border rounded-3xl p-6 md:p-8">
-            <h3 className="text-lg font-bold mb-6 flex items-center gap-2" style={{ textWrap: 'balance' }}>
+            <h3 className="text-lg font-bold mb-6 flex items-center gap-2 text-balance">
               <Github className="w-5 h-5" /> Import Repositories
             </h3>
             <p className="text-text-secondary text-sm mb-6">Select public repositories from your GitHub account to list on Gitinder.</p>
@@ -188,7 +188,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
         ) : (
           <>
             <section className="bg-bg-surface border border-border rounded-3xl p-6 md:p-8">
-              <h3 className="text-lg font-bold mb-6" style={{ textWrap: 'balance' }}>Your Skills & Interests</h3>
+              <h3 className="text-lg font-bold mb-6 text-balance">Your Skills & Interests</h3>
               <div className="mb-6">
                 <p className="text-sm font-medium text-text-muted mb-3">Current Tags</p>
                 <div className="flex flex-wrap gap-2">
@@ -242,7 +242,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
             </section>
 
             <section className="bg-bg-surface border border-border rounded-3xl p-6 md:p-8">
-              <h3 className="text-lg font-bold mb-6" style={{ textWrap: 'balance' }}>Availability</h3>
+              <h3 className="text-lg font-bold mb-6 text-balance">Availability</h3>
               <div className="space-y-4 mb-8">
                 <ToggleRow label="Open to contributions" defaultChecked={true} />
                 <ToggleRow label="Available for mentorship" defaultChecked={false} />
@@ -254,7 +254,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
             </section>
 
             <section className="bg-bg-surface border border-border rounded-3xl p-6 md:p-8">
-              <h3 className="text-lg font-bold mb-6" style={{ textWrap: 'balance' }}>Project Preferences</h3>
+              <h3 className="text-lg font-bold mb-6 text-balance">Project Preferences</h3>
               <div className="flex flex-wrap gap-3">
                 <PrefsChip label="Beginner Friendly" checked={true} />
                 <PrefsChip label="Active Maintainer" checked={true} />
