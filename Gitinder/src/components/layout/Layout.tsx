@@ -17,6 +17,11 @@ export function Layout({ children, role, isLoggedIn }: LayoutProps) {
   const location = useLocation();
   const isLanding = location.pathname === '/';
 
+  // Scroll to top on route change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  }, [location.pathname, prefersReduced]);
+
   useEffect(() => {
     const isScrollable = location.pathname === '/' || location.pathname === '/analytics';
     if (!isScrollable) return;
