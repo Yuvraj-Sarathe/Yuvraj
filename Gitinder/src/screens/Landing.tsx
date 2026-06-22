@@ -1,30 +1,31 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useInView } from "motion/react";
+import { motion, useScroll, useTransform, useInView, useReducedMotion } from "motion/react";
 import { useMagnetic } from "../hooks/useMagnetic";
 import { useCountUp } from "../hooks/useCountUp";
 
-const heroTextVariants = {
-  hidden: { opacity: 0, y: 40 },
+const heroTextVariants = (prefersReduced: boolean) => ({
+  hidden: { opacity: 0, y: prefersReduced ? 0 : 40 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, type: "spring", stiffness: 120, damping: 14 }
+    transition: prefersReduced ? { duration: 0.3 } : { delay: i * 0.08, type: "spring", stiffness: 120, damping: 14 }
   })
-};
+});
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 60 },
+const cardVariants = (prefersReduced: boolean) => ({
+  hidden: { opacity: 0, y: prefersReduced ? 0 : 60 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.1, type: "spring", stiffness: 100, damping: 20 }
+    transition: prefersReduced ? { duration: 0.3 } : { delay: i * 0.1, type: "spring", stiffness: 100, damping: 20 }
   })
-};
+});
 
 export function Landing({ onConnect, authLoading }: { onConnect?: () => void; authLoading?: boolean }) {
-  // Magnetic for CTA buttons
+  const prefersReduced = useReducedMotion();
+  // Magnetic for CTA buttons (skip when reduced motion)
   const ctaRef1 = useRef<HTMLButtonElement>(null);
   const ctaRef2 = useRef<HTMLButtonElement>(null);
   const { x: ctaX1, y: ctaY1, handlers: ctaHandlers1 } = useMagnetic(ctaRef1);
@@ -77,7 +78,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
                 key={word}
                 className="inline-block mr-[0.25em]"
                 custom={i}
-                variants={heroTextVariants}
+                variants={heroTextVariants(prefersReduced)}
                 initial="hidden"
                 animate="visible"
               >
@@ -88,7 +89,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
             <motion.span
               className="inline-block"
               custom={firstLineHero.length}
-              variants={heroTextVariants}
+              variants={heroTextVariants(prefersReduced)}
               initial="hidden"
               animate="visible"
             >
@@ -106,9 +107,9 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
           {/* Hero Subtitle */}
           <motion.p
             className="text-base md:text-lg lg:text-xl text-text-secondary mb-8 lg:mb-10 leading-relaxed max-w-xl"
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, type: "spring", stiffness: 100, damping: 20 }}
+            transition={prefersReduced ? { duration: 0.3 } : { delay: 0.6, type: "spring", stiffness: 100, damping: 20 }}
           >
             Gitinder connects contributors who want to build with maintainers who need the help. Swipe. Match. Ship.
           </motion.p>
@@ -120,8 +121,8 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
               onClick={() => onConnect?.()}
               disabled={authLoading}
               className="bg-accent-primary hover:bg-accent-hover text-white w-full sm:w-auto px-8 py-4 rounded-xl font-medium text-lg flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-glow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ x: ctaX1, y: ctaY1 }}
-              {...ctaHandlers1}
+              style={prefersReduced ? {} : { x: ctaX1, y: ctaY1 }}
+              {...(prefersReduced ? {} : ctaHandlers1)}
             >
               {authLoading ? (
                 <>Connecting<span className="animate-pulse">...</span></>
@@ -133,8 +134,8 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
               ref={ctaRef2}
               onClick={() => onConnect?.()}
               className="bg-transparent border border-border hover:border-accent-primary text-text-primary w-full sm:w-auto px-8 py-4 rounded-xl font-medium text-lg flex items-center justify-center transition-colors"
-              style={{ x: ctaX2, y: ctaY2 }}
-              {...ctaHandlers2}
+              style={prefersReduced ? {} : { x: ctaX2, y: ctaY2 }}
+              {...(prefersReduced ? {} : ctaHandlers2)}
             >
               Project Admins
             </motion.button>
@@ -235,7 +236,7 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
         ref={featuresRef}
         className="max-w-7xl mx-auto px-6 py-24 w-full grid grid-cols-1 md:grid-cols-3 gap-8"
         initial="hidden"
-        animate={featuresInView ? "visible" : "hidden"}
+        animate={featuresInView || prefersReduced ? "visible" : "hidden"}
       >
         <FeatureCard 
           index={0}
@@ -262,12 +263,13 @@ export function Landing({ onConnect, authLoading }: { onConnect?: () => void; au
 }
 
 function FeatureCard({ title, desc, icon, index }: { title: string; desc: string; icon: string; index: number }) {
+  const prefersReduced = useReducedMotion();
   return (
     <motion.div
       custom={index}
-      variants={cardVariants}
+      variants={cardVariants(prefersReduced)}
       className="bg-bg-surface border border-border p-8 rounded-3xl flex flex-col items-start hover:border-border-subtle transition-colors hover:shadow-glow-primary/10"
-      whileHover={{ y: -2 }}
+      {...(prefersReduced ? {} : { whileHover: { y: -2 } })}
     >
       <div className="w-12 h-12 bg-accent-primary/10 rounded-2xl flex items-center justify-center mb-6">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" className="w-6 h-6 text-accent-primary" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Search, Mail, Eye, Archive } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 const MATCHES = [
   {
@@ -48,6 +48,7 @@ const rowVariants = {
 };
 
 export function Matches() {
+  const prefersReduced = useReducedMotion();
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
@@ -80,7 +81,7 @@ export function Matches() {
               className={`relative px-4 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${filter === s ? 'text-white' : 'text-text-muted hover:text-text-primary'}`}
             >
               {filter === s && (
-                <motion.div layoutId="filter-pill" className="absolute inset-0 bg-bg-elevated rounded-lg" />
+                <motion.div layoutId={prefersReduced ? undefined : "filter-pill"} className="absolute inset-0 bg-bg-elevated rounded-lg" />
               )}
               <span className="relative z-10">{s}</span>
             </button>
@@ -128,6 +129,7 @@ export function Matches() {
 }
 
 function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boolean, onToggle: () => void }) {
+  const prefersReduced = useReducedMotion();
   const statusColors: any = {
     'Pending': 'text-accent-warn bg-accent-warn/10 border-accent-warn/20',
     'Intro Sent': 'text-accent-mint bg-accent-mint/10 border-accent-mint/20',
@@ -153,9 +155,9 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
           
           <div className="flex flex-wrap items-center gap-2">
             <motion.span
-              initial={{ scale: 0 }}
+              initial={prefersReduced ? { scale: 1 } : { scale: 0 }}
               animate={{ scale: 1 }}
-              transition={{ type: "spring", stiffness: 200, damping: 15 }}
+              transition={prefersReduced ? { duration: 0.3 } : { type: "spring", stiffness: 200, damping: 15 }}
               className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${statusColors[match.status]}`}
             >
               {match.status}
@@ -175,7 +177,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
               <Mail className="w-3.5 h-3.5" /> Message
             </button>
             <motion.button
-              whileHover={{ scale: 1.15 }}
+              {...(prefersReduced ? {} : { whileHover: { scale: 1.15 } })}
               aria-label="View profile"
               onClick={() => alert('Profile view coming soon!')}
               className="p-1.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors"
@@ -184,7 +186,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
               <Eye className="w-4 h-4" aria-hidden="true" />
             </motion.button>
             <motion.button
-              whileHover={{ scale: 1.15 }}
+              {...(prefersReduced ? {} : { whileHover: { scale: 1.15 } })}
               aria-label="Archive"
               onClick={() => alert('Archiving coming soon!')}
               className="p-1.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors"
@@ -199,10 +201,10 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
       <AnimatePresence>
         {isExpanded && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
+            initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 200, damping: 25 }}
+            exit={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}
+            transition={prefersReduced ? { duration: 0.15 } : { type: "spring", stiffness: 200, damping: 25 }}
             className="border-t border-border bg-bg-elevated/30 p-4 sm:p-6 flex flex-col gap-4 overflow-hidden"
           >
             <div className="w-full">

@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Check, X, Plus, Github, FolderGit2, RefreshCw, Loader2, AlertCircle } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useMagnetic } from "../hooks/useMagnetic";
 
 const repoVariants = {
@@ -13,6 +13,7 @@ const repoVariants = {
 };
 
 export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: any }) {
+  const prefersReduced = useReducedMotion();
   const [tags, setTags] = useState(['React', 'TypeScript', 'Next.js', 'Testing', 'API Design']);
   const [suggestedTags, setSuggestedTags] = useState(['GraphQL', 'Docker', 'Rust', 'CI/CD']);
   const [repos, setRepos] = useState<any[]>([]);
@@ -158,9 +159,9 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
                       </div>
                       {listedRepos.has(repo.id) ? (
                         <motion.span
-                          initial={{ scale: 0 }}
+                          initial={prefersReduced ? { scale: 1 } : { scale: 0 }}
                           animate={{ scale: 1 }}
-                          transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                          transition={prefersReduced ? { duration: 0.15 } : { type: "spring", stiffness: 200, damping: 15 }}
                           className="flex items-center gap-2 px-4 py-2 bg-accent-mint/10 border border-accent-mint/30 text-accent-mint rounded-lg text-xs font-semibold"
                         >
                           <Check className="w-3.5 h-3.5" /> Listed
@@ -190,15 +191,15 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
               <div className="mb-6">
                 <p className="text-sm font-medium text-text-muted mb-3">Current Tags</p>
                 <div className="flex flex-wrap gap-2">
-                  <AnimatePresence mode="popLayout">
+                  <AnimatePresence mode={prefersReduced ? "sync" : "popLayout"}>
                     {tags.map(t => (
                       <motion.div
-                        layout
+                        layout={prefersReduced ? false : true}
                         key={t}
-                        initial={{ scale: 0, opacity: 0 }}
+                        initial={prefersReduced ? { opacity: 1 } : { scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                        exit={prefersReduced ? { opacity: 1 } : { scale: 0, opacity: 0 }}
+                        transition={prefersReduced ? { duration: 0.15 } : { type: "spring", stiffness: 200, damping: 20 }}
                       >
                         <button
                           onClick={() => removeTag(t)}
@@ -215,15 +216,15 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
               <div>
                 <p className="text-sm font-medium text-text-muted mb-3">Suggested Tags</p>
                 <div className="flex flex-wrap gap-2">
-                  <AnimatePresence mode="popLayout">
+                  <AnimatePresence mode={prefersReduced ? "sync" : "popLayout"}>
                     {suggestedTags.map(t => (
                       <motion.div
-                        layout
+                        layout={prefersReduced ? false : true}
                         key={t}
-                        initial={{ scale: 0, opacity: 0 }}
+                        initial={prefersReduced ? { opacity: 1 } : { scale: 0, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                        exit={prefersReduced ? { opacity: 1 } : { scale: 0, opacity: 0 }}
+                        transition={prefersReduced ? { duration: 0.15 } : { type: "spring", stiffness: 200, damping: 20 }}
                       >
                         <button
                           onClick={() => addTag(t)}
@@ -266,8 +267,8 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
 
         <motion.button
           ref={saveBtnRef}
-          style={{ x, y }}
-          {...handlers}
+          style={prefersReduced ? {} : { x, y }}
+          {...(prefersReduced ? {} : handlers)}
           disabled={saveState === 'saving'}
           onClick={() => {
             if (saveState === 'saving') return;
@@ -312,6 +313,7 @@ export function Profile({ role, user }: { role: 'contributor' | 'admin', user?: 
 }
 
 function ToggleRow({ label, defaultChecked }: { label: string, defaultChecked: boolean }) {
+  const prefersReduced = useReducedMotion();
   const [checked, setChecked] = useState(defaultChecked);
   return (
     <div className="flex items-center justify-between">
@@ -324,9 +326,9 @@ function ToggleRow({ label, defaultChecked }: { label: string, defaultChecked: b
         className={`w-11 h-6 rounded-full relative transition-colors ${checked ? 'bg-accent-primary' : 'bg-bg-elevated border border-border'}`}
       >
         <motion.div
-          layout
+          layout={prefersReduced ? false : true}
           className={`absolute top-1 w-4 h-4 rounded-full bg-white ${checked ? 'left-6' : 'left-1'}`}
-          transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          transition={prefersReduced ? { duration: 0.15 } : { type: "spring", stiffness: 300, damping: 25 }}
         />
       </button>
     </div>
@@ -334,10 +336,11 @@ function ToggleRow({ label, defaultChecked }: { label: string, defaultChecked: b
 }
 
 function PrefsChip({ label, checked: defaultChecked }: { label: string, checked: boolean }) {
+  const prefersReduced = useReducedMotion();
   const [checked, setChecked] = useState(defaultChecked);
   return (
     <motion.button
-      whileTap={{ scale: 0.95 }}
+      {...(prefersReduced ? {} : { whileTap: { scale: 0.95 } })}
       onClick={() => setChecked(!checked)}
       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors cursor-pointer ${
         checked ? 'bg-accent-primary/10 border-accent-primary text-accent-primary' : 'bg-bg-base border-border text-text-secondary hover:border-border-subtle'

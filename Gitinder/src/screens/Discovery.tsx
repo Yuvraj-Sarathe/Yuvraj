@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { motion, useMotionValue, useTransform, AnimatePresence, type PanInfo } from "motion/react";
+import { motion, useMotionValue, useTransform, AnimatePresence, useReducedMotion, type PanInfo } from "motion/react";
 import { X, Star, Heart, Filter, MessageSquare, CheckCircle, Code, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMagnetic } from "../hooks/useMagnetic";
@@ -146,12 +146,13 @@ export function Discovery({ role, onMatch }: { role: 'contributor' | 'admin', on
 }
 
 function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: string, isFront: boolean, index: number, onSwipe: (dir: 'left'|'right'|'up') => void }) {
+  const prefersReduced = useReducedMotion();
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-200, 200], [-15, 15]);
-  const rotateY = useTransform(x, [-200, 200], [10, -10]);
-  const opacity = useTransform(x, [-200, -100, 0, 100, 200], [0, 1, 1, 1, 0]);
+  const rotate = useTransform(x, [-200, 200], prefersReduced ? [0, 0] : [-15, 15]);
+  const rotateY = useTransform(x, [-200, 200], prefersReduced ? [0, 0] : [10, -10]);
+  const opacity = useTransform(x, [-200, -100, 0, 100, 200], prefersReduced ? [1, 1, 1, 1, 1] : [0, 1, 1, 1, 0]);
   
-  // Visual feedback overlays
+  // Visual feedback overlays (skip when reduced)
   const likeOpacity = useTransform(x, [50, 150], [0, 1]);
   const skipOpacity = useTransform(x, [-50, -150], [0, 1]);
   const likeScale = useTransform(x, [50, 150], [0.8, 1.0]);
@@ -160,7 +161,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
   const [exitDir, setExitDir] = useState<'left'|'right'|'up'|null>(null);
   const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, color: string}>>([]);
 
-  // Magnetic button refs
+  // Magnetic button refs (skip when reduced)
   const skipRef = useRef<HTMLButtonElement>(null!);
   const superRef = useRef<HTMLButtonElement>(null!);
   const likeRef = useRef<HTMLButtonElement>(null!);
@@ -171,7 +172,7 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
 
   const performSwipe = (dir: 'left'|'right'|'up') => {
     setExitDir(dir);
-    if (dir === 'up') {
+    if (dir === 'up' && !prefersReduced) {
       const newParticles = Array.from({ length: 6 }, (_, i) => ({
         id: Date.now() + i,
         x: (Math.random() - 0.5) * 120,
@@ -204,20 +205,20 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
         !isFront && "pointer-events-none"
       )}
       style={{
-        x: isFront ? x : 0,
-        rotate: isFront ? rotate : 0,
-        rotateY: isFront ? rotateY : 0,
-        rotateX: 2,
+        x: isFront && !prefersReduced ? x : 0,
+        rotate: isFront && !prefersReduced ? rotate : 0,
+        rotateY: isFront && !prefersReduced ? rotateY : 0,
+        rotateX: prefersReduced ? 0 : 2,
         zIndex: 10 - index,
         scale: 1 - index * 0.05,
         y: index * 12,
       }}
-      drag={isFront ? true : false}
+      drag={isFront && !prefersReduced ? true : false}
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-      onDragEnd={handleDragEnd}
+      onDragEnd={prefersReduced ? undefined : handleDragEnd}
       animate={{ scale: 1 - index * 0.05, y: index * 12 }}
-      transition={{ type: "spring", stiffness: 350, damping: 28, mass: 0.8 }}
-      exit={{ 
+      transition={prefersReduced ? { duration: 0.3 } : { type: "spring", stiffness: 350, damping: 28, mass: 0.8 }}
+      exit={prefersReduced ? { opacity: 0, transition: { duration: 0.2 } } : { 
         x: exitDir === 'right' ? 500 : exitDir === 'left' ? -500 : 0, 
         y: exitDir === 'up' ? -500 : exitDir === 'down' ? 500 : 0, 
         rotate: exitDir === 'left' ? -20 : exitDir === 'right' ? 20 : 0, 
@@ -225,20 +226,22 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
         transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } 
       }}
     >
-      {/* Super-like Particles */}
-      <AnimatePresence>
-        {particles.map(p => (
-          <motion.div
-            key={p.id}
-            initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
-            animate={{ scale: 1, x: p.x, y: p.y, opacity: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="absolute w-3 h-3 rounded-full z-50"
-            style={{ backgroundColor: p.color, top: '50%', left: '50%' }}
-          />
-        ))}
-      </AnimatePresence>
+      {/* Super-like Particles (skip when reduced motion) */}
+      {!prefersReduced && (
+        <AnimatePresence>
+          {particles.map(p => (
+            <motion.div
+              key={p.id}
+              initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
+              animate={{ scale: 1, x: p.x, y: p.y, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="absolute w-3 h-3 rounded-full z-50"
+              style={{ backgroundColor: p.color, top: '50%', left: '50%' }}
+            />
+          ))}
+        </AnimatePresence>
+      )}
 
       {/* Like Overlay */}
       <motion.div style={{ opacity: likeOpacity, scale: likeScale }} className="absolute z-50 top-12 right-8 border-4 border-accent-primary text-accent-primary font-black uppercase tracking-widest text-3xl px-4 py-2 rounded-xl rotate-12 pointer-events-none">
@@ -313,9 +316,9 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
           <div className="w-full h-1.5 bg-bg-elevated rounded-full overflow-hidden">
             <motion.div 
               className="h-full bg-accent-primary rounded-full" 
-              initial={{ width: 0 }}
+              initial={{ width: prefersReduced ? `${card.matchPercent}%` : 0 }}
               animate={{ width: `${card.matchPercent}%` }}
-              transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.3 }}
+              transition={prefersReduced ? { duration: 0.3 } : { type: "spring", stiffness: 60, damping: 20, delay: 0.3 }}
             />
           </div>
         </div>
@@ -325,8 +328,8 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
       <div className="p-4 sm:p-6 border-t border-border flex justify-center gap-4 bg-bg-elevated/20 z-10 shrink-0">
         <motion.button 
           ref={skipRef}
-          style={{ translateX: magneticSkip.x, translateY: magneticSkip.y }}
-          {...magneticSkip.handlers}
+          style={prefersReduced ? {} : { translateX: magneticSkip.x, translateY: magneticSkip.y }}
+          {...(prefersReduced ? {} : magneticSkip.handlers)}
           aria-label="Skip"
           onPointerDownCapture={(e) => e.stopPropagation()}
           onClick={() => performSwipe('left')}
@@ -336,8 +339,8 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
         </motion.button>
         <motion.button 
           ref={superRef}
-          style={{ translateX: magneticSuper.x, translateY: magneticSuper.y }}
-          {...magneticSuper.handlers}
+          style={prefersReduced ? {} : { translateX: magneticSuper.x, translateY: magneticSuper.y }}
+          {...(prefersReduced ? {} : magneticSuper.handlers)}
           aria-label="Super Like"
           onPointerDownCapture={(e) => e.stopPropagation()}
           onClick={() => performSwipe('up')}
@@ -347,8 +350,8 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
         </motion.button>
         <motion.button 
           ref={likeRef}
-          style={{ translateX: magneticLike.x, translateY: magneticLike.y }}
-          {...magneticLike.handlers}
+          style={prefersReduced ? {} : { translateX: magneticLike.x, translateY: magneticLike.y }}
+          {...(prefersReduced ? {} : magneticLike.handlers)}
           aria-label="Like"
           onPointerDownCapture={(e) => e.stopPropagation()}
           onClick={() => performSwipe('right')}

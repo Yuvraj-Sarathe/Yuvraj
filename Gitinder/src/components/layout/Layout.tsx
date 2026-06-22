@@ -1,5 +1,5 @@
 import { ReactNode, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link, useLocation } from "react-router-dom";
 import { Compass, Heart, User, BarChart2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,6 +13,7 @@ interface LayoutProps {
 }
 
 export function Layout({ children, role, isLoggedIn }: LayoutProps) {
+  const prefersReduced = useReducedMotion();
   const location = useLocation();
   const isLanding = location.pathname === '/';
 
@@ -72,10 +73,10 @@ export function Layout({ children, role, isLoggedIn }: LayoutProps) {
           <AnimatePresence mode="wait">
             <motion.div
               key={`${location.pathname}-${role}`}
-              initial={{ opacity: 0, y: 10 }}
+              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: prefersReduced ? 0.1 : 0.2, ease: "easeOut" }}
               className="min-h-full w-full"
             >
               {children}

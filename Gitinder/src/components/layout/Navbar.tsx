@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { Bell, ChevronDown, Code2, Settings2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useMagnetic } from "../../hooks/useMagnetic";
 
 export function Navbar({ 
@@ -18,6 +18,7 @@ export function Navbar({
   user?: any,
   onLoginClick?: () => void
 }) {
+  const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastScrollYRef = useRef(0);
@@ -53,17 +54,17 @@ export function Navbar({
         "sticky top-0 z-50 h-16 w-full px-6 flex items-center justify-between transition-colors duration-300",
         scrolled ? "bg-bg-base/85 backdrop-blur-md border-b border-border/50" : "bg-transparent border-b border-transparent"
       )}
-      animate={{ y: hidden ? -100 : 0 }}
-      transition={{ type: "spring", stiffness: 200, damping: 25 }}
+      animate={prefersReduced ? { y: 0 } : { y: hidden ? -100 : 0 }}
+      transition={prefersReduced ? { duration: 0.3 } : { type: "spring", stiffness: 200, damping: 25 }}
     >
       {/* Left: Logo */}
       <Link 
         ref={logoRef}
         to={isLanding ? "/" : "/swipe"} 
         className="flex items-center gap-3 relative z-10 w-[200px] group"
-        {...magneticHandlers}
+        {...(prefersReduced ? {} : magneticHandlers)}
       >
-        <motion.div className="flex items-center gap-3" style={{ x: magneticX, y: magneticY }}>
+        <motion.div className="flex items-center gap-3" style={prefersReduced ? {} : { x: magneticX, y: magneticY }}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="text-accent-primary group-hover:text-accent-hover transition-colors">
             <circle cx="6" cy="18" r="3" stroke="currentColor" strokeWidth="2"/>
             <circle cx="6" cy="6" r="3" stroke="currentColor" strokeWidth="2"/>
@@ -100,10 +101,10 @@ export function Navbar({
               <Settings2 className="w-3.5 h-3.5 hidden md:block" /> Admin
             </button>
             <motion.div
-              layoutId="role-pill"
+              layoutId={prefersReduced ? undefined : "role-pill"}
               className={cn("absolute inset-1 w-[calc(50%-4px)] rounded-full z-0", role === 'contributor' ? 'bg-accent-primary' : 'bg-accent-warn')}
               animate={{ x: role === 'contributor' ? 0 : '100%' }}
-              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              transition={prefersReduced ? { duration: 0.3 } : { type: "spring", stiffness: 400, damping: 30 }}
             />
           </div>
         )}

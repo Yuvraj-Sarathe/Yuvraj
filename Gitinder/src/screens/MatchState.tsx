@@ -1,15 +1,17 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { Copy, Mail, X } from "lucide-react";
 import { useMagnetic } from "../hooks/useMagnetic";
 
 export function MatchState({ match, onClose }: { match: any, onClose: () => void }) {
+  const prefersReduced = useReducedMotion();
   const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, color: string, size: number}>>([]);
   const emailRef = useRef<HTMLButtonElement>(null!);
   const magneticEmail = useMagnetic(emailRef);
 
   useEffect(() => {
+    if (prefersReduced) return;
     const colors = ['#6C63FF', '#00D9A3', '#FF5E6C', '#F59E0B', '#A78BFA'];
     const generated = Array.from({ length: 12 }, (_, i) => ({
       id: i,
@@ -21,7 +23,7 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
     setParticles(generated);
     const timer = setTimeout(() => setParticles([]), 2000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [prefersReduced]);
 
   if (!match) return null;
 
@@ -32,38 +34,41 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        transition={prefersReduced ? { duration: 0.3 } : { type: "spring", damping: 25, stiffness: 300 }}
         className="fixed inset-0 bg-bg-base/95 backdrop-blur-md"
       />
       
       {/* Modal Content */}
       <motion.div 
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        transition={{ type: "spring", damping: 25, stiffness: 300 }}
+        exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 20 }}
+        transition={prefersReduced ? { duration: 0.3 } : { type: "spring", damping: 25, stiffness: 300 }}
         className="relative w-full max-w-2xl bg-bg-surface border border-border rounded-3xl p-8 md:p-12 shadow-[0_0_32px_rgba(0,217,163,0.25)] z-10 my-8"
       >
-        {/* Confetti Particles */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <AnimatePresence>
-            {particles.map(p => (
-              <motion.div
-                key={p.id}
-                initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
-                animate={{ scale: 1.5, x: p.x, y: p.y, opacity: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1.5, ease: "easeOut", delay: Math.random() * 0.2 }}
-                className="absolute rounded-full"
-                style={{ 
-                  width: p.size, height: p.size, 
-                  backgroundColor: p.color,
-                  top: '50%', left: '50%',
-                  marginLeft: -p.size/2, marginTop: -p.size/2
-                }}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
+        {/* Confetti Particles (skip when reduced motion) */}
+        {!prefersReduced && (
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <AnimatePresence>
+              {particles.map(p => (
+                <motion.div
+                  key={p.id}
+                  initial={{ scale: 0, x: 0, y: 0, opacity: 1 }}
+                  animate={{ scale: 1.5, x: p.x, y: p.y, opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.5, ease: "easeOut", delay: Math.random() * 0.2 }}
+                  className="absolute rounded-full"
+                  style={{ 
+                    width: p.size, height: p.size, 
+                    backgroundColor: p.color,
+                    top: '50%', left: '50%',
+                    marginLeft: -p.size/2, marginTop: -p.size/2
+                  }}
+                />
+              ))}
+            </AnimatePresence>
+          </div>
+        )}
 
         <button 
           aria-label="Close match modal"
@@ -75,25 +80,29 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
 
         <div className="text-center mb-10">
           <motion.div 
-            initial={{ scale: 0 }} animate={{ scale: 1 }} 
-            transition={{ type: "spring", delay: 0.2 }}
+            initial={prefersReduced ? { scale: 1 } : { scale: 0 }} animate={{ scale: 1 }} 
+            transition={prefersReduced ? { duration: 0.3 } : { type: "spring", delay: 0.2 }}
             className="w-20 h-20 mx-auto bg-accent-mint/10 rounded-full flex items-center justify-center mb-6"
           >
             <div className="w-10 h-10 border-4 border-accent-mint rounded-full border-t-transparent animate-spin" style={{ animationDuration: '3s' }} />
             <div className="absolute w-8 h-8 bg-accent-mint rounded-full" />
           </motion.div>
           <motion.h2 className="text-5xl font-black tracking-tight mb-4 bg-gradient-to-r from-accent-mint to-accent-primary bg-clip-text text-transparent">
-            {"It's a Match!".split("").map((char, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 + i * 0.03, type: "spring", stiffness: 200, damping: 15 }}
-                className="inline-block"
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
+            {prefersReduced ? (
+              "It's a Match!"
+            ) : (
+              "It's a Match!".split("").map((char, i) => (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 + i * 0.03, type: "spring", stiffness: 200, damping: 15 }}
+                  className="inline-block"
+                >
+                  {char === " " ? "\u00A0" : char}
+                </motion.span>
+              ))
+            )}
           </motion.h2>
           <p className="text-lg text-text-secondary">
             You and <span className="font-semibold text-white">{match.name}</span> both said yes. Time to make something great.
@@ -102,17 +111,17 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
 
         <div className="flex justify-center items-center gap-4 mb-10">
           <motion.div 
-            initial={{ x: -60, opacity: 0 }} 
+            initial={prefersReduced ? { opacity: 0 } : { x: -60, opacity: 0 }} 
             animate={{ x: 0, opacity: 1 }} 
-            transition={{ delay: 0.5, type: "spring", stiffness: 200, damping: 20 }}
+            transition={prefersReduced ? { duration: 0.3 } : { delay: 0.5, type: "spring", stiffness: 200, damping: 20 }}
             className="w-24 h-24 rounded-full border-4 border-bg-surface bg-bg-elevated overflow-hidden -rotate-6 z-10 shadow-xl"
           >
             <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Priya" alt="" width={96} height={96} loading="lazy" className="w-full h-full object-cover" />
           </motion.div>
           <motion.div 
-            initial={{ scale: 0 }} 
+            initial={prefersReduced ? { scale: 1 } : { scale: 0 }} 
             animate={{ scale: 1 }} 
-            transition={{ delay: 0.7, type: "spring", stiffness: 300, damping: 15 }}
+            transition={prefersReduced ? { duration: 0.3 } : { delay: 0.7, type: "spring", stiffness: 300, damping: 15 }}
             className="w-8 h-8 rounded-full bg-accent-mint flex items-center justify-center z-20 -mx-6 ring-4 ring-bg-surface"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -120,9 +129,9 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
             </svg>
           </motion.div>
           <motion.div 
-            initial={{ x: 60, opacity: 0 }} 
+            initial={prefersReduced ? { opacity: 0 } : { x: 60, opacity: 0 }} 
             animate={{ x: 0, opacity: 1 }} 
-            transition={{ delay: 0.6, type: "spring", stiffness: 200, damping: 20 }}
+            transition={prefersReduced ? { duration: 0.3 } : { delay: 0.6, type: "spring", stiffness: 200, damping: 20 }}
             className="w-24 h-24 rounded-full border-4 border-bg-surface bg-bg-elevated overflow-hidden rotate-6 z-10 shadow-xl"
           >
             <img src={match.avatar} alt={match.name} width={96} height={96} loading="lazy" className="w-full h-full object-cover" />
@@ -159,8 +168,8 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
         <div className="flex flex-col sm:flex-row gap-4">
           <motion.button
             ref={emailRef}
-            style={{ translateX: magneticEmail.x, translateY: magneticEmail.y }}
-            {...magneticEmail.handlers}
+            style={prefersReduced ? {} : { translateX: magneticEmail.x, translateY: magneticEmail.y }}
+            {...(prefersReduced ? {} : magneticEmail.handlers)}
             onClick={() => alert('Intro email feature coming soon!')}
             className="flex-1 bg-accent-primary hover:bg-accent-hover text-white rounded-xl py-3.5 font-semibold transition-colors shadow-lg shadow-accent-primary/20"
           >
@@ -168,8 +177,8 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
           </motion.button>
           <motion.button
             onClick={onClose}
-            whileHover={{ borderColor: 'rgba(108,99,255,0.5)' }}
-            transition={{ duration: 0.2 }}
+            {...(prefersReduced ? {} : { whileHover: { borderColor: 'rgba(108,99,255,0.5)' } })}
+            transition={{ duration: prefersReduced ? 0 : 0.2 }}
             className="flex-1 bg-transparent hover:bg-bg-elevated border border-border text-text-primary rounded-xl py-3.5 font-semibold transition-colors"
           >
             Keep Swiping

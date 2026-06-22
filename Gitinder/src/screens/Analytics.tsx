@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect } from "react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar } from "recharts";
 import { Heart, TrendingUp, Mail, MessageSquare, BarChart3 } from "lucide-react";
-import { motion, AnimatePresence, useInView } from "motion/react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 
 const ranges = ['7d', '30d', 'all'];
 const rangeLabels: Record<string, string> = { '7d': 'Last 7d', '30d': 'Last 30d', 'all': 'All Time' };
@@ -49,6 +49,7 @@ function generateTagsData() {
 }
 
 export function Analytics() {
+  const prefersReduced = useReducedMotion();
   const [range, setRange] = useState('30d');
 
   const activityData = useMemo(() => generateActivityData(), []);
@@ -62,7 +63,10 @@ export function Analytics() {
   const [counts, setCounts] = useState({ matches: 0, rate: 0, email: 0, response: 0 });
 
   useEffect(() => {
-    if (!kpiInView) return;
+    if (!kpiInView || prefersReduced) {
+      setCounts({ matches: 24, rate: 18, email: 74, response: 41 });
+      return;
+    }
     const duration = 1500;
     const startTime = Date.now();
     const timer = setInterval(() => {
@@ -77,7 +81,7 @@ export function Analytics() {
       if (progress >= 1) clearInterval(timer);
     }, 16);
     return () => clearInterval(timer);
-  }, [kpiInView]);
+  }, [kpiInView, prefersReduced]);
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-8 md:py-12">
@@ -91,7 +95,7 @@ export function Analytics() {
               className={`relative px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors ${range === s ? 'text-white' : 'text-text-muted hover:text-text-primary'}`}
             >
               {range === s && (
-                <motion.div layoutId="range-pill" className="absolute inset-0 bg-bg-elevated rounded-lg" />
+                <motion.div layoutId={prefersReduced ? undefined : "range-pill"} className="absolute inset-0 bg-bg-elevated rounded-lg" />
               )}
               <span className="relative z-10">{rangeLabels[s]}</span>
             </button>
@@ -137,7 +141,7 @@ export function Analytics() {
                   contentStyle={{ backgroundColor: '#1A1F2E', borderColor: '#2D2B5E', borderRadius: '8px', color: '#fff' }} 
                   itemStyle={{ color: '#6C63FF' }}
                 />
-                <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" animationDuration={1500} />
+                <Area type="monotone" dataKey="count" stroke="#6C63FF" strokeWidth={3} fillOpacity={1} fill="url(#colorCount)" animationDuration={prefersReduced ? 0 : 1500} />
               </AreaChart>
             </ResponsiveContainer>
             ) : (
@@ -157,7 +161,7 @@ export function Analytics() {
                 <XAxis type="number" hide />
                 <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#F0F2F8' }} dx={-10} />
                 <Tooltip cursor={{ fill: '#1A1F2E' }} contentStyle={{ backgroundColor: '#151820', borderColor: '#1E2330', borderRadius: '8px' }} />
-                <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} animationDuration={1000} />
+                <Bar dataKey="count" fill="#A78BFA" radius={[0, 4, 4, 0]} barSize={24} animationDuration={prefersReduced ? 0 : 1000} />
               </BarChart>
             </ResponsiveContainer>
             ) : (
@@ -230,10 +234,11 @@ function KPICard({ title, value, trend, icon, trendType }: { title: string, valu
 }
 
 function LegendRow({ label, percent, color }: { label: string, percent: string, color: string }) {
+  const prefersReduced = useReducedMotion();
   return (
     <div className="flex items-center justify-between text-sm">
       <div className="flex items-center gap-2">
-        <motion.div whileHover={{ scale: 1.5 }} className={`w-3 h-3 rounded-full ${color}`} />
+        <motion.div {...(prefersReduced ? {} : { whileHover: { scale: 1.5 } })} className={`w-3 h-3 rounded-full ${color}`} />
         <span className="text-text-primary">{label}</span>
       </div>
       <span className="font-mono text-text-secondary">{percent}</span>
@@ -242,9 +247,10 @@ function LegendRow({ label, percent, color }: { label: string, percent: string, 
 }
 
 function TimelineItem({ name, time, avatar }: { name: string, time: string, avatar: string }) {
+  const prefersReduced = useReducedMotion();
   return (
     <motion.div
-      whileHover={{ x: 4 }}
+      {...(prefersReduced ? {} : { whileHover: { x: 4 } })}
       className="flex items-center justify-between py-2 border-b border-border last:border-0 last:pb-0"
     >
       <div className="flex items-center gap-3">
