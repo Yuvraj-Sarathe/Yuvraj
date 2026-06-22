@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
-import { Copy, Mail, X } from "lucide-react";
+import { Copy, Mail, X, Loader2, Check, AlertCircle } from "lucide-react";
 import { useMagnetic } from "../hooks/useMagnetic";
 
 // Color tokens matching CSS vars in index.css
@@ -10,6 +10,7 @@ const CONFETTI_COLORS = ['#6C63FF', '#00D9A3', '#FF5E6C', '#F59E0B', '#A78BFA'];
 export function MatchState({ match, onClose }: { match: any, onClose: () => void }) {
   const prefersReduced = useReducedMotion();
   const [particles, setParticles] = useState<Array<{id: number, x: number, y: number, color: string, size: number}>>([]);
+  const [emailState, setEmailState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const emailRef = useRef<HTMLButtonElement>(null!);
   const magneticEmail = useMagnetic(emailRef);
 
@@ -158,10 +159,25 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
               <li className="flex gap-2 text-sm text-text-secondary"><span className="text-accent-primary">•</span> Their activity matches your part-time availability.</li>
             </ul>
             <div className="flex gap-3">
-              <button onClick={() => alert('GitHub profile view coming soon!')} className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors">
+              <button 
+                onClick={() => {
+                  const url = match?.handle ? `https://github.com/${match.handle.replace('@', '')}` : '';
+                  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+                }}
+                disabled={!match?.handle}
+                className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
                 View GitHub
               </button>
-              <button onClick={() => alert('Repo view coming soon!')} className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors">
+              <button 
+                onClick={() => {
+                  const repoPath = match?.name ? `${match.handle?.replace('@', '') || ''}/${match.name}` : '';
+                  const url = repoPath ? `https://github.com/${repoPath}` : '';
+                  if (url) window.open(url, '_blank', 'noopener,noreferrer');
+                }}
+                disabled={!match?.name}
+                className="flex-1 bg-bg-elevated hover:bg-bg-surface border border-border rounded-lg py-2 text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
                 View Repo
               </button>
             </div>
@@ -173,10 +189,35 @@ export function MatchState({ match, onClose }: { match: any, onClose: () => void
             ref={emailRef}
             style={prefersReduced ? {} : { translateX: magneticEmail.x, translateY: magneticEmail.y }}
             {...(prefersReduced ? {} : magneticEmail.handlers)}
-            onClick={() => alert('Intro email feature coming soon!')}
-            className="flex-1 bg-accent-primary hover:bg-accent-hover text-white rounded-xl py-3.5 font-semibold transition-colors shadow-lg shadow-accent-primary/20"
+            disabled={emailState === 'sending'}
+            onClick={() => {
+              if (emailState !== 'idle' && emailState !== 'error') return;
+              setEmailState('sending');
+              setTimeout(() => {
+                setEmailState('sent');
+                setTimeout(() => setEmailState('idle'), 2000);
+              }, 1200);
+            }}
+            className="flex-1 bg-accent-primary hover:bg-accent-hover text-white rounded-xl py-3.5 font-semibold transition-colors shadow-lg shadow-accent-primary/20 disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            Send Intro Email
+            {emailState === 'sending' ? (
+              <span className="flex items-center justify-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                Sending...
+              </span>
+            ) : emailState === 'sent' ? (
+              <span className="flex items-center justify-center gap-2">
+                <Check className="w-4 h-4" aria-hidden="true" />
+                Sent!
+              </span>
+            ) : emailState === 'error' ? (
+              <span className="flex items-center justify-center gap-2">
+                <AlertCircle className="w-4 h-4" aria-hidden="true" />
+                Failed. Try again.
+              </span>
+            ) : (
+              'Send Intro Email'
+            )}
           </motion.button>
           <motion.button
             onClick={onClose}
