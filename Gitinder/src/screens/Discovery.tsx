@@ -182,9 +182,8 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
       setParticles(newParticles);
       setTimeout(() => setParticles([]), 800);
     }
-    setTimeout(() => {
-      onSwipe(dir);
-    }, 10);
+    // onSwipe is called via onAnimationComplete callback after exit animation completes
+    // This eliminates the race condition from the previous 10ms setTimeout
   };
 
   const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
@@ -224,6 +223,12 @@ function SwipeCard({ card, role, isFront, index, onSwipe }: { card: any, role: s
         rotate: exitDir === 'left' ? -20 : exitDir === 'right' ? 20 : 0, 
         opacity: 0, 
         transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] } 
+      }}
+      onAnimationComplete={() => {
+        // Fire onSwipe only when exit animation completes (exitDir is set)
+        if (exitDir) {
+          onSwipe(exitDir);
+        }
       }}
     >
       {/* Super-like Particles (skip when reduced motion) */}

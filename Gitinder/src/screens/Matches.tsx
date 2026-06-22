@@ -180,7 +180,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
               {...(prefersReduced ? {} : { whileHover: { scale: 1.15 } })}
               aria-label="View profile"
               onClick={() => alert('Profile view coming soon!')}
-              className="p-1.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors"
+              className="p-2.5 text-text-muted hover:text-text-primary border border-transparent hover:border-border rounded-xl transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               title="Revisit Profile"
             >
               <Eye className="w-4 h-4" aria-hidden="true" />
@@ -189,7 +189,7 @@ function MatchRow({ match, isExpanded, onToggle }: { match: any, isExpanded: boo
               {...(prefersReduced ? {} : { whileHover: { scale: 1.15 } })}
               aria-label="Archive"
               onClick={() => alert('Archiving coming soon!')}
-              className="p-1.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors"
+              className="p-2.5 text-text-muted hover:text-accent-danger border border-transparent hover:border-border rounded-xl transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               title="Archive"
             >
               <Archive className="w-4 h-4" aria-hidden="true" />
