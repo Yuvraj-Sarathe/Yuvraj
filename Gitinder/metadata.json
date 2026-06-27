@@ -1,6 +1,0 @@
-{
-  "name": "Gitinder",
-  "description": "Find your next open source match. A swipe-based minimal matching platform for open source contributors and project admins.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
