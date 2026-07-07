@@ -62,7 +62,7 @@
     if (!toastContainer) {
       toastContainer = document.querySelector('.sav-toast-container');
       if (!toastContainer) {
-        toastContainer = createElement('div', { className: 'sav-toast-container' });
+        toastContainer = createElement('div', { className: 'sav-toast-container', 'aria-live': 'polite', role: 'status' });
         document.body.appendChild(toastContainer);
       }
     }
