@@ -30,21 +30,21 @@ final processingStateProvider = StreamProvider<ProcessingState>((ref) {
 });
 
 /// Current song being played (nullable).
-final currentSongProvider = Provider<SongRef?>((ref) {
+final currentSongProvider = StreamProvider<SongRef?>((ref) {
   final service = ref.watch(audioServiceProvider);
-  return service.currentSong;
+  return service.currentSongStream;
 });
 
 /// Shuffle mode toggle state.
-final isShuffledProvider = Provider<bool>((ref) {
+final isShuffledProvider = StreamProvider<bool>((ref) {
   final service = ref.watch(audioServiceProvider);
-  return service.isShuffled;
+  return service.shuffleStream;
 });
 
 /// Repeat mode.
-final repeatModeProvider = Provider<RepeatMode>((ref) {
+final repeatModeProvider = StreamProvider<RepeatMode>((ref) {
   final service = ref.watch(audioServiceProvider);
-  return service.repeatMode;
+  return service.repeatModeStream;
 });
 
 /// Volume (0.0–1.0).
@@ -54,37 +54,10 @@ final volumeProvider = StreamProvider<double>((ref) {
 });
 
 /// Combined provider for player bar: (currentSong, isPlaying, position, duration).
-/// Returns a record for efficient widget rebuilds.
-final playerBarStateProvider = Provider<PlayerBarState>((ref) {
+final playerBarStateProvider = StreamProvider<PlayerBarState>((ref) {
   final service = ref.watch(audioServiceProvider);
-  return PlayerBarState(
-    currentSong: service.currentSong,
-    isPlaying: service.player?.playing ?? false,
-    position: service.player?.position ?? Duration.zero,
-    duration: service.player?.duration ?? Duration.zero,
-    isShuffled: service.isShuffled,
-    repeatMode: service.repeatMode,
-  );
+  return service.playerBarStateStream;
 });
-
-/// Data class bundling the state needed by the mini-player bar.
-class PlayerBarState {
-  final SongRef? currentSong;
-  final bool isPlaying;
-  final Duration position;
-  final Duration duration;
-  final bool isShuffled;
-  final RepeatMode repeatMode;
-
-  const PlayerBarState({
-    this.currentSong,
-    required this.isPlaying,
-    required this.position,
-    required this.duration,
-    required this.isShuffled,
-    required this.repeatMode,
-  });
-}
 
 /// Extension on Song to convert to SongRef.
 extension SongToSongRef on Song {

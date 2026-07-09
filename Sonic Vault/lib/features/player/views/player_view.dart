@@ -11,14 +11,14 @@ class PlayerView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final currentSong = ref.watch(currentSongProvider);
+    final currentSong = ref.watch(currentSongProvider).asData?.value;
     final hasSong = currentSong != null;
 
     final positionVal = ref.watch(playbackPositionProvider).asData?.value ?? 0.0;
     final durationVal = ref.watch(playbackDurationProvider).asData?.value ?? 0.0;
     final isPlaying = ref.watch(isPlayingProvider).asData?.value ?? false;
-    final isShuffled = ref.watch(isShuffledProvider);
-    final repeatMode = ref.watch(repeatModeProvider);
+    final isShuffled = ref.watch(isShuffledProvider).asData?.value ?? false;
+    final repeatMode = ref.watch(repeatModeProvider).asData?.value ?? RepeatMode.off;
 
     return Scaffold(
       appBar: AppBar(
@@ -198,7 +198,7 @@ class _AlbumArt extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       clipBehavior: Clip.antiAlias,
-      child: coverArtPath != null && File(coverArtPath!).existsSync()
+      child: coverArtPath != null
           ? Image.file(
               File(coverArtPath!),
               width: 280,

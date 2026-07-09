@@ -145,8 +145,9 @@ class _MiniPlayerBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final state = ref.watch(playerBarStateProvider);
-    final hasSong = state.currentSong != null;
+    final stateAsync = ref.watch(playerBarStateProvider);
+    final state = stateAsync.asData?.value;
+    final hasSong = state?.currentSong != null;
 
     return GestureDetector(
       onTap: hasSong ? () => context.go('/player') : null,
@@ -187,13 +188,13 @@ class _MiniPlayerBar extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      state.currentSong?.title ?? 'No Track',
+                      state?.currentSong?.title ?? 'No Track',
                       style: theme.textTheme.titleMedium?.copyWith(fontSize: 13),
                       overflow: TextOverflow.ellipsis,
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      state.currentSong?.artist ?? 'Select a song',
+                      state?.currentSong?.artist ?? 'Select a song',
                       style: theme.textTheme.bodyMedium?.copyWith(fontSize: 11),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -214,14 +215,14 @@ class _MiniPlayerBar extends ConsumerWidget {
                 ),
                 child: IconButton(
                   icon: Icon(
-                    state.isPlaying ? Icons.pause : Icons.play_arrow,
+                    (state?.isPlaying ?? false) ? Icons.pause : Icons.play_arrow,
                     size: 20,
                   ),
                   onPressed: hasSong
                       ? () => ref.read(audioServiceProvider).togglePlayPause()
                       : null,
                   color: Colors.white,
-                  tooltip: state.isPlaying ? 'Pause' : 'Play',
+                  tooltip: (state?.isPlaying ?? false) ? 'Pause' : 'Play',
                 ),
               ),
               IconButton(
