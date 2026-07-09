@@ -49,6 +49,7 @@ class LibraryScanNotifier extends StateNotifier<LibraryScanState> {
   /// Scan a folder at [dirPath] for audio files.
   /// Updates state through loading/progress/error phases.
   Future<void> scanFolder(String dirPath) async {
+    if (state.isScanning) return; // WR-01: guard against concurrent scans
     state = state.copyWith(isScanning: true, error: null);
 
     try {
