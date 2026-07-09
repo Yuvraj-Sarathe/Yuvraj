@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/audio/audio_service.dart';
 import '../../../core/database/app_database.dart';
 import '../../../providers/database_providers.dart';
 import '../../../providers/playlist_providers.dart';
+import '../../../providers/audio_providers.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/song_tile.dart';
@@ -78,13 +81,11 @@ class PlaylistDetailView extends ConsumerWidget {
                   return SongTile(
                     song: song,
                     onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content:
-                              Text('Playing "${song.title}" — coming soon'),
-                          duration: const Duration(seconds: 1),
-                        ),
-                      );
+                      final service = ref.read(audioServiceProvider);
+                      final allSongRefs = songs.map((s) => s.toSongRef()).toList();
+                      final tappedIndex = songs.indexOf(song);
+                      service.setQueue(allSongRefs, startIndex: tappedIndex);
+                      context.go('/player');
                     },
                   );
                 },
