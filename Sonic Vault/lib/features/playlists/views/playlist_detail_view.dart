@@ -3,10 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/audio/audio_service.dart';
 import '../../../core/database/app_database.dart';
-import '../../../providers/database_providers.dart';
 import '../../../providers/playlist_providers.dart';
 import '../../../providers/audio_providers.dart';
 import '../../../shared/widgets/empty_state.dart';
+import 'playlist_dialogs.dart';
+import 'rename_playlist_dialog.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/song_tile.dart';
 
@@ -46,6 +47,15 @@ class PlaylistDetailView extends ConsumerWidget {
                   );
                 },
               ),
+              if (playlist != null)
+                IconButton(
+                  icon: const Icon(Icons.edit),
+                  tooltip: 'Rename Playlist',
+                  onPressed: () => showDialog(
+                    context: context,
+                    builder: (_) => RenamePlaylistDialog(playlist: playlist),
+                  ),
+                ),
               if (playlist != null)
                 IconButton(
                   icon: const Icon(Icons.delete_outline),
@@ -98,30 +108,8 @@ class PlaylistDetailView extends ConsumerWidget {
   }
 
   void _confirmDelete(BuildContext context, WidgetRef ref, Playlist playlist) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Delete Playlist'),
-        content: Text('Delete "${playlist.name}" and all its songs?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () async {
-              await ref.read(playlistDaoProvider).deletePlaylist(playlist.id);
-              ref.invalidate(allPlaylistsProvider);
-              if (ctx.mounted) Navigator.pop(ctx);
-              if (context.mounted) Navigator.pop(context);
-            },
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(context).colorScheme.error,
-            ),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
-    );
+    confirmDeletePlaylist(context, ref, playlist).then((deleted) {
+      if (deleted && context.mounted) Navigator.pop(context);
+    });
   }
 }

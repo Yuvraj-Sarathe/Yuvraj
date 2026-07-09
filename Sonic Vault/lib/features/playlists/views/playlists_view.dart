@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart';
-import '../../../providers/database_providers.dart';
 import '../../../providers/playlist_providers.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import 'create_playlist_dialog.dart';
 import 'playlist_detail_view.dart';
+import 'playlist_dialogs.dart';
+import 'rename_playlist_dialog.dart';
 
 class PlaylistsView extends ConsumerWidget {
   const PlaylistsView({super.key});
@@ -57,7 +58,7 @@ class PlaylistsView extends ConsumerWidget {
                     );
                   },
                   onLongPress: () =>
-                      _confirmDelete(context, ref, playlist),
+                      _showPlaylistMenu(context, ref, playlist),
                 ),
               );
             },
@@ -110,30 +111,34 @@ class PlaylistsView extends ConsumerWidget {
     );
   }
 
-  void _confirmDelete(
-      BuildContext context, WidgetRef ref, Playlist playlist) {
-    showDialog(
+  void _showPlaylistMenu(BuildContext context, WidgetRef ref, Playlist playlist) {
+    showModalBottomSheet(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Delete Playlist'),
-        content: Text('Delete "${playlist.name}" and all its songs?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () async {
-              await ref.read(playlistDaoProvider).deletePlaylist(playlist.id);
-              ref.invalidate(allPlaylistsProvider);
-              if (ctx.mounted) Navigator.pop(ctx);
-            },
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(context).colorScheme.error,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.edit),
+              title: const Text('Rename'),
+              onTap: () {
+                Navigator.pop(ctx);
+                showDialog(
+                  context: context,
+                  builder: (_) => RenamePlaylistDialog(playlist: playlist),
+                );
+              },
             ),
-            child: const Text('Delete'),
-          ),
-        ],
+            ListTile(
+              leading: Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
+              title: Text('Delete', style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              onTap: () {
+                Navigator.pop(ctx);
+                confirmDeletePlaylist(context, ref, playlist);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
