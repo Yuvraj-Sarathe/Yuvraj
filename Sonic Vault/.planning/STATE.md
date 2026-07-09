@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 current_phase: 02
-status: unknown
-last_updated: "2026-07-09T08:30:14.888Z"
+status: execution_gaps_closed
+last_updated: "2026-07-09T18:45:00.000Z"
 progress:
   total_phases: 4
   completed_phases: 0
-  total_plans: 3
-  completed_plans: 0
-  percent: 0
+  total_plans: 5
+  completed_plans: 5
+  percent: 100
 ---
 
 # SonicVault — Project State
@@ -51,7 +51,7 @@ progress:
 
 | File | Purpose | Exports |
 |------|---------|---------|
-| `lib/core/audio/audio_service.dart` | just_audio wrapper with queue/shuffle/repeat | `AudioService`, `SongRef`, `audioServiceProvider`, `RepeatMode` |
+| `lib/core/audio/audio_service.dart` | just_audio wrapper with queue/shuffle/repeat + reactive state streams | `AudioService`, `SongRef`, `audioServiceProvider`, `RepeatMode`, `PlayerBarState`, `currentSongStream`, `shuffleStream`, `repeatModeStream`, `playerBarStateStream` |
 
 ### App Shell
 
@@ -70,14 +70,12 @@ progress:
 
 ---
 
-## What's Partial (7 files — UI renders but callbacks are empty)
+## What's Partial (5 files — UI renders but callbacks are empty)
 
 | File | What's Missing |
 |------|---------------|
 | `lib/features/library/views/library_view.dart` | Scan button, search, sort — all `(){}` |
 | `lib/features/browse/views/browse_view.dart` | 4 browse card `onTap`s are `(){}` |
-| `lib/features/player/views/player_view.dart` | All transport controls, queue, progress — `(){}` |
-| `lib/features/playlists/views/playlists_view.dart` | Create playlist button, FAB — `(){}` |
 | `lib/features/settings/views/settings_view.dart` | Volume slider `onChanged`, crossfade, shuffle toggle, repeat — `(){}` (accent picker WORKS ✅) |
 | `lib/features/equalizer/views/equalizer_view.dart` | "Coming Soon" state, preset chips `onSelected` — `(){}` |
 | `lib/features/lyrics/views/lyrics_view.dart` | Info button — `(){}`, shows "No Lyrics" |
@@ -88,13 +86,9 @@ progress:
 
 | Item | Phase Target |
 |------|-------------|
-| Riverpod providers for SongDao/PlaylistDao | Phase 2 |
+| Library scan flow (picker → scan → insert → display) | Phase 2 (wired, needs UI trigger) |
 | Song list UI with real data | Phase 2 |
-| Library scan flow (picker → scan → insert → display) | Phase 2 |
 | Browse navigation to filtered views | Phase 2 |
-| Playlist create/delete/edit UI | Phase 2 |
-| Player view connected to AudioService | Phase 2 |
-| Mini-player connected to AudioService | Phase 2 |
 | Settings volume wired to AudioService | Phase 2 |
 | Equalizer with real band sliders | Phase 3 |
 | Cover art extraction + display | Phase 3 |
@@ -141,4 +135,3 @@ progress:
 - No `providers/` directory yet — DAOs and AudioService have individual Riverpod providers but no dedicated provider files
 - Library scan runs on main isolate (Phase 4 target: move to isolate)
 - No async/error handling for scan in UI yet
-- Player callbacks completely disconnected (highest priority)
