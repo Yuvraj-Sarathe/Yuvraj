@@ -1,6 +1,12 @@
 # DSA PROGRESS - YUVRAJ SARATHE
 
-Last Updated: January 11, 2026
+Last Updated: September 14, 2026
+
+---
+
+## STATUS: NOT TOUCHED SINCE APRIL 26, 2026
+
+DSA practice has been inactive for ~5 months. The foundation (68 problems, pattern-first methodology) exists but has not been built upon since April 2026.
 
 ---
 
@@ -41,7 +47,7 @@ Last Updated: January 11, 2026
 
 ---
 
-## DSA PROGRESS (JANUARY 2026 UPDATE)
+## DSA PROGRESS (JANUARY 2026 UPDATE) - LAST ACTIVE UPDATE
 
 **68 unique problems solved** (95 total implementations with optimization approaches)
 
@@ -122,11 +128,11 @@ Established December 20, 2025. This fixed acceptance rate and learning speed.
 
 ---
 
-## DSA TARGETS
+## DSA TARGETS (historical - not being actively worked on)
 
-### Phase 2 Target (End of Feb 2026)
+### Phase 2 Target (End of Feb 2026) - NOT ACHIEVED
 
-- 120-150 total DSA problems (starting with ~59)
+- 120-150 total DSA problems (stayed at 68)
 - Medium-easy problems (arrays, strings, basic trees)
 - Proper medium problems (linked lists, trees, basic graphs)
 - Medium + some hard (graphs, DP intro, advanced trees)

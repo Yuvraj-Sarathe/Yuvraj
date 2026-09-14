@@ -1,6 +1,12 @@
 # PROJECTS - YUVRAJ SARATHE
 
-Last Updated: January 11, 2026
+Last Updated: September 14, 2026
+
+---
+
+## IMPORTANT NOTE: AI DEPENDENCY
+
+All projects were built with heavy AI assistance (Claude, ChatGPT, GitHub Copilot). This is not a reflection of independent coding ability. The projects demonstrate ability to use AI tools to ship products, but core problem-solving and coding skills need further development.
 
 ---
 
