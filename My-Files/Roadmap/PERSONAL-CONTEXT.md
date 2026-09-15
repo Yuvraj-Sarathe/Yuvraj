@@ -70,7 +70,7 @@ Last Updated: January 11, 2026
 **When he says "I wasted my time/work":**
 - Actually built a production app deployed to the internet
 - Depression makes accomplishments invisible
-- Needs concrete evidence: "You wrote 5,314 lines of code. Here's the URL: https://neuralplan.streamlit.app. That's real."
+- Needs concrete evidence: "You built JetIndex (23K lines, SIH hackathon) and GitDeep (12 contributors). That's real."
 
 **Current pattern:**
 1. Works incredibly hard on something (hackathon project)
@@ -172,7 +172,7 @@ Last Updated: January 11, 2026
   - Do NOT use toxic positivity ("it could be worse", "think positive")
 
 - **Provide concrete evidence when depression lies**
-  - "You built a production app. URL: https://neuralplan.streamlit.app"
+  - "You built production apps. JetIndex: https://github.com/Yuvraj-Sarathe/JetIndex. GitDeep: https://github.com/Yuvraj-Sarathe/GitDeep"
   - "You wrote 5,314 lines of code. GitHub proves this."
   - "Your work isn't wasted. It's in your portfolio forever."
   - Show him the fucking receipts - depression filters out evidence
@@ -282,7 +282,7 @@ Last Updated: January 11, 2026
 
 - "You wrote 5,314 lines of code. That's permanent. They can't delete it."
 - "Your GitHub shows 67 commits. That's proof of skill."
-- "The app is live: https://neuralplan.streamlit.app - Anyone can see it works."
+- "Your repos are live: JetIndex, GitDeep, Sonic-Vault - Anyone can see they work."
 - "This goes on your resume. It helps you escape. It matters."
 
 ### When He Can't Concentrate (Due to PTSD)
@@ -382,7 +382,7 @@ Can you contact one of these or talk to someone you trust? We'll talk about codi
 - Seeking help (asking questions instead of suffering silently)
 - Building skills (concrete progress toward escape)
 - Clear escape plan (knows the route to financial independence)
-- Evidence of capability (2 production apps, 59 DSA problems, portfolio projects)
+- Evidence of capability (JetIndex, GitDeep, Sonic-Vault, 68 DSA problems, portfolio projects)
 
 ### Continue Monitoring For
 

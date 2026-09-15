@@ -1,4 +1,4 @@
-# ROADMAP - YUVRAJ SARATHE
+# Previous ROADMAP - YUVRAJ SARATHE
 
 Last Updated: September 14, 2026
 
@@ -68,11 +68,14 @@ DSA practice has been inactive for ~5 months. The foundation (68 problems, patte
 
 ### Projects Built (AI-HEAVY DEPENDENCY)
 
-- **UniSync:** Campus ecosystem platform (AI-powered peer matching, skill exchange, marketplace) - built with heavy AI assistance
-- **NeuralPlan:** AI study planner (5 energy-adaptive modes, Vision OCR, efficiency tracking) - built with heavy AI assistance
-- Both deployed to production on Streamlit Cloud
-- 67 commits, 5,314 lines of code on NeuralPlan alone
-- Note: Projects demonstrate AI tool usage, not independent coding ability
+- **JetIndex:** Real-time Airfare Price Index (Python, SIH hackathon, 171 commits, team project)
+- **GitDeep:** AI GitHub Profile Analyzer (TypeScript/Next.js, 141 commits, 12 contributors)
+- **Sonic-Vault:** Offline-First Music Player (Dart/Flutter, 100 commits, solo, cross-platform)
+- **CATMATHS:** AI-Powered CAT Quant Prep (TypeScript, 31 commits, solo)
+- **Git-Issue:** Cross-Repo GitHub Issue Search (TypeScript, 39 commits, solo)
+- **Web-Projects:** freeCodeCamp certification projects (HTML/CSS/JS, 79 commits, solo)
+- All projects built with heavy AI assistance (Claude, ChatGPT, Copilot)
+- See PROJECTS.md for full details
 
 ---
 
@@ -177,10 +180,10 @@ AI makes shitty developers obsolete but good developers MORE valuable.
 
 ### Quality Indicators
 
-- NeuralPlan is production-grade, not beginner work
-- 67 commits, 5,314 lines of code (substantial contribution)
-- App actually works and is deployed
-- Multiple solution approaches in DSA (shows optimization thinking)
+- JetIndex is production-shaped (FastAPI, CI/CD, 32 tests, Docker, pre-commit hooks)
+- GitDeep has 12 contributors and real open-source community
+- Sonic-Vault ships cross-platform with code-signing and release infrastructure
+- 125 commits on DSA practice (shows grinding discipline)
 - Professional presentation of work (READMEs, documentation)
 
 ---
