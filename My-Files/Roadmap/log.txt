@@ -1,0 +1,123 @@
+=====================================================================
+YUVRAJ'S LOG
+=====================================================================
+
+HOW TO USE (read once)
+- Fill in ONE entry every day before you sleep. It takes about a minute.
+- Copy the DAILY TEMPLATE below, paste it at the bottom of the ENTRIES
+  section, and fill it in. Newest entry goes at the bottom.
+- Write numbers, not feelings. If you don't know a number, write "?"
+  and keep going. A rough number beats an empty field.
+- "Real work" means hours actually working, breaks excluded.
+- A bad day still gets an entry. Type: floor is a fine answer.
+- Every Sunday night, fill in the WEEKLY REVIEW.
+- At the start of a chat with Claude, attach or paste this file and
+  say "check-in".
+
+TYPE VALUES
+  normal      = regular day
+  floor       = only the 40-minute minimum (family, festival, sick, etc.)
+  off         = planned rest
+  college     = heavy college day (assignment, exam, practical)
+  exam        = exam week
+
+=====================================================================
+DAILY TEMPLATE  (copy from here)
+---------------------------------------------------------------------
+Date: YYYY-MM-DD (Day)
+Type: normal / floor / off / college / exam
+Real work hours: __
+DSA: __ problems (new __ / re-solved __) | topic: ______ | total solved: __
+Learn/Build: ______ | hours: __
+Org: ______ | hours: __
+Mini-project: ______ | hours: __
+Game: played? y/n | __:__ to __:__ | stopped on time? y/n
+Checks: DSA started by 7:30 y/n | lights out by 12:00 y/n
+Worked: ______
+Stuck: ______
+Tomorrow (max 3):
+  1.
+  2.
+  3.
+Energy (1-5, optional): _
+---------------------------------------------------------------------
+WEEKLY REVIEW  (copy every Sunday night)
+---------------------------------------------------------------------
+Week of: YYYY-MM-DD to YYYY-MM-DD
+Total real work hours: __   (minimum 25; floor weeks 12)
+Days logged: __ / 7      Floor days: __
+DSA total at end of week: __      New this week: __
+Checkpoint status: on time / late by __ days / cut scope
+Game sessions that ended on time: __ / __
+Biggest win:
+Biggest miss:
+One change for next week (only one):
+Update 03-current-state.md? y/n
+---------------------------------------------------------------------
+MONTHLY REVIEW  (copy on the last day of the month)
+---------------------------------------------------------------------
+Month: ______
+DSA total: __     SQL queries/lessons done: __
+Shipped (projects, pushes, posts):
+Applications sent: __
+Hours per week (average): __
+What I'll change next month:
+(end of template)
+
+=====================================================================
+ENTRIES  (newest at the bottom)
+=====================================================================
+
+---------------------------------------------------------------------
+Date: 2026-11-03 (Tue)   [backfilled from chat, fill in the "?"]
+Type: normal
+Real work hours: ?
+DSA: ? problems (new 0 / re-solved ?) | topic: Basic Maths, with optimal solutions | total solved: 68
+Learn/Build: ? | hours: ?
+Org: ? | hours: ?
+Mini-project: ? | hours: ?
+Game: ?
+Checks: ?
+Worked: Revised all Basic Maths problems and their optimal solutions.
+Stuck: Two club interviews (frontend roles) rejected. Couldn't answer
+  CORS, WebSockets, webhooks or DOM questions because projects were AI-built.
+Tomorrow (max 3):
+  1. Recursion revision
+  2. Java exceptions notes
+  3. CORS concept
+
+---------------------------------------------------------------------
+Date: 2026-11-04 to 2026-11-06   [backfilled from chat, one combined entry]
+Type: normal
+Real work hours: ?
+DSA: ? problems | topic: Recursion, Hashing (some skipped, some better solutions added); Patterns only where worth it | total solved: 68
+Learn/Build: CORS and webhooks understood (no code); SQLBolt lessons 1-6; Java exceptions and collections notes in OOPM-in-Java folder (org repo) | hours: ?
+Org: OOPM-in-Java folder | hours: ?
+Mini-project: showcase happened (date: ?); team told to add an authentication/verification layer; a teammate owns it | hours: ?
+Game: ?
+Checks: ?
+Worked: Finished everything planned for Nov 3-6. Found takeuforward gaps:
+  4 basic arrays, 8 basic strings, 3 more basic hashing before Sorting.
+Stuck: nothing reported
+Tomorrow (max 3):
+  1. 4 basic array problems + 3 basic hashing problems
+  2. Org Phase 1 (README, Start Here, CONTRIBUTING, issue templates)
+  3. Spring Boot setup dry run (Steps 0-5 of the guide)
+
+---------------------------------------------------------------------
+Date: 2026-11-07 (Sat)
+Type:
+Real work hours:
+DSA:
+Learn/Build:
+Org:
+Mini-project:
+Game:
+Checks:
+Worked:
+Stuck:
+Tomorrow (max 3):
+  1.
+  2.
+  3.
+Energy (1-5, optional):
