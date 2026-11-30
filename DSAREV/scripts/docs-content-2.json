@@ -1,0 +1,218 @@
+{
+  "Basics/Basic Recursion/String_Palindrome.java": {
+    "statement": ["A phrase is a palindrome if, after converting all uppercase letters to lowercase and removing all non-alphanumeric characters, it reads the same forward and backward. Given a string s, return true if it is a palindrome — solved with recursion instead of a loop.", "Example: \"A man, a plan, a canal: Panama\" → true; \"race a car\" → false. (The iterative two-pointer version lives in Basics/Basic Strings/PalindromeString.java.)"],
+    "approach": []
+  },
+  "Basics/Basic Hashing/BothcaseAlphabet.java": {
+    "statement": ["Given a string s, precompute the frequency of every character (uppercase, lowercase, anything ASCII) so that each \"how many times does character c appear?\" query is answered instantly.", "This is the hashing warm-up: one O(n) counting pass over a fixed 256-slot array, then O(1) per query for any number of queries."],
+    "approach": ["Hash array of size 256 indexes every possible char value directly — hash[s.charAt(i)]++ during the constructor.", "query(c) is just a lookup: return hash[c]. No map, no searching.", "O(n) precompute + O(1) per query; O(256) space regardless of input length."]
+  },
+  "Basics/Basic Hashing/Duplicate.java": {
+    "statement": ["Given an integer array nums, return true if any value appears at least twice in the array, and false if every element is distinct.", "Example: [1, 2, 3, 1] → true (1 appears twice); [1, 2, 3, 4] → false."],
+    "approach": ["HashSet of seen values: walk the array, and before adding each number check if it's already there.", "First repeat found → return true immediately; a clean pass means all distinct → false.", "One pass, O(n) time, O(n) set space."]
+  },
+  "Basics/Basic Hashing/Find_All_Numbers_Disappeared_in_an_Array.java": {
+    "statement": [],
+    "approach": ["Put every value into a HashSet, then sweep 1..n and collect the numbers the set does NOT contain — those are the disappeared ones.", "The constraint values[i] ∈ [1, n] is what makes the range sweep meaningful.", "O(n) time + O(n) space. The commented 'Better' variant swaps the set for a boolean exist[] array — same idea, less boxing. (The optimal O(1)-space trick marks visited indices by negating nums[value-1], worth knowing.)"]
+  },
+  "Basics/Basic Hashing/Freq_of_2nd_Most_Element.java": {
+    "statement": ["Given an array of integers, find the element with the SECOND highest frequency. If no such element exists (all elements occur the same number of times, or fewer than 2 distinct frequencies), return -1.", "Example: [5, 5, 5, 3, 3, 1] → 3 (5 has frequency 3 — first; 3 has frequency 2 — second). [1, 2, 2, 3, 3, 3] → 2. [7, 7, 7, 7] → -1."],
+    "approach": ["Count frequencies with a HashMap (element → count).", "Single pass over the map entries maintaining maxFreq/maxEle and secondFreq/secondEle: a new champion demotes the old champion to second; anything between second and max becomes second.", "Ties on the second slot break toward the smaller element. secondFreq == 0 at the end means no second frequency exists → -1. O(n) time, O(u) map space."]
+  },
+  "Basics/Basic Hashing/FrequencySum.java": {
+    "statement": ["Given an array of integers, return the sum of the HIGHEST and LOWEST frequency among its elements.", "Example: [1, 2, 2, 3, 3, 3] → max frequency 3 (for 3) + min frequency 1 (for 1) = 4. [5, 5, 5, 5] → 4 + 4 = 8. [1, 2, 3] → 1 + 1 = 2."],
+    "approach": ["Build the frequency map in one pass.", "Sweep the map's VALUES (not keys) tracking maxFreq and minFreq.", "Return maxFreq + minFreq. O(n) time, O(u) space; empty/null array returns 0."]
+  },
+  "Basics/Basic Hashing/Frequency_of_each_element_in_the_array.java": {
+    "statement": ["Given an array, find the number of occurrences of each distinct element — return them as a map of element → frequency.", "Example: [1, 2, 2, 3, 3, 3] → {1: 1, 2: 2, 3: 3}. This is the counting-hashing reference demo (prints/returns the full frequency table)."],
+    "approach": []
+  },
+  "Basics/Basic Hashing/Frequency_of_most_frequent_element.java": {
+    "statement": [],
+    "approach": ["One HashMap counting pass, then a single sweep over its entries tracking both extremes at once.", "Highest: count > maxFreq, ties broken toward the SMALLER element (count == maxFreq && element < maxEle).", "Lowest: same pattern with minFreq, also tie-breaking to the smaller element. Returns [maxEle, minEle] — order matters for the tests."]
+  },
+  "Basics/Basic Hashing/Intersection_of_Arrays.java": {
+    "statement": [],
+    "approach": ["Set1 holds every distinct value of nums1 (dedup for free).", "Walk nums2: any value already in set1 goes into set2 — set2 stays unique because it's a set, so no result-dedup pass is needed.", "Copy set2 into an int[] and return. O(n + m) time, O(n + m) space. (Follow-up to try: O(n) space with one set + in-place compaction.)"]
+  },
+  "Basics/Basic Hashing/LowecaseAlphabetHashing.java": {
+    "statement": ["Given a string of lowercase letters, precompute how many times each character occurs so every \"count of character c\" query is O(1).", "The lowercase-letters-only version of the hashing warm-up: the count lives in a fixed array indexed by the character's ASCII code, so 'a' maps to slot 97 and 'z' to 122."],
+    "approach": ["precompute(s) bumps hash[s.charAt(i)]++ once per character — direct ASCII indexing, no 26-offset arithmetic needed.", "getCharacterCount(c) reads the slot in O(1).", "O(n) precompute + O(1) per query; fixed-size array (declared 256 to keep indexing trivial)."]
+  },
+  "Basics/Basic Hashing/Majority_Element.java": {
+    "statement": [],
+    "approach": ["Count each element with a HashMap as you walk the array, and compare its count against majorityCount = nums.length / 2 right away.", "The moment any count exceeds n/2, return that element — early exit, no second pass needed.", "Guaranteed to exist by the problem, so the trailing return -1 is unreachable. O(n) time, O(u) space. (Boyer–Moore voting does it in O(1) space — the natural follow-up.)"]
+  },
+  "Basics/Basic Hashing/NumberHashing.java": {
+    "statement": ["Given an array of integers where every value is bounded in [0, 12], build its frequency table: a 13-slot array where hash[v] equals how many times value v appears.", "Example: [1, 2, 2, 3] → [0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] (slot 0 has 0, slot 1 has one 1, slot 2 has two 2s, slot 3 has one 3)."],
+    "approach": ["The value IS the index — no map needed when the range is small and known: hash[arr[i]] += 1 in one pass.", "Return the whole 13-slot array; queries are then free lookups.", "O(n) time, O(13) = O(1) space. This is the number version of the character-hashing pattern."]
+  },
+  "Basics/Basic Hashing/Ransom_Note.java": {
+    "statement": [],
+    "approach": ["Early exit: a note longer than the magazine can never be built.", "Count magazine letters into a 26-slot hash (c - 'a' indexing).", "Consume the note letter by letter: a slot at 0 means the magazine ran out of that letter → false; otherwise decrement. Surviving all letters → true. O(n + m) time, O(26) space."]
+  },
+  "Basics/Basic Hashing/SingleNumber.java": {
+    "statement": ["Given a non-empty array where every element appears twice except one, find that single one. HashMap-counting version (LeetCode 136).", "Example: [2, 2, 1] → 1; [4, 1, 2, 1, 2] → 4; [1] → 1."],
+    "approach": ["First pass: count every number into a HashMap.", "Second pass: the first number whose count is 1 is the answer — returning the first keeps input order.", "O(n) time, O(n) space. The classic O(1)-space answer is XOR-ing everything (pairs cancel, the single number survives) — worth doing next."]
+  },
+  "Basics/Basic Hashing/Two_Sum.java": {
+    "statement": [],
+    "approach": ["Single pass with a value → index map: for each nums[i], compute complement = target - nums[i] and check the map BEFORE inserting.", "Hit → return [map.get(complement), i]; miss → put(nums[i], i) and move on.", "Checking before inserting is what forbids using the same element twice. O(n) time, O(n) space; returns [] when no pair exists (guaranteed not to happen on LeetCode)."]
+  },
+  "Basics/Basic Hashing/Word_Pattern.java": {
+    "statement": [],
+    "approach": ["Split s into words; length mismatch with the pattern is an instant false.", "The trick: ONE map keyed by Object holds both letters and words, and map.put returns the PREVIOUS value for that key. Putting pattern.charAt(i) and word[i] at the same position i: if their previous values differ (including one being null), the bijection is broken.", "Both puts returning the same previous value (or both null on first sight) means consistent mapping — continue. O(n) time, O(p + w) space."]
+  },
+  "Basics/Basic Maths/Array_Operations/AP.java": {
+    "statement": ["Given an array of integers, return true if the elements can be REARRANGED to form an arithmetic progression — a sequence where the difference between consecutive elements is constant.", "Example: [3, 5, 1] → true (rearranged: 1, 3, 5, common difference 2); [1, 2, 4] → false; arrays with ≤ 2 elements are always true."],
+    "approach": ["Sort the array — the candidate AP order is just sorted order.", "Fix diff = arr[1] - arr[0], then verify every consecutive pair matches it.", "First mismatch → false; full pass → true. O(n log n) for the sort, O(1) extra."]
+  },
+  "Basics/Basic Maths/Array_Operations/Closest_Number_to_Zero.java": {
+    "statement": ["Given an integer array nums, return the number closest to zero. If two numbers are equally close (like -1 and 1), return the POSITIVE one.", "Example: [-4, -2, 1, 4, 8] → 1; [2, -1, 1] → 1 (tie between -1 and 1 → positive wins); [-3] → -3."],
+    "approach": ["Track a closest candidate; a new number wins when its absolute value is strictly smaller.", "On an exact tie of |values|, Math.max picks the positive one — which also keeps the current winner when the candidate itself is already positive.", "Single pass, O(n) time, O(1) space."]
+  },
+  "Basics/Basic Maths/Array_Operations/DuplicateB.java": {
+    "statement": ["Given an integer array, check whether any value appears twice — using the brute-force SORT baseline: sort the array, then duplicates must sit next to each other.", "Example: [1, 2, 3, 1] → true; [1, 2, 3, 4] → false."],
+    "approach": ["Arrays.sort first (O(n log n)) — after sorting, equal values are adjacent.", "One pass comparing nums[i] == nums[i-1].", "O(n log n) time, O(1) space — correct but deliberately the slow variant; see DuplicateO for the HashSet O(n) version."]
+  },
+  "Basics/Basic Maths/Array_Operations/DuplicateO.java": {
+    "statement": ["Given an integer array, check whether any value appears twice — the optimized HashSet version of the duplicate check.", "Example: [1, 2, 3, 1] → true; [1, 2, 3, 4] → false; [1, 1, 1, 3, 3, 4, 3, 2, 4, 2] → true."],
+    "approach": ["The whole loop body is if (!set.add(num)) return true — Set.add returns false when the element was already present, so insert-and-check collapse into one call.", "First collision → true; clean pass → false.", "O(n) time, O(n) space — the optimal comparison-based answer (vs the sorted baseline in DuplicateB)."]
+  },
+  "Basics/Basic Maths/Array_Operations/Plus1.java": {
+    "statement": ["A number is stored as an array of its decimal digits, most significant first. Add one to the number and return the resulting digit array.", "Example: [1, 2, 3] → [1, 2, 4]; [9] → [1, 0]; [9, 9, 9] → [1, 0, 0, 0] (the only case that grows the array)."],
+    "approach": ["Walk from the last digit toward the front: a digit < 9 just increments and you're done — no carry can propagate past it.", "A 9 becomes 0 and the carry moves left; if the loop exhausts every digit, ALL were 9 → the result is 1 followed by zeros: allocate length+1, set result[0] = 1.", "One pass, O(n) time; O(1) extra except the all-nines case."]
+  },
+  "Basics/Basic Maths/Array_Operations/Square_of_SortedArray.java": {
+    "statement": ["Given an integer array nums sorted in non-decreasing order (possibly with negatives), return an array of the squares of each number, also sorted in non-decreasing order. This file is the square-then-sort baseline.", "Example: [-4, -1, 0, 3, 10] → [0, 1, 9, 16, 100]; [-7, -3, 2, 3, 11] → [4, 9, 9, 11]."],
+    "approach": ["Square every element into an ArrayList, then Collections.sort it.", "Correct but ignores the input's sortedness — O(n log n) instead of O(n).", "The two-pointer O(n) version lives in Square_of_SortedArray_OP.java: the biggest squares come from the array's two ENDS."]
+  },
+  "Basics/Basic Maths/Array_Operations/Square_of_SortedArray_OP.java": {
+    "statement": ["Given an integer array nums sorted in non-decreasing order (possibly with negatives), return the squares of each number sorted non-decreasingly — in O(n) with two pointers.", "Example: [-4, -1, 0, 3, 10] → [0, 1, 9, 16, 100]; [-7, -3, 2, 3, 11] → [4, 9, 9, 11]."],
+    "approach": ["Key fact: after squaring, the LARGEST values sit at the two ends of the original array (big positive on the right, big negative on the left).", "Compare |nums[l]|² vs |nums[r]|², drop the winner into sqr[i] filling from the BACK, and advance that side's pointer.", "Filling largest-to-smallest from the end means no post-sort. O(n) time, O(n) output space."]
+  },
+  "Basics/Basic Maths/Divisors/Divisors.java": {
+    "statement": ["Given a positive integer n, return ALL of its divisors as a sorted array — using the √n pairing trick instead of scanning 1..n.", "Example: 36 → [1, 2, 3, 4, 6, 9, 12, 18, 36]; 1 → [1]; 12 → [1, 2, 3, 4, 6, 12]."],
+    "approach": ["Loop i only up to √n: whenever i divides n, BOTH i and n/i are divisors — two for the price of one.", "Skip the duplicate when i == n/i (perfect squares, e.g. 6 for 36).", "Sort the collected list at the end since pairs arrive out of order. O(√n) time + O(d log d) sort."]
+  },
+  "Basics/Basic Maths/Divisors/DivisorsOP.java": {
+    "statement": ["Given a positive integer n, print all of its divisors — the naive baseline that simply tries every number from 1 to n.", "Example: n = 12 prints \"1 2 3 4 6 12\". Runs its own main (no stdin)."],
+    "approach": ["For i in 1..n, print i when n % i == 0 — every candidate checked.", "O(n) time, O(1) space. Compare with Divisors.java in the same folder: pairing i with n/i does the same job in O(√n)."]
+  },
+  "Basics/Basic Maths/Divisors/PerfectNumber.java": {
+    "statement": ["A perfect number equals the sum of its proper divisors (divisors excluding itself). Given num, return true if it is perfect.", "Example: 28 → true (1 + 2 + 4 + 7 + 14 = 28); 6 → true (1 + 2 + 3); 12 → false. The naive version: scan every i from 1 to num-1."],
+    "approach": ["Collect every i < num with num % i == 0 into a set (the proper divisors).", "Sum the set and compare with num.", "O(n) time — correct but slow; PerfectNumberOP.java does the same with √n pairing. (Fun fact: no odd perfect number is known.)"]
+  },
+  "Basics/Basic Maths/Divisors/PerfectNumberOP.java": {
+    "statement": ["A perfect number equals the sum of its proper divisors. Given num, return true if it is perfect — the optimized √n-pairing version.", "Example: 28 → true; 6 → true; 12 → false; num ≤ 1 → false."],
+    "approach": ["Start sum at 1 (1 always divides, and num itself is excluded), then loop i from 2 while i*i <= num.", "Each hit contributes the PAIR i and num/i — skipping the duplicate when i*i == num.", "O(√n) time, O(1) space; compare with the O(n) baseline in PerfectNumber.java."]
+  },
+  "Basics/Basic Maths/Divisors/Ugly_Number.java": {
+    "statement": ["An ugly number is a positive integer whose only prime factors are 2, 3 or 5. Given n, return true if n is ugly.", "Example: 6 → true (2·3); 14 → false (has prime factor 7); 1 → true (no prime factors at all); n ≤ 0 → false."],
+    "approach": ["Repeatedly divide out 2, then 3, then 5 while divisible — each factor peeled off completely before the next.", "Whatever survives has no factors of 2/3/5 left; if it's 1, the number was pure 2·3·5 product.", "O(log n) divisions (each division at least halves... well, thirds the number), O(1) space."]
+  },
+  "Basics/Basic Maths/HCF_LCM/HCF.java": {
+    "statement": ["Find the HCF (GCD) of two numbers using the recursive Euclidean algorithm: HCF(a, b) = HCF(b, a mod b).", "Example: HCF(48, 18): 48 % 18 = 12 → HCF(18, 12); 18 % 12 = 6 → HCF(12, 6); 12 % 6 = 0 → HCF(6, 0) = 6. HCF(x, 0) = x."],
+    "approach": ["Base cases: b == 0 returns a (and a == 0 returns b) — dividing by zero remainder terminates the chain.", "Recursive step: findHcf(b, a % b) — the remainder strictly shrinks min(a, b), giving O(log min(a, b)) depth.", "Why it works: any common divisor of a and b also divides a % b, so the GCD is preserved by the reduction."]
+  },
+  "Basics/Basic Maths/HCF_LCM/LCM.java": {
+    "statement": ["Find the LCM (least common multiple) of two numbers by brute force: step through multiples of the larger number until one is divisible by the smaller.", "Example: LCM(4, 6) → 12; LCM(3, 5) → 15; LCM(12, 18) → 36."],
+    "approach": ["Only multiples of max(a, b) can be the LCM, so step i by max each time — checking i % min == 0.", "Loop is bounded by a*b, where the LCM definitely exists (the product is always a common multiple).", "O(min(a, b)) checks worst case; LCM2.java replaces this with the one-line formula (a·b)/HCF."]
+  },
+  "Basics/Basic Maths/HCF_LCM/LCM2.java": {
+    "statement": ["Find the LCM of two numbers with the identity LCM(a, b) × HCF(a, b) = a × b — so LCM = (a × b) / HCF, computed via recursive Euclidean HCF.", "Example: LCM(4, 6) → 24 / 2 = 12; LCM(3, 5) → 15; LCM(12, 18) → 216 / 6 = 36."],
+    "approach": ["hcf() is the one-liner Euclidean recursion: (b == 0) ? a : hcf(b, a % b).", "findLcm = (a * b) / hcf(a, b) — divide by the HCF to remove the shared factor counted twice.", "O(log min(a, b)) total — the optimal pair to the brute-force LCM.java."]
+  },
+  "Basics/Basic Maths/Miscellaneous/Excel_Column.java": {
+    "statement": ["Given an Excel column title like \"A\", \"AB\", \"ZY\", return its 1-based column number: A=1, B=2, ..., Z=26, AA=27, AB=28, ZY=701. This is base-26 with digits 1..26 (no zero digit!).", "Example: \"A\" → 1; \"AB\" → 28; \"ZY\" → 701."],
+    "approach": ["Treat the title as a base-26 number read left to right: result = result * 26 + digit.", "Digit value = char - 64 ('A' = 65 → 1, 'Z' = 90 → 26) — the classic Excel quirk is that digits run 1..26, not 0..25, so no off-by-one correction is needed in this direction.", "One pass, O(len) time, O(1) space."]
+  },
+  "Basics/Basic Maths/Miscellaneous/Expo.java": {
+    "statement": ["Compute x raised to the power n (x^n), where n can be negative. This file ships the one-line Math.pow(x, n) answer, with the hand-rolled iterative binary exponentiation kept commented right below it.", "Example: 2.0^10 → 1024.0; 2.0^-2 → 0.25; anything^0 → 1.0."],
+    "approach": ["Active code: return Math.pow(x, n) — the library call, O(1) from your perspective.", "The commented version is the real technique: square-when-even / multiply-when-odd loop (n halves each round → O(log n) multiplications), with a negative-n flip to 1/ans at the end.", "Compare with Basics/Basic Recursion/Pow.java which does the same binary exponentiation recursively."]
+  },
+  "Basics/Basic Maths/Miscellaneous/Fact_Zeroes.java": {
+    "statement": ["Given an integer n, return the number of trailing zeroes in n! (n factorial). You must not compute the factorial — it overflows fast.", "Example: 3! = 6 → 0 zeroes; 5! = 120 → 1; 25! → 6 (ten multiples of 5 contribute, and 25 contributes an extra 5)."],
+    "approach": ["Trailing zeroes come from factor 10 = 2 × 5, and 5s are always scarcer — so count fives.", "Legendre's formula: n/5 + n/25 + n/125 + ... The loop does exactly that: n /= 5 then count += n, repeating while n >= 5.", "O(log₅ n) time, O(1) space — no factorial ever computed."]
+  },
+  "Basics/Basic Maths/Miscellaneous/PivotInt.java": {
+    "statement": ["Find the pivot integer x of n: the value where the sum of 1..x equals the sum of x..n. Return x, or -1 if no pivot exists.", "Example: n = 8 → 6 (1+2+3+4+5+6 = 21 = 6+7+8); n = 1 → 1; n = 4 → -1."],
+    "approach": ["Set x(x+1)/2 = n(n+1)/2 − x(x−1)/2; the x terms collapse to x² = n(n+1)/2 — the pivot exists iff the total sum is a PERFECT SQUARE.", "So: totalSum = n(n+1)/2, take x = (int) Math.sqrt(totalSum), verify x*x == totalSum.", "O(1) arithmetic — no loops at all. Beware overflow for huge n (use long if the constraint grows)."]
+  },
+  "Basics/Basic Maths/Miscellaneous/Power2.java": {
+    "statement": ["Given an integer n, return true if it is a power of two (n = 2^k for some k ≥ 0), false otherwise.", "Example: 1 → true (2⁰); 16 → true (2⁴); 3 → false; n ≤ 0 → false."],
+    "approach": ["Reject non-positive input, then keep dividing by 2 while even.", "Reaching exactly 1 means every factor was a 2 → true; any odd remainder > 1 means a foreign prime factor → false.", "O(log₂ n) divisions, O(1) space. (Bit-trick upgrade: n > 0 && (n & (n-1)) == 0 — a power of two has exactly one set bit.)"]
+  },
+  "Basics/Basic Maths/Miscellaneous/Power3.java": {
+    "statement": ["Given an integer n, return true if it is a power of three (n = 3^k for some k ≥ 0), false otherwise.", "Example: 27 → true (3³); 0 → false; 9 → true (3²); n ≤ 0 → false."],
+    "approach": ["Same divide-out pattern as Power2 but with base 3: reject non-positive, divide while n % 3 == 0.", "n == 1 at the end → pure power of three.", "O(log₃ n) time, O(1) space. (No single-bit trick exists for 3 — another option is looping over powers, or the 3^19 divides-max-int check.)"]
+  },
+  "Basics/Basic Maths/Miscellaneous/SQRT.java": {
+    "statement": ["Given a non-negative integer x, compute and return its integer square root — floor(√x) — WITHOUT using Math.sqrt or any built-in exponent. Newton's method version.", "Example: x = 4 → 2; x = 8 → 2 (since √8 ≈ 2.83 truncates); x = 0 → 0."],
+    "approach": ["Newton's iteration r = (r + x/r) / 2 repeatedly averages the guess with x/guess — it converges quadratically toward √x.", "Loop while r*r > x (long arithmetic guards the multiplication); the first r with r² ≤ x is the floor of the root.", "O(log x) iterations, O(1) space. Using (int) Math.sqrt(x) directly is, as the file's own comment says, cheating!"]
+  },
+  "Basics/Basic Maths/Miscellaneous/Unique_char.java": {
+    "statement": ["Given a string, return the index of its FIRST non-repeating character, or -1 if none exists. This is the naive indexOf/lastIndexOf version.", "Example: \"leetcode\" → 0 ('l' occurs once); \"loveleetcode\" → 2 ('v' is the first unique); \"aabb\" → -1."],
+    "approach": ["For each position i, char c is unique iff str.indexOf(c) == str.lastIndexOf(c) — its first and last occurrence coincide.", "Return the first such i.", "O(n²) worst case (two full scans per character) — Unique_char_O.java in the same folder does it in O(n) with a frequency array."]
+  },
+  "Basics/Basic Maths/Miscellaneous/Unique_char_O.java": {
+    "statement": ["Given a string, return the index of its FIRST non-repeating character, or -1 if none exists — the optimized frequency-array version.", "Example: \"leetcode\" → 0; \"loveleetcode\" → 2; \"aabb\" → -1."],
+    "approach": ["Pass 1: count every character into occ[128] (direct ASCII indexing).", "Pass 2: walk the string again and return the first index whose character's count is 1.", "O(n) time, O(128) space — the two-pass pattern that replaces the naive per-character double scan."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Add_Digits.java": {
+    "statement": ["Given an integer num, repeatedly add its digits until a single digit remains (the digital root), and return it.", "Example: 38 → 3 + 8 = 11 → 1 + 1 = 2, so the answer is 2. num = 0 → 0; num = 9 → 9."],
+    "approach": ["The digital root has a closed form in mod 9: dr(n) = 0 if n == 0, 9 if n % 9 == 0, else n % 9.", "That's the entire implementation — three branches, no loop, O(1).", "Why it works: 10 ≡ 1 (mod 9), so every number is congruent to the sum of its digits — the comment in the file says exactly that."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Armstrong_Number.java": {
+    "statement": ["An Armstrong number equals the sum of the CUBES of its digits. Given n, check whether it is one.", "Example: 153 → true (1³ + 5³ + 3³ = 1 + 125 + 27 = 153); 154 → false; 371 → true."],
+    "approach": ["Peel digits with % 10 and / 10, cubing each into a running sum.", "Compare the digit-cube sum with the saved original (temp) — equality is the Armstrong property.", "O(digits) time, O(1) space."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Count_Digits.java": {
+    "statement": ["Given a positive integer, count how many digits it has.", "Example: 123 → 3; 7 → 1; 9482 → 4."],
+    "approach": ["Keep dividing by 10; each division removes the last digit, so the number of divisions equals the digit count.", "The file's own comment notes the shortcut: count == log₁₀(n) + 1.", "O(digits) = O(log₁₀ n) time, O(1) space."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Count_the_Digits_that_Divide_a_Number.java": {
+    "statement": ["Given an integer num, count how many of its digits divide num evenly (leave remainder 0). Digits that are 0 don't count as divisors.", "Example: 7 → 1 (just 7); 121 → 2 (1 and 1 divide, 2 doesn't); 1248 → 4 (every digit divides it)."],
+    "approach": ["Keep the original in temp (the loop destroys num), peel digits with % 10.", "Count d when d != 0 && temp % d == 0 — the zero-digit guard is mandatory or you'd divide by zero.", "O(digits) time, O(1) space."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/HappyNumber.java": {
+    "statement": ["A happy number eventually reaches 1 when you repeatedly replace it with the sum of the squares of its digits. Unhappy numbers fall into a cycle instead. Given n, return true if it is happy — HashSet cycle-detection version.", "Example: 19 → true (1²+9²=82 → 68 → 100 → 1); 1 → true; 2 → false."],
+    "approach": ["Iterate n → sum of squared digits, storing every value seen in a HashSet.", "Reach 1 → happy. Re-encounter a value already in the set → the sequence is looping and can never reach 1 → false.", "The set detects the cycle without Floyd's tortoise-and-hare. O(log n) amortized per step; HappyNumberOptimized.java does it in O(1) space using the known 4-cycle."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/HappyNumberOptimized.java": {
+    "statement": ["A happy number eventually reaches 1 under the replace-with-sum-of-squared-digits operation. Given n, return true if it is happy — O(1)-space version that exploits the known cycle.", "Example: 19 → true; 1 → true; 2 → false."],
+    "approach": ["Key fact: EVERY unhappy number's cycle contains 4 — so looping until n is 1 or 4 decides happiness without any visited set.", "Each iteration replaces n with the digit-square sum (the same % 10 / * / 10 peeling).", "n == 1 → true, n == 4 → false. Same time complexity as the set version, zero extra space."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Number_Reversed.java": {
+    "statement": ["Given a signed 32-bit integer x, return x with its digits reversed. If reversing overflows the 32-bit range, return 0.", "Example: 123 → 321; -123 → -321; 1534237469 → 0 (reversed would exceed Integer.MAX_VALUE)."],
+    "approach": ["Remember the sign, work with Math.abs(x), peel digits with % 10 building rev = rev * 10 + rem.", "OVERFLOW GUARD before each multiply: if rev > Integer.MAX_VALUE / 10, or rev == MAX/10 and the next digit > 7, the result can't fit → return 0.", "Re-apply the sign at the end. O(digits) time, O(1) space. (Slick alternative: do everything in long and check the final value against the int range.)"]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Palindrome.java": {
+    "statement": ["Given an integer x, return true if x reads the same forwards and backwards (a palindrome number). Negative numbers are never palindromes because of the minus sign.", "Example: 121 → true; -121 → false (121- backwards); 10 → false (01)."],
+    "approach": ["Instant false for x < 0.", "Reverse x into rev with the % 10 / * 10 peel, keeping the original in temp.", "temp == rev decides it. O(digits) time, O(1) space. (Optimal variant: reverse only HALF the number and compare halves — avoids any overflow question entirely.)"]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Self_Dividing_number.java": {
+    "statement": ["A self-dividing number is divisible by EVERY one of its digits, and contains no digit 0. Given a range [left, right], return all self-dividing numbers in it as a list.", "Example: [1, 22] → [1, 2, 3, 4, 5, 6, 8, 9, 11, 12, 15, 22]; [47, 85] → [48, 55, 66, 88]. Note: 128 qualifies (128 % 1 = 0, % 2 = 0, % 8 = 0)."],
+    "approach": ["Sweep every i in the range, delegating to isSelfDividing(i).", "isSelfDividing peels digits with % 10: any digit == 0 or i % digit != 0 disqualifies immediately.", "O((right − left + 1) × digits) time, O(1) extra beyond the output list."]
+  },
+  "Basics/Basic Maths/Modulus_Digit/Smallest_Int_divisible_by_K.java": {
+    "statement": ["Given a positive integer k, return the LENGTH of the smallest number made only of 1s (a repunit: 1, 11, 111, ...) that is divisible by k, or -1 if none exists.", "Example: k = 1 → 1; k = 2 → -1 (repunits are odd); k = 3 → 3 (111 = 3 × 37)."],
+    "approach": ["Immediate -1 when k is divisible by 2 or 5: repunits end in 1, so they're odd and never divisible by 5.", "Build the repunit under mod-k arithmetic: rem = (rem * 10 + 1) % k — the remainder carries the divisibility without ever growing the number.", "Count the digits added; stop when rem % k == 0. At most k distinct remainders exist, so O(k) time — and that pigeonhole is also why the loop always terminates for valid k."]
+  },
+  "Basics/Basic Maths/Sieve_Prime/Count_Prime.java": {
+    "statement": ["Given an integer n, return the number of primes STRICTLY LESS than n — with the Sieve of Eratosthenes.", "Example: n = 10 → 4 (2, 3, 5, 7); n = 0 → 0; n = 1 → 0; n = 2 → 0 (strictly less)."],
+    "approach": ["boolean[] isNotPrime of size n (false = prime candidate, true = composite — saves a fill pass).", "Walk i from 2: on finding a prime, mark every multiple of i (starting at i², since smaller multiples were marked by smaller primes) as composite; the i² < n guard skips useless marking.", "Count the survivors. O(n log log n) time, O(n) space."]
+  },
+  "Basics/Basic Maths/Sieve_Prime/Prime.java": {
+    "statement": ["Given an integer n, return true if n is prime, false otherwise — trial division up to √n, checking only odd divisors.", "Example: 2 → true; 15 → false (3 × 5); 97 → true."],
+    "approach": ["Handle the small cases first: n ≤ 1 false, 2 true, any other even false.", "Then test odd divisors 3, 5, 7, ... while i ≤ √n — if n has a factor bigger than √n it must also have one smaller, so stopping there is safe.", "O(√n) time, O(1) space. The file's comments note the Sieve (see Count_Prime) is the better tool when MANY primality queries share an upper bound."]
+  },
+  "Basics/Basic Maths/Sieve_Prime/Prime_in_Range.java": {
+    "statement": ["Given a range [L, R], count how many primes lie inside it — build one Sieve of Eratosthenes up to R, then count the primes ≥ L.", "Example: [1, 10] → 4 (2, 3, 5, 7); [10, 20] → 4 (11, 13, 17, 19); [20, 30] → 2 (23, 29)."],
+    "approach": ["isPrime[] filled true, then 0 and 1 cleared, then for i = 2 while i² ≤ R mark multiples of i from i² onwards as false.", "Count pass starts at max(2, L) — the max handles L ≤ 2 cleanly (L = 0 or 1 must not count 0/1).", "O(R log log R) sieve + O(R − L) count, O(R) space."]
+  },
+  "Basics/Basic Maths/Sieve_Prime/SPFQ.java": {
+    "statement": ["Precompute the Smallest Prime Factor (SPF) of every number up to MAX using a sieve, then answer \"factorize n\" queries in O(log n) by repeatedly dividing by spf[n]. Runs a demo main (sieve(1000), factorizes 120 and 37).", "Example: factorization of 120 → [2, 2, 2, 3, 5]; 37 (prime) → [37]."],
+    "approach": ["Sieve setup: spf[i] = i for all i, then for each prime i (spf[i] == i) overwrite spf[j] = i for multiples j = i², i²+i, ... only when spf[j] is still j — the FIRST prime to reach j is its smallest factor.", "getFactorization(n): while n != 1, append spf[n] and divide n by it — each division removes at least one prime factor, hence O(log n).", "One precompute, many fast queries — the standard competitive-programming pattern for repeated factorization. stdin/demo main, not harness-driven."]
+  }
+}

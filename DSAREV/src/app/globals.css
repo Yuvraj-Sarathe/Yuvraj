@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0c10;
+  --surface: #0f131a;
+  --elevated: #151b25;
+  --line: #1f2733;
+  --foreground: #e6eaf2;
+  --muted: #98a2b3;
+  --faint: #5c6675;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  /* code/editor font: locally installed JetBrainsMono Nerd Font first,
+     Geist Mono (next/font) as the network fallback, then system mono */
+  --font-mono: "JetBrainsMono Nerd Font", "JetBrainsMono Nerd Font Mono",
+    var(--font-geist-mono), Consolas, monospace;
+  /* long-form reading text (statements, notes): classic serif */
+  --font-reading: "Times New Roman", Times, Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.25);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #263041;
+  border-radius: 8px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #33405a;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Subtle grid texture for hero areas */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---------- Problem statement rendering (LeetCode HTML + markdown) ---------- */
+.statement {
+  color: var(--foreground);
+  font-family: var(--font-reading);
+  /* serif needs a slightly larger size than the UI sans to read equally */
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.statement p {
+  margin: 0.75rem 0;
+}
+.statement strong {
+  color: #fff;
+  font-weight: 600;
+}
+.statement em {
+  color: var(--muted);
+}
+.statement a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.statement ul,
+.statement ol {
+  margin: 0.75rem 0;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.statement ul {
+  list-style: disc;
+}
+.statement ol {
+  list-style: decimal;
+}
+.statement h1,
+.statement h2,
+.statement h3,
+.statement h4 {
+  color: #fff;
+  font-weight: 600;
+  margin: 1.4rem 0 0.6rem;
+  font-size: 1rem;
+}
+.statement code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.83em;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  color: #d9e2ef;
+}
+.statement pre {
+  background: #0c1017;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin: 0.85rem 0;
+}
+.statement pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  white-space: pre;
+}
+.statement hr {
+  border-color: var(--line);
+  margin: 1.25rem 0;
+}
+.statement img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin: 0.75rem 0;
+}
+.statement table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85rem 0;
+  font-size: 0.85rem;
+}
+.statement th,
+.statement td {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+.statement th {
+  background: var(--elevated);
+  color: #fff;
+  font-weight: 600;
+}

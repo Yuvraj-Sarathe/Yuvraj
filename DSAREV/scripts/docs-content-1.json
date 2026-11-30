@@ -1,0 +1,167 @@
+{
+  "Basics/Basic Array/CheckSortedArray.java": {
+    "statement": ["Given an array of n integers, determine whether it is sorted in non-decreasing order — every element must be less than or equal to the one after it. Return true if the array is sorted, false otherwise.", "Example: [1, 2, 2, 3] is sorted (true); [10, 20, 5] is not, because 20 > 5 (false)."],
+    "approach": ["Walk the array once comparing each element with its right neighbour.", "The moment arr[i] > arr[i+1] the order is broken — return false immediately (early exit).", "If the loop finishes without a violation, the array is sorted. O(n) time, O(1) space."]
+  },
+  "Basics/Basic Array/CountOddELements.java": {
+    "statement": ["Given an array of n integers, count how many of its elements are odd.", "Example: [1, 2, 3, 4, 5] has 3 odd elements (1, 3, 5); [2, 4, 6] has 0."],
+    "approach": ["Single pass over the array with a counter.", "n % 2 != 0 identifies odd numbers (works for negatives too in Java: -3 % 2 == -1).", "O(n) time, O(1) space."]
+  },
+  "Basics/Basic Array/ReverseArray.java": {
+    "statement": ["Given an array (or a List), reverse it in place — the first element becomes the last and vice versa, mirroring the whole sequence around its centre.", "Example: [1, 2, 3, 4] becomes [4, 3, 2, 1]. For Lists, Collections.reverse() does the same in one call."],
+    "approach": ["Two-pointer swap: L starts at index 0, R at the last index.", "Swap arr[L] and arr[R], move L forward and R backward until they meet in the middle.", "In place, O(n) time, O(1) space. The List variant just delegates to Collections.reverse(arr)."]
+  },
+  "Basics/Basic Array/SumArrayElements.java": {
+    "statement": ["Given an array of n integers, return the sum of all its elements.", "Example: [1, 2, 3] → 6; [5, 10] → 15; an array of zeros → 0."],
+    "approach": ["Accumulate every element into a running sum in a single pass.", "O(n) time, O(1) space."]
+  },
+  "Basics/Basic Strings/PalindromeString.java": {
+    "statement": ["A phrase is a palindrome if, after converting all uppercase letters to lowercase and removing all non-alphanumeric characters, it reads the same forward and backward.", "Given a string s, return true if it is a palindrome, or false otherwise.", "Example: \"A man, a plan, a canal: Panama\" → true (\"amanaplanacanalpanama\"). \"race a car\" → false."],
+    "approach": ["Clean the string first: lowercase everything and strip non-alphanumeric characters with a regex.", "Then run the classic two-pointer check — L from the start, R from the end, comparing characters until they meet.", "O(n) for the cleanup + O(n) for the scan; O(1) extra pointers (the cleaned copy itself is O(n))."]
+  },
+  "Basics/Basic Strings/Reverse_String.java": {
+    "statement": ["Write a function that reverses a character array in place. The input array s is modified directly and nothing is returned.", "Example: ['h','e','l','l','o'] becomes ['o','l','l','e','h'] (reads \"olleh\")."],
+    "approach": ["Two pointers: left at index 0, right at the last index.", "Swap s[left] and s[right], then move both inward until left >= right.", "Exactly one swap per pair — O(n) time, O(1) space, fully in place."]
+  },
+  "Basics/Basic Strings/Valid_Anagram.java": {
+    "statement": ["Given two strings s and t, return true if t is an anagram of s, and false otherwise — both must contain exactly the same characters with the same frequencies.", "Example: \"anagram\" and \"nagaram\" are anagrams (true); \"rat\" and \"car\" are not (false)."],
+    "approach": ["Fixed-size counting array: bump letters[256] for every character of s, decrement for every character of t.", "Early exit if the lengths differ — they can never be anagrams.", "If any counter goes negative while consuming t, t has a letter s doesn't — return false. O(n) time, O(1) space (256 slots)."]
+  },
+  "Basics/Basic Recursion/CheckArraySorted.java": {
+    "statement": ["Given an array of integers, check whether it is sorted in non-decreasing order — but solve it with recursion instead of a loop.", "Return true if every element is <= its right neighbour, false otherwise. (The iterative version lives in Basics/Basic Array/CheckSortedArray.java.)"],
+    "approach": ["Recursion on the index: at each call compare nums[index] with nums[index + 1].", "Base case: index >= length - 1 means we compared every pair → sorted.", "A single violation returns false up the whole call chain. O(n) time, O(n) stack."]
+  },
+  "Basics/Basic Recursion/Factorial.java": {
+    "statement": ["Compute the factorial of a number n (n! = n × (n-1) × ... × 1) using recursion, reading n from stdin and printing the result.", "Example: 5! = 120. Base case: 0! = 1.", "This file reads input with Scanner, so it is meant to be run as its own main — no harness cases."],
+    "approach": ["Classic functional recursion: fact(n) = n * fact(n - 1).", "Base case n == 0 returns 1, which stops the chain and lets the multiplications unfold.", "O(n) calls, O(n) recursion stack."]
+  },
+  "Basics/Basic Recursion/Fibbonacci.java": {
+    "statement": ["The Fibonacci numbers form the sequence 0, 1, 1, 2, 3, 5, 8... where each number is the sum of the two before it.", "Given n, return the nth Fibonacci number F(n) where F(0) = 0 and F(1) = 1.", "Example: n = 10 → 55."],
+    "approach": ["Naive two-branch recursion: fib(n) = fib(n-1) + fib(n-2) with base cases n <= 1.", "This recomputes the same subproblems exponentially — O(2^n) time — which is the point of the exercise.", "The commented-out loop version is the O(n)/O(1) iterative fix; memoisation (see Tribonnaci) is the middle ground."]
+  },
+  "Basics/Basic Recursion/Name_N_times.java": {
+    "statement": ["Print a given name exactly n times, one per line, using recursion instead of a loop. Reads n from stdin.", "Example: n = 3 prints the name on 3 lines."],
+    "approach": ["Countdown recursion: print the name, then recurse with n - 1.", "Base case n == 0 returns without printing — the recursion depth is the loop counter.", "O(n) time and stack."]
+  },
+  "Basics/Basic Recursion/Number_from_1_to_n.java": {
+    "statement": ["Print the numbers from 1 to n in ascending order on one line, using recursion. The order matters: recursion must happen BEFORE printing.", "Example: n = 5 prints \"1 2 3 4 5\"."],
+    "approach": ["Recursion-first trick: call print(n - 1) before printing n.", "The deepest call (1) prints first, and each level prints as the stack unwinds — producing ascending order.", "Print after the recursive call = ascending; swap the two lines and you get descending (see Number_from_N_to_1)."]
+  },
+  "Basics/Basic Recursion/Number_from_N_to_1.java": {
+    "statement": ["Print the numbers from n down to 1 in descending order on one line, using recursion. Here the printing happens BEFORE the recursive call.", "Example: n = 5 prints \"5 4 3 2 1\"."],
+    "approach": ["Print-then-recurse: print n, then call print(n - 1).", "Base case n == 0 stops the chain.", "Mirror image of Number_from_1_to_n — same O(n)/O(n), only the line order differs."]
+  },
+  "Basics/Basic Recursion/Pow.java": {
+    "statement": ["Implement pow(x, n), which calculates x raised to the power n (x^n). n can be negative — then the result is the reciprocal.", "Example: 2^10 = 1024; 2^-2 = 0.25; anything^0 = 1."],
+    "approach": ["Binary exponentiation via recursion: x^n = (x^(n/2))^2, times one extra x when n is odd.", "Halving the exponent gives O(log n) depth instead of O(n) multiplications.", "Cast n to long first so negating Integer.MIN_VALUE can't overflow; negative exponents become 1 / fastPow(x, -n)."]
+  },
+  "Basics/Basic Recursion/Prime.java": {
+    "statement": ["Check whether a number is prime using recursion instead of a loop (the iterative trial-division version lives in Basics/Basic Maths/Sieve_Prime/Prime.java).", "A prime has no divisors other than 1 and itself. Return true/false accordingly."],
+    "approach": ["Handle small cases first: n <= 1 not prime, 2 prime, even numbers not prime.", "primeHelp then walks odd divisors 3, 5, 7... recursively, stopping as soon as div*div > n (nothing beyond sqrt can be a new factor).", "O(sqrt(n)) comparisons, O(sqrt(n)) stack."]
+  },
+  "Basics/Basic Recursion/ReverseString.java": {
+    "statement": ["Reverse a character array in place using recursion (the iterative two-pointer version lives in Basics/Basic Strings/Reverse_String.java). Nothing is returned — the array is mutated.", "Example: ['h','e','l','l','o'] becomes \"olleh\"."],
+    "approach": ["Same two-pointer idea as the loop, but the pointers live in the call stack.", "Each call swaps arr[L] and arr[R], then recurses with L+1 / R-1.", "Base case L >= R (pointers met or crossed). O(n) time, O(n) stack."]
+  },
+  "Basics/Basic Recursion/Reverse_Array.java": {
+    "statement": ["Reverse an integer array in place using two-pointer recursion (iterative version lives in Basics/Basic Array/ReverseArray.java). Nothing is returned — the array is mutated.", "Example: [1, 2, 3] becomes [3, 2, 1]."],
+    "approach": ["Recursion replaces the while-loop: swap arr[L] and arr[R], recurse inward with L+1 / R-1.", "Base case L >= R — pointers met in the middle, everything already swapped.", "O(n) time, O(n) recursion stack."]
+  },
+  "Basics/Basic Recursion/SumOfArrayElements2.java": {
+    "statement": ["Given an array of integers, compute the sum of all its elements using recursion.", "Example: [1, 2, 3, 4, 5] → 15; an empty array → 0."],
+    "approach": ["Functional recursion over the index: nums[index] + sum(nums, index + 1).", "Base case: index >= length contributes 0 — that's the empty suffix.", "O(n) time, O(n) stack."]
+  },
+  "Basics/Basic Recursion/SumOfDigits.java": {
+    "statement": ["Find the sum of all digits of a number — and keep summing until a single digit remains (digital root).", "Example: 12345 → 1+2+3+4+5 = 15 → 1+5 = 6, so the answer is 6. 9875 → 29 → 11 → 2."],
+    "approach": ["A while-loop peels digits with % 10 and / 10 to build one digit-sum pass.", "If that sum is still > 9, recurse on the sum — that's the \"repeatedly\" part of the problem.", "Stops when a single digit is reached. Each pass is O(digits)."]
+  },
+  "Basics/Basic Recursion/Sum_till_N.java": {
+    "statement": ["Find the sum of the first n natural numbers (1 + 2 + ... + n) two ways, both recursive: functional recursion (the call returns the value) and parameterised recursion (the sum is carried as a parameter and printed at the end). GFG classic.", "Example: n = 3 → 6. (The far-better formula is n*(n+1)/2 — noted at the bottom of the file.)"],
+    "approach": ["Functional: printSum(n) = n + printSum(n-1), base case 0 → the return value accumulates as the stack unwinds.", "Parameterised: printSumParam(n, sum) carries the running total DOWN the stack and prints it at the base case.", "Same O(n)/O(n) — the exercise is about the two recursion styles, not efficiency."]
+  },
+  "Basics/Basic Recursion/Tribonnaci.java": {
+    "statement": ["The Tribonacci sequence T(n) is defined as T(0) = 0, T(1) = T(2) = 1, and T(n) = T(n-1) + T(n-2) + T(n-3) for n >= 3.", "Given n, return the value of T(n). Example: T(4) = 4, T(25) = 1389537."],
+    "approach": ["Recursion + memoisation: solve(n) = solve(n-1) + solve(n-2) + solve(n-3).", "The memo array caches each computed value, cutting the naive O(3^n) tree to O(n) — each subproblem is solved once.", "Iterative O(n)/O(1) alternative kept commented at the top of the class."]
+  },
+  "Sorting/BubbleSort.java": {
+    "statement": ["Sort an integer array in ascending order using Bubble Sort: repeatedly walk the array swapping adjacent elements that are out of order, so the largest value \"bubbles\" to the end each pass.", "The file prints the array before and after sorting."],
+    "approach": ["Outer loop runs n-2 passes; inner loop compares arr[j] and arr[j+1] and swaps when out of order.", "After pass i, the last i elements are already in place — hence the shrinking inner bound arr.length - i - 1.", "O(n^2) worst/average, O(1) space; null or 1-element arrays return immediately."]
+  },
+  "Sorting/InsertionSort.java": {
+    "statement": ["Sort an integer array in ascending order using Insertion Sort: grow a sorted prefix one element at a time by taking the next element and sliding it backwards to its correct slot — like sorting playing cards in your hand.", "The file prints the array before and after sorting."],
+    "approach": ["For each i from 1, bubble arr[i] backwards (while j > 0 and arr[j] < arr[j-1], swap and decrement j).", "Everything left of i is always sorted; the element settles at its first non-greater neighbour.", "O(n^2) worst/average, O(n) best on nearly-sorted input; O(1) space, in place."]
+  },
+  "Sorting/MergeSort.java": {
+    "statement": ["Sort an integer array with Merge Sort — divide and merge: split the array in half recursively until single elements (trivially sorted), then merge the sorted halves back together.", "The file prints the array before and after sorting."],
+    "approach": ["Recursive split at the overflow-safe midpoint (left + ((right-left) >>> 1)).", "Small win: skip the merge entirely when arr[mid] <= arr[mid+1] — the halves are already in order.", "Merge uses ONE pre-allocated aux array + System.arraycopy (no per-call allocation), copying back with the standard two-way walk. O(n log n) time, O(n) auxiliary."]
+  },
+  "Sorting/RecBubble.java": {
+    "statement": ["Sort an integer array in ascending order using recursive Bubble Sort: instead of nested loops, one recursion level performs one bubbling pass (largest element to the end) and recursion handles the rest.", "The file prints the sorted elements space-separated."],
+    "approach": ["sort(arr, n) recurses on n-1 (sorting the first n-1), then bubble() sinks arr[n-1] into place with a recursive swap chain.", "Base cases: sort stops at n == 1; bubble stops at index 0.", "Same O(n^2) comparisons as the loop version, plus O(n) recursion stack."]
+  },
+  "Sorting/RecInsert.java": {
+    "statement": ["Sort an integer array in ascending order using recursive Insertion Sort: recursively sort the first n-1 elements, then insert the nth element into its correct position by shifting larger values right.", "The file prints the sorted elements space-separated."],
+    "approach": ["sort(arr, n) = sort(arr, n-1) then insert(arr, n-1) — recursion builds the sorted prefix.", "insert() holds arr[n] in temp and shifts every greater element one slot right, then drops temp in.", "O(n^2) time, O(n) recursion stack."]
+  },
+  "Sorting/SelectionSort.java": {
+    "statement": ["Sort an integer array in ascending order using Selection Sort: on every pass, select the minimum of the unsorted suffix and swap it to the front boundary.", "The file prints the array before and after sorting."],
+    "approach": ["For each boundary i, scan j from i+1 to find minIndex — the smallest of the unsorted part.", "One swap per pass (i with minIndex) — minimal swaps, unlike bubble/insertion.", "Always O(n^2) comparisons regardless of input order; O(1) space."]
+  },
+  "Strings/Easy/IsomorphicStrings.java": {
+    "statement": ["Two strings s and t are isomorphic if the characters in s can be replaced to get t, with a consistent one-to-one mapping: every occurrence of a character maps to the same character, and no two different characters map to the same character (a bijection).", "Example: \"egg\" and \"add\" are isomorphic (e→a, g→d). \"foo\" and \"bar\" are not (o would have to map to both a and r). \"paper\" and \"title\" are isomorphic."],
+    "approach": ["One HashMap mapST holds the s→t mapping; a HashSet setT records characters of t already claimed.", "On each position: if s[i] is mapped, it must equal t[i]; if it's new, t[i] must be unclaimed — otherwise two s-characters would collide on one t-character.", "Both checks together enforce the bijection in a single O(n) pass."]
+  },
+  "Strings/Easy/LargestOddNumber.java": {
+    "statement": ["You are given a large integer represented as a string num. Return the longest substring of num that is an odd number — which is always a prefix — or an empty string \"\" if no odd digit exists at all.", "Examples: \"52\" → \"5\"; \"4206\" → \"\" (no odd digits); \"35427\" → \"35427\"."],
+    "approach": ["Key insight: a number is odd iff its LAST digit is odd — so the largest odd substring is the prefix ending at the rightmost odd digit.", "Scan from right to left; the first odd digit at index i means num.substring(0, i+1) is the answer.", "If the scan finds nothing, return \"\". O(n) time, O(n) for the substring copy."]
+  },
+  "Strings/Easy/Prefix.java": {
+    "statement": ["Write a function to find the longest common prefix string amongst an array of strings. If there is no common prefix, return an empty string \"\".", "Examples: [\"flower\",\"flow\",\"flight\"] → \"fl\"; [\"dog\",\"racecar\",\"car\"] → \"\"."],
+    "approach": ["Assume the whole first string is the prefix, then shrink it string by string.", "While strs[i].indexOf(prefix) != 0 (prefix is not a prefix of strs[i]), chop the last character; empty prefix → return \"\".", "Every character is examined at most once per string — O(S) where S is the total characters."]
+  },
+  "Strings/Easy/RotateString.java": {
+    "statement": ["Given two strings s and goal, return true if and only if s can become goal after some number of shifts — a shift moves the leftmost character of s to the rightmost position.", "Example: s = \"abcde\", goal = \"cdeab\" → true (two shifts). s = \"abcde\", goal = \"abced\" → false."],
+    "approach": ["Every rotation of s is a substring of s + s — concatenating s with itself lists all rotations in one string.", "So the whole check is (s + s).contains(goal), after confirming the lengths match (different lengths can never rotate into each other).", "O(n) time for the contains scan over length 2n, O(n) extra for the concatenation."]
+  },
+  "Strings/Medium/SortbyFreq.java": {
+    "forceApproach": true,
+    "statement": ["Given a string s, sort it in decreasing order based on the frequency of the characters — characters that occur more often come first, and any tie order is acceptable.", "Example: \"tree\" → \"eert\" (e twice, then r and t once each)."],
+    "approach": ["Bucket sort on frequency: count each character with a HashMap.", "Drop every character into buckets[frequency] — an array of Lists indexed by how many times it appears (max index = s.length()).", "Rebuild the answer from the highest bucket down, repeating each character `freq` times with String.repeat(). O(n) counting + O(n) rebuild — no comparison sort needed."]
+  },
+  "Recursion/ClimbStairs.java": {
+    "statement": ["You are climbing a staircase with n steps. Each time you can climb either 1 or 2 steps. In how many distinct ways can you reach the top?", "Example: n = 2 → 2 ways (1+1, 2); n = 3 → 3 ways (1+1+1, 1+2, 2+1). This is Fibonacci in disguise."],
+    "approach": ["Top-down: recStairs(n, memo) = recStairs(n-1) + recStairs(n-2) with a memo array so each subproblem is computed once — O(n) time, O(n) space.", "Base cases: n <= 3 returns n directly (ways(1)=1, ways(2)=2, ways(3)=3).", "The second class in the file is the bottom-up DP with two rolling variables — O(n) time, O(1) space: current = prev1 + prev2, then shift both forward."]
+  },
+  "Recursion/Merge_Two_Sorted_Lists.java": {
+    "statement": ["You are given the heads of two sorted linked lists list1 and list2. Merge the two lists into one sorted list by splicing together the nodes of the first two lists — reuse the existing nodes, don't create new ones.", "Return the head of the merged linked list.", "Examples: [1,2,4] + [1,3,4] → [1,1,2,3,4,4]; two empty lists → []; [] + [0] → [0]."],
+    "approach": ["Recursive merge: the smaller head is the answer's head, and its next pointer is the merge of the rest.", "Base cases: if either list is null, the other list IS the merged result — nothing left to compare.", "Each call attaches exactly one node, so O(n + m) time; the recursion stack is O(n + m) deep in the worst case."]
+  },
+  "Recursion/Pascal.java": {
+    "statement": ["Given an integer numRows, return the first numRows of Pascal's triangle. In Pascal's triangle, each number is the sum of the two numbers directly above it, and every row starts and ends with 1.", "Example: numRows = 5 → [[1], [1,1], [1,2,1], [1,3,3,1], [1,4,6,4,1]]."],
+    "approach": ["Build the triangle recursively: generate(numRows - 1) constructs all rows above, then this call appends one new row.", "The new row is 1 at both ends; every middle entry is prevRow[i-1] + prevRow[i] — the definition of the triangle, taken from the last row built so far.", "Base case numRows == 1 appends [1] and returns. O(n^2) total cells, O(n^2) space for the output. An iterative version is kept commented in the file."]
+  },
+  "Recursion/TOH.java": {
+    "statement": ["Tower of Hanoi: move n disks from rod A to rod B using rod C as help. Only one disk moves at a time, only the top disk of a stack can move, and a larger disk may never sit on a smaller one. Print every move and the total move count. Reads n from stdin.", "A perfect solution always takes 2^n - 1 moves."],
+    "approach": ["The three-step recursion: move n-1 disks A→C (help = B), move disk n A→B, move n-1 disks C→B (help = A).", "Base case n == 1 is a single printed move.", "Recurrence T(n) = 2·T(n-1) + 1 → O(2^n) moves, O(n) stack. Uses JDK 25's IO.println and an instance main — run this file as its own main, not through the harness."]
+  },
+  "Misc/Bank.java": {
+    "statement": ["Design a bank account system (LeetCode design problem). A bank has n accounts numbered 1..n with initial balances given in an array.", "Implement transfer(account1, account2, money), deposit(account, money) and withdraw(account, money). Every operation must validate the account number and — for withdrawals/transfers — the balance, returning false and doing nothing when invalid, true when it succeeded.", "All amounts are 64-bit."],
+    "approach": ["Plain balance array with O(1) operations — no data structure cleverness needed.", "One isValid() guard (1 <= account <= n) protects every operation; withdrawals/transfers additionally check balance[account-1] >= money before mutating.", "Transfer = withdraw-then-deposit semantics inside a single validation."]
+  },
+  "Misc/FIZZBUZZ.java": {
+    "statement": ["Given an integer n, return the FizzBuzz sequence for 1..n as a string list where:", "answer[i] == \"FizzBuzz\" if i is divisible by 3 and 5; \"Fizz\" if divisible by 3 only; \"Buzz\" if divisible by 5 only; and the number itself as a string otherwise."],
+    "approach": ["One pass from 1 to n building the answer list.", "Check i % 15 == 0 FIRST (divisible by both 3 and 5), then % 3, then % 5, else String.valueOf(i) — order matters, FizzBuzz must be tested before Fizz/Buzz.", "O(n) time, O(n) output."]
+  },
+  "Misc/String_Palindrome2.java": {
+    "statement": ["A string is a valid palindrome after deleting AT MOST ONE character. Given s, return true if s can become a palindrome by deleting exactly one character (or zero, if it already is one).", "Example: \"aba\" → true (already one); \"abca\" → true (delete 'b' or 'c'); \"abc\" → false."],
+    "approach": ["Two pointers from both ends; while chars match, keep moving inward.", "On the FIRST mismatch you get one deletion budget: try skipping the left char (check range L+1..R) OR the right char (range L..R-1) — if either range is a palindrome, true.", "Everything after the first mismatch must already match — that's why one helper check suffices. O(n) time, O(1) space."]
+  },
+  "CP/Divisible_Sum_Pairs.java": {
+    "statement": ["HackerRank classic: given n integers and a target k, count the pairs of indices (i, j) with i < j whose sum ar[i] + ar[j] is divisible by k.", "Example: ar = [1, 3, 2, 6, 1, 2], k = 3 → 5 pairs: (0,2), (0,5), (1,4), (2,4), (3,5)."],
+    "approach": ["Straight double loop over all i < j pairs, counting (ar.get(i) + ar.get(j)) % k == 0.", "O(n^2) is the honest, intended complexity here — n is small on HackerRank.", "Faster exists (count remainders mod k, pair r with k-r), but the problem is the warm-up, not the optimisation. Note: stdin-driven main — run the file, no harness."]
+  },
+  "CP/Migration_of_Birds.java": {
+    "statement": ["HackerRank: an array of bird sightings, each entry a type id between 1 and 5. Return the id of the most frequently sighted type; if several types tie on sightings, return the SMALLEST such id.", "Example: sightings [1, 4, 4, 4, 5, 3] → type 4 (three times)."],
+    "approach": ["Count frequencies with a HashMap (bounded by 5 keys, so O(n) single pass).", "Then one pass over the map entries picking the highest count, breaking ties by the smaller key — count > max, or count == max && value < current.", "O(n) time, O(1) space (≤5 entries). stdin-driven main — run the file itself."]
+  }
+}
