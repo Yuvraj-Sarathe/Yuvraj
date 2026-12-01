@@ -52,38 +52,43 @@ they are a signal that the task is too big.
 =====================================================================
 CURRENT STATE
 ---------------------------------------------------------------------
-Updated: 2026-11-16 (Mon)
+Updated: 2026-11-29 (Sun)
 
-Plan:     Roadmap v7.6, Phase B. Floor week: mid-sems Thu 19 and Sat 21.
-DSA:      73 distinct in DSA-in-Java, 50 on LeetCode. Sorting: selection,
-          bubble and insertion done (5 files). Merge and quick open.
+Plan:     Roadmap v7.7. Restart Mon Nov 30. Weekdays: Spring Boot
+          first, DSA second, until Book CRUD runs on H2.
+DSA:      73 distinct in DSA-in-Java, 50 on LeetCode. Sorting:
+          selection, bubble, insertion done. Merge and quick open.
           Next sheet topic after Sorting: Arrays.
-Build:    SPRING BOOT/library serves GET /hello. Book CRUD not started.
-          Checkpoint: Book CRUD on H2 by Fri Nov 27.
-Tracker:  DSA REV (Next.js + IndexedDB) is the tracker, replacing
-          revision-log.csv. 0 of 73 problems imported, so no revision
-          queue is running.
-Org:      Git Guild Phase 1 live, Start Here posted. Idle this week.
-Mini:     due Mon Nov 23. Auth layer = teammate. Real-data integration
-          owner = unassigned.
-Calendar: Wed 18 prep, Thu 19 paper 1, Fri 20 prep, Sat 21 paper 2,
-          Sun 22 mini-project final day, Mon 23 deadline.
+Build:    Only GET /hello exists. Checkpoint: Book CRUD on H2 by Dec 6.
+Tracker:  DSA REV (Next.js + IndexedDB), 0 of 73 imported. No tool work
+          until Book CRUD runs.
+Org:      Git Guild Phase 1 live, Start Here posted. Nothing since.
+Mini:     deadline was Mon Nov 23. Submitted status: unknown, ask.
+          Auth layer = teammate. Real-data integration owner =
+          unassigned.
+Calendar: Mid-sems done. End-sem dates unknown.
 Games:    stopped 2026-11-16.
 Repo:     root last commit Nov 9. DSA REV and SPRING BOOT untracked.
-Count:    73 by repo count vs about 83 in the roadmap - 10 unaccounted.
+Count:    73 by repo count vs about 83 in the old roadmap, 10
+          unaccounted.
+TnP:      ServiceNow internship claim (top-10 CGPA) is unverified.
+          Ask in writing.
 
 OPEN LOOPS  (open until closed; delete the line when it is done)
 ---------------------------------------------------------------------
-1. Import all 73 problems into DSA REV with due dates.
-   Due Sun Nov 22. If it is not done, revision-log.csv comes back.
-2. Get a name and a date for the mini-project's real-data integration.
-   Due Tue Nov 17. Ask the team in writing.
+1. Import all 73 problems into DSA REV with due dates. Not before Book
+   CRUD runs.
+2. Get a name and a date for the mini-project's real-data integration,
+   and find out what was submitted. Ask the team in writing.
 3. Reconcile 73 vs 83: add the missing problem files, or accept 73 and
-   move the Nov 30 target from 88 to 78. Due Tue Nov 24.
+   move the target from 88 to 78.
 4. Commit DSA REV and SPRING BOOT (untracked since Nov 14).
-   Due tonight.
 5. Merge sort and quick sort, from a blank file, approach out loud.
-   Due Tue Nov 17.
+6. Book CRUD on H2 by Dec 6: Book entity, repository, GET, POST, PUT,
+   DELETE.
+7. Send TnP three questions in writing: how top-10 CGPA is counted and
+   after which semester, last year's cutoff, what the certificates and
+   fee are.
 
 =====================================================================
 ENTRIES  (newest at the bottom)
@@ -197,6 +202,44 @@ Open:
   [ ] commit DSA REV and SPRING BOOT
 Next: merge sort, from a blank file, approach out loud before typing.
 
+---------------------------------------------------------------------
+2026-11-16 to 11-23 (Mon-Mon) exam
+
+Done:
+  [x] mid-sems written, Thu Nov 19 and Sat Nov 21
+Hit: no merge sort, no Book CRUD, no import, no mini-project check
+  recorded.
+Fix: -
+Next: plan change for Spring Boot.
+
+---------------------------------------------------------------------
+2026-11-24 (Tue) exam
+
+Done:
+  [x] followed roadmap through Nov 24 except building in Spring Boot
+Open:
+  [ ] Spring Boot build (Book CRUD / getting started)
+  [ ] merge sort + 1 revision
+  [ ] import 73 problems into DSA REV
+  [ ] team check on the mini-project data owner
+  [ ] commit DSA REV and SPRING BOOT
+Hit: mid-sems ran and I did not build anything in Spring Boot through
+  Nov 24; current plan structure isn't pulling me into Spring Boot.
+Fix: mid-sems are done and I am free; need to change the plan from
+  Wed Nov 25, 2026 to actually get into Spring Boot. OPEN -> open loops.
+Next: change the plan for Wed Nov 25 to get into Spring Boot and write
+  the first Spring Boot code.
+
+---------------------------------------------------------------------
+2026-11-25 to 11-29 (Wed-Sun) off
+
+Done: nothing.
+Hit: bad news about campus internship eligibility. Nothing got done
+  for the week.
+Fix: no catch-up debt. Restart Mon Nov 30 with Spring Boot first.
+Next: Mon Nov 30, pick one Spring Boot playlist (10 min), code along,
+  then Book entity and BookRepository.
+
 =====================================================================
 WEEKLY PROGRESS  (Sunday, one block each)
 ---------------------------------------------------------------------
@@ -218,18 +261,26 @@ Week 2026-11-10 to 11-15
   Weak spot: the tool ate the weekend, and no problem was solved
   Change: solve problems before improving the tool
 
-Week 2026-11-16 to 11-22      [in progress]
-  DSA: merge sort and quick sort, then Arrays
-  Build: first Book CRUD step
-  Tracker: 73 problems imported, due dates live
-  Load: light by design, mid-sems on 19 and 21
-  Checkpoint: Book CRUD by Nov 27 is at risk if this week goes to zero
-  Change: -
+Week 2026-11-16 to 11-22
+  DSA: followed roadmap path; merge/quick sort and Arrays still pending
+  Build: no Spring Boot built through Nov 24
+  Tracker: 73 problems imported, due dates live (carried over)
+  Load: mid-sem window
+  Weak spot: didn't build in Spring Boot through Nov 24
+  Change: free now; change plan starting Wed Nov 25 to get into Spring Boot
+
+Week 2026-11-23 to 11-29
+  DSA: 0 new
+  Build: none
+  Tracker: still 0 imported
+  Load: off, from Nov 25
+  Weak spot: no Spring Boot built in three weeks
+  Change: Spring Boot first on weekdays until Book CRUD runs on H2
 
 =====================================================================
 MONTHLY
 ---------------------------------------------------------------------
-2026-11      [in progress, updated Nov 16]
+2026-11      [in progress, updated Nov 29]
 
 DSA:          73 distinct, 50 on LeetCode
 SQL:          SQLBolt 1-6, one consolidated cheat sheet
@@ -237,4 +288,5 @@ Shipped:      Git Guild Phase 1 and Start Here, DSA repo reorg and
               READMEs, web fundamentals notes, Java exceptions and
               collections notes, Sorting folder, /hello, DSA REV
 Applications: 0
-Open:         Book CRUD, tracker data, mini-project delivery
+Open:         Book CRUD on H2 (Dec 6), tracker data, mini-project
+              status, TnP questions

@@ -1,6 +1,6 @@
-# Yuvraj's Roadmap — v7.6 (plan starting Saturday, Nov 14)
+# Yuvraj's Roadmap — v7.7 (plan restarting Monday, Nov 30)
 
-**Written:** Monday, November 2, 2026 · **Updated:** Friday, November 13, 2026 (restart Nov 14; mid-sems Nov 19 and 21)
+**Written:** Monday, November 2, 2026 · **Updated:** Sunday, November 29, 2026 (mid-sems done; restart Mon Nov 30)
 **For:** Yuvraj Sarathe — B.Tech Cyber Security, LNCT Bhopal, 3rd semester
 **Goal:** a paid Java backend job as early as possible. Internship in 2027, offer by May 2028 if things go well, May 2029 at the very latest. Your loan repayment starts around July 2030, so July 2030 is the financial must; May 2029 is your independence target.
 
@@ -8,13 +8,13 @@
 
 **Companion files:** `Spring-Boot-Setup-Guide.md` (your setup walkthrough), `Git-Guild-Growth-Plan.md` (the org) and `DSA-Method-and-Revision.md` (how to do DSA and revise it).
 
-**Where you stand (Nov 13):**
-- **Done, Nov 3–9:** everything planned. The 15 takeuforward gap problems (4 basic arrays, 8 basic strings, 3 basic hashing), the web fundamentals (CORS, webhooks, HTTP basics, WebSockets, concept level), Java exceptions and collections notes, SQLBolt lessons 1–6, the mini-project showcase, and Git Guild Phase 1 plus the Start Here post.
-- **Lost, Nov 10–13:** Bhai Dooj took two days, and two more days didn't happen. They're not owed back.
-- **Not started:** Sorting, and building anything in Spring Boot. DSA total is about 83 (68 earlier + the 15 gap problems; correct me if they don't count).
-- **Mid-sems:** Thu Nov 19 and Sat Nov 21. You chose Wed Nov 18 and Fri Nov 20 as the only prep days.
-- **Mini-project:** showcase done. A teammate owns the authentication/verification layer. Real data integration owner: ______. Deadline Mon Nov 23.
-- **Games:** you're skipping Phantom Blade Zero. Whatever you play follows the same rules.
+**Where you stand (Nov 29):**
+- **Done:** Nov 3–9 plan fully (15 gap problems, web fundamentals, Java notes, SQLBolt 1–6, Git Guild Phase 1). Both mid-sems written (Nov 19, 21). Sorting: selection, bubble, insertion done. `/hello` runs.
+- **Not done:** merge sort, quick sort, any Spring Boot beyond `/hello`, importing problems into DSA REV. Nov 25–29 produced nothing and are logged `off`. They're not owed back.
+- **DSA total:** 73 by repo count (the roadmap said about 83; the gap of 10 is still unreconciled, see log open loop 3).
+- **Mini-project:** deadline was Mon Nov 23. What was submitted: ______. Real data integration owner: ______.
+- **Campus internship rumour:** TnP says a ServiceNow tie-up needs a top-10 CGPA. Unverified, and not a plan input until TnP confirms it in writing (decision log, Nov 29).
+- **Games:** stopped since Nov 16. Whatever you play follows the same rules.
 
 ---
 
@@ -28,37 +28,31 @@
 - Mini-project showcase done; a teammate owns the authentication/verification layer
 - Git Guild Phase 1 pushed, and the Start Here page posted
 
-### 1b. Next: Sat Nov 14 – Mon Nov 23 (the crunch)
+### 1b. Restart: Sun Nov 29 – Sun Dec 6
 
-Three fixed points: mid-sem papers on **Thu Nov 19** and **Sat Nov 21**, and the mini-project on **Mon Nov 23**. The week of Nov 16–22 is an exception week (floor 12 hours).
+Goal of the week: **Book CRUD runs on H2** (create, read, update, delete a book through the API). No tool work (DSA REV) until it does.
 
 | Day | Plan |
 |---|---|
-| **Sat 14** (Day A, restart) | **DSA 2 h:** Sorting. Striver's selection sort and bubble sort videos (brute force first, close the video, code from a blank file). Then create `revision-log.csv` and add every problem you solve. **Spring Boot part 1 (70 min):** get `/hello` running (setup guide Steps 0–5; skip what already works), then SQLBolt 7–8 (40 min). **Mini-project 1 h:** ask your teammates exactly what's left before Mon 23 and who owns it. Write it down. **Spring Boot part 2 (90 min):** start the beginner course and code along. **Org 9:00–10:30:** revision picker (R1) session 1 |
-| **Sun 15** (Day B) | **DSA 1 h:** insertion sort + 1 revision. **Mini-project 2 h:** finish your share now, before exams. **Spring Boot 2 h:** SQLBolt 9–10 (40 min), then the course. **Org:** R1 session 2. 10:30 weekly review |
-| **Mon 16** | DSA: merge sort + 1 revision. Spring Boot: the course, towards Book CRUD |
-| **Tue 17** | DSA: quick sort + 1 revision. Spring Boot: Book CRUD. 15 minutes: last check with your teammates on the mini-project |
-| **Wed 18** | **Mid-sem prep day.** The whole day is for exam subjects. No plan blocks. Log it as type: exam |
-| **Thu 19** | **Mid-sem paper 1.** Evening: prep for Saturday. Games follow the normal rule, only once tonight's prep is done |
-| **Fri 20** | **Mid-sem prep day** |
-| **Sat 21** | **Mid-sem paper 2.** Afterwards: rest. No plan blocks. Games are fine after the paper |
-| **Sun 22** | **Mini-project final day.** The one exception to the 3-hour cap: up to 4 hours of integration, testing and demo prep. 1 h DSA revision. Weekly review |
-| **Mon 23** | **Mini-project deadline.** Submit or present. Evening: the normal weekday timetable |
+| **Sun 29** | Off. Log Nov 25–29 as `off`. Nothing else |
+| **Mon 30** | Send TnP the 3 questions in writing (10 min). Pick one beginner playlist from Section 7b (10 min max, no more searching). Spring Boot first: watch and code along, then `Book` entity and `BookRepository`, run it. DSA second: merge sort from a blank file, approach out loud |
+| **Tue Dec 1** | Spring Boot: playlist code-along, then `GET /books` and `POST /books`. DSA: quick sort. Ask the mini-project team in writing who owns the real data integration |
+| **Wed Dec 2** | Spring Boot: `PUT` and `DELETE`, test all four endpoints, commit DSA REV and SPRING BOOT (untracked since Nov 14) |
+| **Thu Dec 3 – Fri Dec 4** | Spring Boot: validation on `Book` (title not blank). DSA: first Arrays problem of the sheet plus 1 revision |
+| **Sat Dec 5 / Sun Dec 6** | Normal weekend frame (Section 4). Book CRUD running on H2 is the scoreboard item. Weekly review Sunday |
 
-You chose only two prep days for the mid-sems, and that stands. If you want a cushion, the 40-minute floor block on Nov 16–17 can go to exam notes. That's your call.
+### 1c. From Mon Dec 7: Spring Boot and DSA side by side
 
-### 1c. After the crunch: from Tue Nov 24, Spring Boot and DSA side by side
-
-- **Weeknight:** 60 min DSA (1 new + 1 revision), 100 min Spring Boot (Section 7b, split around the 9–10 PM game slot), 10 min wrap.
-- **Spring Boot checkpoints:** **Nov 14** `/hello` running · **Nov 27** Book CRUD on H2 · **Dec 11** Book, User and Loan entities with relationships · **Dec 31** issue/return and fines working, Swagger docs up · **Jan 31** Project 1 on MySQL with tests, README and a Postman collection. End-sem dates are unknown. If they land earlier than expected, tell me and we shift these.
-- **Scoreboard for Nov 14–23:**
-  - `/hello` running on Sat Nov 14
-  - Sorting started (selection, bubble, insertion, merge)
-  - SQLBolt 7–10 done
-  - `revision-log.csv` exists and has every problem solved since Nov 14
-  - Both mid-sem papers written
-  - Mini-project delivered on Nov 23
-  - Revision picker R1, sessions 1–2 done
+- **Weekday order until Book CRUD runs on H2: Spring Boot first, DSA second** (Section 4). After that, the order is your choice.
+- **Spring Boot checkpoints (reset Nov 29):** Book CRUD on H2 **Dec 6** · Book, User and Loan entities with relationships **Dec 20** · issue/return and fines working, Swagger docs up **Jan 10** · Project 1 on MySQL with tests, README and a Postman collection **Jan 31**. If a checkpoint slips more than 3 days, cut scope (Reservation goes first), not sleep. End-sem dates are unknown. If they land early, tell me and we shift these.
+- **Scoreboard for Nov 30 – Dec 6:**
+  - `Book` entity and repository exist
+  - All four Book endpoints work
+  - Merge sort and quick sort done from a blank file
+  - TnP's three answers asked for in writing
+  - Mini-project data owner named, or the status of the submission known
+  - DSA REV and SPRING BOOT committed
+  - Log filled every day, floor days included
 
 ---
 
@@ -68,7 +62,7 @@ You chose only two prep days for the mid-sems, and that stands. If you want a cu
 |---|---|---|
 | Goal | Java backend developer. Target 8–15 LPA (lakhs per annum, yearly salary), aim 10–12+. Services companies are the backup | Backend Java is the biggest fresher hiring lane in India |
 | Internship (OIBSIP) | **Dropped. Don't submit, don't post.** Optional: push the Task 2 and ATM code to your repo with a short README and screenshots, 30 minutes total, on a weekend. Only if you want them as small portfolio items | A program that sells its certificate wasted your time. Real internship hunting starts with Wave 0 in Mar–Apr 2027 (Section 3) |
-| Backend skill | **Java + Spring Boot, starting Sat Nov 14** (`/hello`), paused Nov 18–21 for mid-sems, full speed from Tue Nov 24, with the setup guide. H2 database first, MySQL later | One backend, done deep |
+| Backend skill | **Java + Spring Boot.** `/hello` ran Nov 14; real building restarts Mon Nov 30, Spring Boot first on weekdays until Book CRUD runs on H2. Setup guide stays. H2 database first, MySQL later | One backend, done deep |
 | DSA | Java. **takeuforward's A2Z sheet is the one curriculum**, in its order. Striver's videos teach new patterns, LeetCode is where you submit. NeetCode is only a video fallback and an Aug 2027 coverage check, never a parallel list. Fill the 15 gaps before Sorting, then new problems every day, with the revision system | One list, depth over count. Full method in `DSA-Method-and-Revision.md` |
 | Frontend | **None.** No JavaScript, TypeScript, React or Thymeleaf. Your mini-project's React is your teammate's job | Your call, and it stands |
 | Web fundamentals (CORS, webhooks, WebSockets, HTTP) | **Learned at concept level (done Nov 5–9), no code yet. DOM: skip** | Backend interviews ask these, your own org project uses webhooks, and your mini-project hits CORS when React calls Flask. DOM only matters if you build frontend |
@@ -124,11 +118,11 @@ You chose only two prep days for the mid-sems, and that stands. If you want a cu
 |---|---|---|
 | 6:30–7:00 AM (only if you're up, it's a bonus) | DSA | 1 problem. Banks progress, doesn't count toward your minimum |
 | 7:00–7:10 PM | Setup | Read yesterday's log |
-| 7:10–8:10 | **DSA (60 min)** | 1 new problem + 1 revision problem (from your tracker), approach out loud first. Method: `DSA-Method-and-Revision.md` |
+| 7:10–8:10 | **Spring Boot (60 min)** | Until Book CRUD runs on H2, this block goes first. Build the current step, end with something running |
 | 8:10–8:20 | Break | Off screen |
-| 8:20–9:00 | **Learn/Build, part 1 (40 min)** | Consistency week: the learning slot. From Nov 14: Spring Boot |
-| 9:00–10:00 | **Games (earned, hard stop 10:00)** | Only if DSA and part 1 are done. Alarm at 9:45. If they aren't done, this hour becomes study |
-| 10:00–11:00 | **Learn/Build, part 2 (60 min)** | Continue what you started in part 1 |
+| 8:20–9:00 | **DSA (40 min)** | 1 new problem, approach out loud first. Method: `DSA-Method-and-Revision.md` |
+| 9:00–10:00 | **Games (earned, hard stop 10:00)** | Only if Spring Boot and DSA blocks are done. Alarm at 9:45. If they aren't done, this hour becomes study |
+| 10:00–11:00 | **Spring Boot (40 min) + revision (20 min)** | Continue the 7:10 step, then 1 revision problem |
 | 11:00–11:10 | Wrap | Commit with a real message, 3-line log |
 | By 12:00 | Lights out | College starts at 9, and mid-sems are coming |
 
@@ -240,8 +234,8 @@ The mini-project's 3 hours go to Spring Boot and DSA instead: Saturday's 5:15–
 | When | DSA total (Java) | Other targets |
 |---|---|---|
 | Nov 3–9 | about 83 (68 + the 15 gap problems) | Done: showcase, web fundamentals, org Phase 1 |
-| Nov 2026 | ≥ 88 by Nov 30 | Mini-project delivered by Nov 23. `/hello` Nov 14, Book CRUD on H2 by Nov 27 |
-| Dec 2026 | ≥ 102 by Dec 31 | Book, User and Loan entities by Dec 11. Issue/return and fines by Dec 31, Swagger docs. SQLBolt JOIN lessons done |
+| Nov 2026 | ≥ 88 by Nov 30 | Mini-project delivered by Nov 23. `/hello` done Nov 14, Book CRUD on H2 by Dec 6 |
+| Dec 2026 | ≥ 102 by Dec 31 | Book, User and Loan entities by Dec 20. Issue/return and fines by Jan 10, Swagger docs. SQLBolt JOIN lessons done |
 | Jan 2027 | ≥ 115 by Jan 31 | Project 1 on MySQL with tests, README and Postman collection. HackerRank SQL Basic |
 | Feb – Mar 2027 | ≥ 140 by Mar 31 | Project 2 started. Secure-backend layer begins. Resume v1. Wave 0 applications begin (20–30 by Apr 30) |
 | Apr – May 2027 | ≥ 170 by May 31 | Project 2 deployed. SQL 50+ queries. HackerRank SQL Intermediate. Cybersecurity decision point (April) |
@@ -286,7 +280,7 @@ Full method and the revision system: **`DSA-Method-and-Revision.md`**. The short
 - **Gate:** 250 well-understood problems by Dec 2027, 300 as the stretch. Depth beats count, and the totals are floors.
 
 ### 7b. Spring Boot
-- Follow `Spring-Boot-Setup-Guide.md`. Get `/hello` running on Sat Nov 14 (re-run Steps 4–5 of the guide if it doesn't), then build with the course. Pause Nov 18–21. Full speed from Tue Nov 24.
+- Follow `Spring-Boot-Setup-Guide.md`. `/hello` already ran (re-run Steps 4–5 if it breaks). Build with the course from Mon Nov 30.
 - Learn: one beginner course end to end (Amigoscode, Programming with Mosh, or Dan Vega, all free), typing everything yourself, plus the spring.io guides.
 - **Project 1, the Library REST API:** entities Book, User, Loan, Fine, Reservation. Build order: Book CRUD → User → Loan → Fine → Reservation → validation → MySQL → tests. Demo it with Swagger and a Postman collection.
 
@@ -374,8 +368,8 @@ JavaScript, TypeScript, React, Thymeleaf, the DOM · frontend club roles · Pand
 
 | Month | DSA total | Shipped | Applications | Notes |
 |---|---|---|---|---|
-| Nov 2026 | about 83 | Org Phase 1, web fundamentals, Java notes | 0 | Nov 3–9 plan fully done. Nov 10–13 lost (Bhai Dooj, then two days that didn't happen). Restart Sat Nov 14. Mid-sems Nov 19 and 21 with prep days Nov 18 and 20. Mini-project due Nov 23 |
+| Nov 2026 | about 83 | Org Phase 1, web fundamentals, Java notes | 0 | Nov 3–9 plan fully done. Nov 10–13 lost (Bhai Dooj, then two days that didn't happen). Restart Nov 14 produced sorting and `/hello` only. Mid-sems done. Nov 25–29 off. Real restart Mon Nov 30, Spring Boot first. DSA total 73 by repo count |
 
 ---
 
-*v7.6 replaces every earlier version. Next review: Nov 24, after the mid-sems and the mini-project deadline.*
+*v7.7 replaces every earlier version. Next review: Sun Dec 6, after Book CRUD.*
